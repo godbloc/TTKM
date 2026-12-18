@@ -1,0 +1,20 @@
+{
+  "format": "TTKM.DecisionProposal",
+  "schemaVersion": "0.1.0",
+  "proposalId": "proposal-fixture",
+  "actorRef": {
+    "worldId": "sandbox-world",
+    "entityId": "student-01"
+  },
+  "contextRef": "context-fixture",
+  "contextHash": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+  "mode": "CHOOSE",
+  "candidateRefs": [
+    "candidate-teaching-request"
+  ],
+  "evidenceRefs": [
+    "known-curriculum-fact"
+  ],
+  "reason": "Muốn học công pháp đã nghe biết; gửi đề nghị hợp lệ, không biết người dạy sẽ trả lời gì.",
+  "expiresTick": 14
+}

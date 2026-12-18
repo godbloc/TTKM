@@ -1,0 +1,55 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": [
+    "featureId",
+    "title",
+    "lifecycle",
+    "stages"
+  ],
+  "properties": {
+    "featureId": {
+      "type": "string"
+    },
+    "title": {
+      "type": "string"
+    },
+    "lifecycle": {
+      "enum": [
+        "research",
+        "design",
+        "specified",
+        "approved",
+        "implementing",
+        "testing",
+        "stabilized",
+        "redefined",
+        "released"
+      ]
+    },
+    "stages": {
+      "type": "object",
+      "required": [
+        "research",
+        "specification",
+        "approval",
+        "implementation",
+        "verification",
+        "stabilization",
+        "reference"
+      ],
+      "additionalProperties": {
+        "type": [
+          "string",
+          "null"
+        ]
+      }
+    },
+    "openQuestions": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  }
+}

@@ -1,0 +1,300 @@
+{
+  "id": "ttkm.journey.calculate",
+  "version": 1,
+  "category": "journey",
+  "title": "Hành trình",
+  "description": "Tính vận trình, chỉ số runtime, chiến đấu và kỹ năng.",
+  "engineFunction": "journey",
+  "effect": "read-only",
+  "domainGuard": false,
+  "context": {
+    "required": [
+      "now",
+      "seed"
+    ],
+    "schema": {
+      "$ref": "../../types/Context.json"
+    }
+  },
+  "inputs": [
+    {
+      "id": "state",
+      "direction": "input",
+      "required": true,
+      "schema": {
+        "$ref": "../../types/CharacterState.json"
+      },
+      "label": "Trạng thái nhân vật",
+      "typeId": "ttkm.type.CharacterState"
+    },
+    {
+      "id": "links",
+      "direction": "input",
+      "required": false,
+      "schema": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "status": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 40
+            },
+            "causeId": {
+              "type": [
+                "string",
+                "integer"
+              ]
+            },
+            "pairId": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 30
+            },
+            "side": {
+              "type": "string",
+              "enum": [
+                "VONG",
+                "CHAN"
+              ]
+            },
+            "strength": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 9007199254740991
+            }
+          },
+          "required": [
+            "status",
+            "causeId",
+            "pairId",
+            "side",
+            "strength"
+          ],
+          "additionalProperties": true
+        },
+        "minItems": 0,
+        "maxItems": 1000,
+        "default": []
+      },
+      "label": "Liên kết nhân quả",
+      "typeId": "json.array[json.object]"
+    },
+    {
+      "id": "worldMinute",
+      "direction": "input",
+      "required": false,
+      "schema": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 9007199254740991
+      },
+      "label": "Phút thế giới",
+      "optional": true,
+      "typeId": "json.integer"
+    },
+    {
+      "id": "transitionMatrix",
+      "direction": "input",
+      "required": false,
+      "schema": {
+        "type": "array",
+        "items": {
+          "type": "array",
+          "items": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "minItems": 30,
+          "maxItems": 30
+        },
+        "minItems": 30,
+        "maxItems": 30
+      },
+      "label": "Ma trận chuyển tiếp",
+      "optional": true,
+      "typeId": "json.array[json.array[json.number]]"
+    }
+  ],
+  "outputs": [
+    {
+      "id": "result",
+      "direction": "output",
+      "required": true,
+      "schema": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": true
+      },
+      "label": "Kết quả",
+      "pointer": "",
+      "typeId": "json.object"
+    },
+    {
+      "id": "runtimeStats",
+      "direction": "output",
+      "required": true,
+      "schema": {
+        "$ref": "../../types/RuntimeStats.json"
+      },
+      "label": "Chỉ số game",
+      "pointer": "/runtimeStats",
+      "typeId": "ttkm.type.RuntimeStats"
+    },
+    {
+      "id": "combatStats",
+      "direction": "output",
+      "required": true,
+      "schema": {
+        "$ref": "../../types/CombatStats.json"
+      },
+      "label": "Chỉ số chiến đấu",
+      "pointer": "/combatStats",
+      "typeId": "ttkm.type.CombatStats"
+    },
+    {
+      "id": "skills",
+      "direction": "output",
+      "required": true,
+      "schema": {
+        "$ref": "../../types/SkillList.json"
+      },
+      "label": "Kỹ năng sử dụng",
+      "pointer": "/skills",
+      "typeId": "ttkm.type.SkillList"
+    },
+    {
+      "id": "effects",
+      "direction": "output",
+      "required": true,
+      "schema": {
+        "$ref": "../../types/EffectSet.json"
+      },
+      "label": "Hiệu ứng",
+      "pointer": "/cultivationEffects",
+      "typeId": "ttkm.type.EffectSet"
+    }
+  ],
+  "example": null,
+  "kind": "function",
+  "execution": {
+    "transport": "ttkm-sdk-registry",
+    "method": "POST",
+    "path": "/api/v1/execute",
+    "stateWrites": false,
+    "deterministic": true
+  },
+  "inputSchema": {
+    "type": "object",
+    "properties": {
+      "state": {
+        "$ref": "../../types/CharacterState.json"
+      },
+      "links": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "status": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 40
+            },
+            "causeId": {
+              "type": [
+                "string",
+                "integer"
+              ]
+            },
+            "pairId": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 30
+            },
+            "side": {
+              "type": "string",
+              "enum": [
+                "VONG",
+                "CHAN"
+              ]
+            },
+            "strength": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 9007199254740991
+            }
+          },
+          "required": [
+            "status",
+            "causeId",
+            "pairId",
+            "side",
+            "strength"
+          ],
+          "additionalProperties": true
+        },
+        "minItems": 0,
+        "maxItems": 1000,
+        "default": []
+      },
+      "worldMinute": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 9007199254740991
+      },
+      "transitionMatrix": {
+        "type": "array",
+        "items": {
+          "type": "array",
+          "items": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "minItems": 30,
+          "maxItems": 30
+        },
+        "minItems": 30,
+        "maxItems": 30
+      }
+    },
+    "required": [
+      "state"
+    ],
+    "additionalProperties": false
+  },
+  "outputSchema": {
+    "type": "object",
+    "properties": {
+      "result": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": true
+      },
+      "runtimeStats": {
+        "$ref": "../../types/RuntimeStats.json"
+      },
+      "combatStats": {
+        "$ref": "../../types/CombatStats.json"
+      },
+      "skills": {
+        "$ref": "../../types/SkillList.json"
+      },
+      "effects": {
+        "$ref": "../../types/EffectSet.json"
+      }
+    },
+    "required": [
+      "result",
+      "runtimeStats",
+      "combatStats",
+      "skills",
+      "effects"
+    ],
+    "additionalProperties": false
+  }
+}

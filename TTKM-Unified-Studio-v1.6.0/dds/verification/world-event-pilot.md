@@ -1,0 +1,5 @@
+# World Event Engine pilot verification
+
+Engine unit checks executed on disposable state and temporary store: native catalog unchanged; world node registry; static graph invalid references/cycles/multiple writers/type/target; schedule and deterministic replay; Plugin/Addon, accepted child event and causal parent; native SDK call and external ID idempotency; pinned authored SDK subgraph with nested trace; conditional skip propagation; transactional rollback of state and child queue; zero-delay and causal depth limits; persistent draft revision, immutable deployment, reload and event trace. Nine grouped checks passed.
+
+Integration suite hub/tests/world-smoke.py verifies real Platform endpoints, HTML resources, Hub/DDS catalog alignment, persisted world trace, scheduler, catalog-drift stop and restart. See hub/QA-world.md for final run status. No Windows or browser visual certification, long-duration simulation, world DB/legacy migration, balancing, production event journaling or large-scale workload test. Prototype results must not be interpreted as approved gameplay logic.

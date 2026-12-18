@@ -1,0 +1,93 @@
+{
+  "id": "ttkm.huyen.forms",
+  "version": 1,
+  "category": "huyen",
+  "title": "28 thức",
+  "description": "Tính danh sách thức và các đường lĩnh hội.",
+  "engineFunction": "hiddenForms",
+  "effect": "read-only",
+  "domainGuard": false,
+  "context": {
+    "required": [
+      "now",
+      "seed"
+    ],
+    "schema": {
+      "$ref": "../../types/Context.json"
+    }
+  },
+  "inputs": [
+    {
+      "id": "state",
+      "direction": "input",
+      "required": true,
+      "schema": {
+        "$ref": "../../types/CharacterState.json"
+      },
+      "label": "Trạng thái nhân vật",
+      "typeId": "ttkm.type.CharacterState"
+    }
+  ],
+  "outputs": [
+    {
+      "id": "result",
+      "direction": "output",
+      "required": true,
+      "schema": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {},
+          "required": [],
+          "additionalProperties": true
+        },
+        "minItems": 28,
+        "maxItems": 28
+      },
+      "label": "Kết quả",
+      "pointer": "",
+      "typeId": "json.array[json.object]"
+    }
+  ],
+  "example": null,
+  "kind": "function",
+  "execution": {
+    "transport": "ttkm-sdk-registry",
+    "method": "POST",
+    "path": "/api/v1/execute",
+    "stateWrites": false,
+    "deterministic": true
+  },
+  "inputSchema": {
+    "type": "object",
+    "properties": {
+      "state": {
+        "$ref": "../../types/CharacterState.json"
+      }
+    },
+    "required": [
+      "state"
+    ],
+    "additionalProperties": false
+  },
+  "outputSchema": {
+    "type": "object",
+    "properties": {
+      "result": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {},
+          "required": [],
+          "additionalProperties": true
+        },
+        "minItems": 28,
+        "maxItems": 28
+      }
+    },
+    "required": [
+      "result"
+    ],
+    "additionalProperties": false
+  }
+}

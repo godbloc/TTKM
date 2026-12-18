@@ -1,0 +1,63 @@
+{
+  "type": "object",
+  "properties": {
+    "identity": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "birthDate": {
+          "type": "string",
+          "format": "date",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        },
+        "gender": {
+          "type": "string",
+          "enum": [
+            "nam",
+            "nu"
+          ]
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "birthDate",
+        "gender"
+      ],
+      "additionalProperties": true
+    },
+    "mind": {
+      "type": "object",
+      "properties": {},
+      "required": [],
+      "additionalProperties": true
+    },
+    "spirit": {
+      "type": "object",
+      "properties": {},
+      "required": [],
+      "additionalProperties": true
+    },
+    "cultivationLevel": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 60
+    }
+  },
+  "required": [
+    "identity",
+    "mind",
+    "spirit",
+    "cultivationLevel"
+  ],
+  "additionalProperties": true
+}

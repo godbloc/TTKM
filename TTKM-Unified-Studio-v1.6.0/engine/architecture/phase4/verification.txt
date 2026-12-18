@@ -1,0 +1,10 @@
+Phase 4 — test results, Node 24.24.0 on Linux
+PASS Engine and SDK source identity compared with Phase 3 (byte-for-byte).
+PASS Phase 4 compiler/runtime: all 30 SDK descriptors, 4 Platform nodes, reversed node list topo scheduling, strict type checks, missing input, version/catalog pin, duplicate port and node, invalid schema/context, cyclic graphs, runtime domain failure, missing parameter, distinct creation IDs, deterministic calculations.
+PASS Persistent store: separate projects, sample graphs, revision conflicts, port, restart/read back; no Engine DB.
+PASS HTTP: static editor and preview assets, live catalog, compile/debug run, saved graph run, create project, save/reopen, invalid request and same-origin rejection.
+PASS JavaScript syntax and static HTML IDs/script paths.
+PASS Phase 3: 30 successful SDK functions, 3 expected domain errors, registry example graph.
+PASS Phase 1/2: 18 calculations, 4 catalogs, historical engine hash and canonical scripts.
+PASS Game SDK legacy wrapper and all 22 web APIs, HTML scripts and 34 algorithm URLs.
+Browser UI interaction NOT verified: local Chromium executable missing and cloud browser connection refused to local server. Windows/real ProgramData NOT verified. All persistent storage tests used temporary paths.

@@ -1,0 +1,34 @@
+{
+  "format": "TTKM.ActionRequest",
+  "schemaVersion": "0.1.0",
+  "commandId": "cmd-demo-001",
+  "idempotencyKey": "entry-demo-001",
+  "definitionRef": {
+    "id": "social.request-teaching",
+    "version": "0.1.0"
+  },
+  "worldId": "sandbox-world",
+  "actor": {
+    "worldId": "sandbox-world",
+    "entityId": "student-01",
+    "expectedVersion": 1
+  },
+  "targets": [
+    {
+      "worldId": "sandbox-world",
+      "entityId": "teacher-01",
+      "expectedVersion": 2
+    }
+  ],
+  "args": {
+    "knownCurriculumRef": "curriculum-example"
+  },
+  "knowledgeViewRef": "belief-view-demo",
+  "proposedAtTick": 12,
+  "expiresAtTick": 14,
+  "origin": "PLAYER",
+  "causalEventRefs": [
+    "fact-intention-01"
+  ],
+  "confirmationRef": "confirm-demo-01"
+}

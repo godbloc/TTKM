@@ -1,0 +1,14 @@
+{
+  "id": "ttkm.world.simulation-lab",
+  "release": "1.0.0",
+  "title": "World Data & Event Simulation Lab",
+  "description": "Read-only, bounded deterministic scenario A/B runs of WorldGraph. No live world writes.",
+  "entry": "ui/index.html",
+  "apis": [
+    "world/demo",
+    "world/list",
+    "world/draft",
+    "platform/projects",
+    "simulation/run"
+  ]
+}

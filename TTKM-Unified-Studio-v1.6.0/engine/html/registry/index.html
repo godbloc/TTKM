@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TTKM · SDK Registry</title><meta name="description" content="Khám phá function, kiểu dữ liệu và thử lời gọi SDK dành cho Node Editor.">
+<link rel="stylesheet" href="../sdk/ui.css">
+<style>
+body{max-width:1400px;margin:0 auto;padding:24px} .layout{display:grid;grid-template-columns:minmax(240px,310px) minmax(0,1fr);gap:16px}.sidebar{align-self:start;position:sticky;top:12px;max-height:88vh;overflow:auto}.list{display:grid;gap:4px;margin-top:10px}.list button{text-align:left;width:100%;white-space:normal;overflow-wrap:anywhere}.list button.active{border-color:#79cba7;background:#223c36}.ports{display:grid;grid-template-columns:1fr 1fr;gap:12px}.port{border-bottom:1px solid #425148;padding:10px 0;overflow-wrap:anywhere}.port:last-child{border-bottom:0}.port code{font-size:12px}.controls{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.controls label{display:flex;flex-direction:column;flex:1;min-width:130px}textarea{width:100%;min-height:150px;box-sizing:border-box;font-family:monospace}pre{max-height:420px;overflow:auto;overflow-wrap:anywhere;white-space:pre-wrap}#status{white-space:pre-wrap;overflow-wrap:anywhere}.heading{overflow-wrap:anywhere}.count{opacity:.75}button{cursor:pointer}button:disabled{opacity:.5;cursor:not-allowed} @media(max-width:760px){body{padding:12px}.layout,.ports{grid-template-columns:1fr}.sidebar{position:static;max-height:300px}}
+</style></head><body>
+<nav><a href="../">TTKM / SDK</a><a href="../lab/">API Lab</a><a href="/api/v1/node-catalog">Node Catalog JSON</a></nav>
+<h1>SDK Function Registry</h1><p id="meta">Đang nạp registry…</p>
+<div class="layout">
+ <aside class="panel sidebar"><input id="search" placeholder="Tìm ID hoặc tên function" aria-label="Tìm function"><select id="category" aria-label="Nhóm function"><option value="">Tất cả nhóm</option></select><p id="count" class="count"></p><div id="list" class="list"></div></aside>
+ <main>
+ <section class="panel"><div class="controls"><small id="effect"></small><button id="export" disabled>Xuất Node Catalog</button></div><h2 id="title" class="heading">Chọn function</h2><code id="id"></code><p id="description"></p>
+ <div class="ports"><div><h3>Input ports</h3><div id="inputs"></div></div><div><h3>Output ports</h3><div id="outputs"></div></div></div>
+ <details><summary>Descriptor &amp; schema</summary><pre id="descriptor"></pre></details></section>
+ <section class="panel"><h2>Function Lab</h2><p>Chỉ mô phỏng; không ghi ProgramData. Nếu cần trạng thái nhân vật, tạo từ function Khởi tạo nhân vật hoặc dùng mẫu.</p>
+ <div class="controls"><label>Clock UTC<input id="now" value="0620-01-01T00:00:00.000Z"></label><label>Seed<input type="number" id="seed" min="0" max="4294967295" value="1"></label><label>Character ID<input id="charId" value="registry-preview-1"></label></div>
+ <label for="json">Inputs JSON</label><textarea id="json" spellcheck="false">{}</textarea>
+ <div class="controls"><button id="sample" disabled>Tạo state mẫu</button><button id="validate" disabled>Validate</button><button id="execute" disabled>Execute</button></div>
+ <p role="status" id="status"></p><pre id="result"></pre></section>
+ </main></div>
+<script src="../sdk/ttkm.js"></script><script>
+const $=id=>document.getElementById(id);
+let catalog,selected,busy=false;
+function text(tag,value,cls){const e=document.createElement(tag);e.textContent=value;if(cls)e.className=cls;return e}
+function schemaName(s){return s.$ref?s.$ref.split('/').at(-1):Array.isArray(s.type)?s.type.join(' | '):s.type+(s.items?' <'+schemaName(s.items)+'>':'')}
+function showPorts(id,ports){const el=$(id);el.replaceChildren();if(!ports.length)el.append(text('small','Không có cổng'));for(const p of ports){const block=text('div','','port');block.append(text('b',p.id),text('small',' · '+p.label),text('div',schemaName(p.schema)+(p.required?' · bắt buộc':' · tùy chọn')));if(Object.hasOwn(p.schema,'default'))block.append(text('code','Mặc định: '+JSON.stringify(p.schema.default)));el.append(block)}}
+function controls(){for(const id of ['validate','execute','sample'])$(id).disabled=busy||!selected}
+function renderList(){const q=$('search').value.toLowerCase(),c=$('category').value;const rows=catalog.nodes.filter(n=>(!c||n.category===c)&&[n.id,n.title,n.description].join(' ').toLowerCase().includes(q));$('count').textContent=rows.length+' / '+catalog.nodes.length+' functions';$('list').replaceChildren();for(const n of rows){const b=text('button',n.title,n===selected?'active':'');b.type='button';b.onclick=()=>choose(n);$('list').append(b)}}
+function choose(n){selected=n;$('title').textContent=n.title;$('id').textContent=n.id+' · v'+n.version;$('effect').textContent=n.effect==='candidate-state'?'CANDIDATE STATE · không lưu':'READ ONLY';$('description').textContent=n.description;showPorts('inputs',n.inputs);showPorts('outputs',n.outputs);$('descriptor').textContent=JSON.stringify(n,null,2);$('json').value=JSON.stringify(n.example??{},null,2);$('result').textContent='';$('status').textContent='';renderList();controls()}
+function context(){const raw=$('seed').value;if(!raw.trim())throw Error('Seed bắt buộc');return {now:$('now').value,seed:Number(raw),...($('charId').value?{id:$('charId').value}:{})}}
+function call(n,inputs){return {functionId:n.id,functionVersion:n.version,catalogHash:catalog.catalogHash,context:context(),inputs}}
+async function run(kind){const node=selected;busy=true;controls();$('status').textContent='Đang xử lý…';$('result').textContent='';try{const v=JSON.parse($('json').value);const r=await TTKM[kind](call(node,v));if(selected===node){$('result').textContent=JSON.stringify(r,null,2);$('status').textContent=kind==='validate'?'Hợp lệ về cấu trúc; chưa xác thực điều kiện nghiệp vụ.':'Hoàn tất mô phỏng.'}}catch(e){if(selected===node)$('status').textContent=[e.code,e.path,e.message].filter(Boolean).join(' · ')}finally{busy=false;controls()}}
+$('validate').onclick=()=>run('validate');$('execute').onclick=()=>run('execute');
+$('sample').onclick=async()=>{const n=selected;busy=true;controls();try{const c=catalog.nodes.find(n=>n.id==='ttkm.character.create');const r=await TTKM.execute({...call(c,c.example),select:['state']});const state=r.outputs.state,v=JSON.parse($('json').value);let filled=0;for(const p of n.inputs)if(p.schema.$ref==='#/$defs/CharacterState'){v[p.id]=structuredClone(state);if(p.id==='right')v[p.id].identity.id+='-right';filled++}if(selected===n){$('json').value=JSON.stringify(v,null,2);$('status').textContent=filled?'Đã điền '+filled+' cổng CharacterState.':'Function không nhận CharacterState.'}}catch(e){$('status').textContent=e.message}finally{busy=false;controls()}};
+$('export').onclick=()=>{const href=URL.createObjectURL(new Blob([JSON.stringify(catalog,null,2)],{type:'application/json'})),a=document.createElement('a');a.href=href;a.download='TTKM-node-catalog.json';a.click();setTimeout(()=>URL.revokeObjectURL(href),1000)};
+$('search').oninput=$('category').onchange=()=>{if(catalog)renderList()};
+TTKM['node-catalog']().then(c=>{catalog=c;$('meta').textContent='SDK '+c.sdkVersion+' · Contract '+c.contractVersion+' · Engine '+c.engineVersion+' · '+c.nodes.length+' functions';for(const x of [...new Set(c.nodes.map(n=>n.category))].sort()){const o=text('option',x);o.value=x;$('category').append(o)}$('export').disabled=false;choose(c.nodes.find(n=>n.id==='ttkm.combat.resolveElementalDamage'))}).catch(e=>$('meta').textContent=e.message);
+</script></body></html>

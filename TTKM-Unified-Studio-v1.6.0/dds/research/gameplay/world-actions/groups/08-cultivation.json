@@ -1,0 +1,63 @@
+{
+  "format": "TTKM.ActionSourceInventory",
+  "version": "0.1.0",
+  "category": "CULTIVATION",
+  "verifiedWorldActionCountInAudit": 0,
+  "wholeProjectActionCount": null,
+  "labSelectorCount": 2,
+  "otherSourceRefs": 2,
+  "sourceRecords": [
+    {
+      "group": "08",
+      "namespace": "equipment",
+      "sourceId": "REFINE",
+      "name": "Luyện khí binh khí",
+      "kind": "LAB_SELECTABLE",
+      "function": "Luyện vật đang sử dụng, có điều kiện MP và cap Lab",
+      "actor": "nhân vật đại diện Lab",
+      "target": "self/binh khí",
+      "dependencies": "WS-05,18",
+      "priority": "P2/P4",
+      "candidateMapping": "cultivation.refine"
+    },
+    {
+      "group": "08",
+      "namespace": "equipment.step",
+      "sourceId": "TRAIN",
+      "name": "Luyện công",
+      "kind": "LAB_SELECTABLE",
+      "function": "Một chu kỳ luyện công binh khí, tích kết quả Lab",
+      "actor": "nhân vật Lab",
+      "target": "self/binh khí",
+      "dependencies": "WS-03,05",
+      "priority": "P2",
+      "candidateMapping": "cultivation.practice"
+    },
+    {
+      "group": "08",
+      "namespace": "asset",
+      "sourceId": "UNSEAL",
+      "name": "Khai phong",
+      "kind": "DOMAIN_OP",
+      "function": "Tạo Identity từ Phong Vật đã có trong kho CHAR/NPC; legacy dùng random/Date.now",
+      "actor": "quản trị kho/chủ vật đại diện",
+      "target": "sealed lot/item",
+      "dependencies": "WS-05,18",
+      "priority": "P2/P4",
+      "candidateMapping": "cultivation.unseal, pin seed/context"
+    },
+    {
+      "group": "08",
+      "namespace": "karma",
+      "sourceId": "Truyền thừa",
+      "name": "Truyền thừa",
+      "kind": "INTERACTION_LABEL",
+      "function": "Loại phiên tính Đạo duyên, không truyền skill thật",
+      "actor": "người tham dự phiên",
+      "target": "quan hệ cặp",
+      "dependencies": "WS-05,10,22",
+      "priority": "P4/P6",
+      "candidateMapping": "teach/learn actions + verified outcome"
+    }
+  ]
+}

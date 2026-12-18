@@ -1,0 +1,28 @@
+{
+  "format": "TTKM.dds.registry",
+  "schemaVersion": "2.0.0",
+  "id": "dds.registry.canon",
+  "title": "Canon Index",
+  "summary": "Tham chiếu kinh văn và tư liệu gốc, không sao chép mã HTML.",
+  "children": [],
+  "entries": [
+    {
+      "id": "dds.canon.sources",
+      "title": "Nguồn kinh văn & tư liệu",
+      "kind": "canon.index",
+      "summary": "Ba nguồn gốc trong Project, liên kết bằng tên và fingerprint.",
+      "path": "source-index.json",
+      "revision": 1,
+      "documentationStatus": "review",
+      "implementationStatus": "unknown",
+      "references": [
+        {
+          "id": "dds.domain.boundaries",
+          "relation": "requires"
+        }
+      ],
+      "provenance": "Project Sources snapshot",
+      "sha256": "3a8b59c02abe3664af8d5c20a925f7e054f44f4d2132c9c9ca531c66d7ff02c3"
+    }
+  ]
+}

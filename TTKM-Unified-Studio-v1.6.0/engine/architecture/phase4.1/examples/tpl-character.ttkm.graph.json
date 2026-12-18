@@ -1,0 +1,71 @@
+{
+  "format": "TTKM.platform.graph",
+  "graphVersion": 1,
+  "id": "tpl-character",
+  "name": "Hồ sơ nhân vật",
+  "catalogHash": "add5bf124557eca23b0b3e5ac4c1912ad3a1f0843376311fcd99185476f43940",
+  "context": {
+    "now": "0620-01-01T00:00:00.000Z",
+    "seed": 17,
+    "id": "game-character"
+  },
+  "nodes": [
+    {
+      "id": "create",
+      "kind": "sdk",
+      "functionId": "ttkm.character.create",
+      "functionVersion": 1,
+      "x": 40,
+      "y": 60,
+      "inputs": {
+        "input": {
+          "name": "Lý An",
+          "birthDate": "0600-01-01",
+          "gender": "nu"
+        }
+      }
+    },
+    {
+      "id": "profile",
+      "kind": "game",
+      "templateId": "game.character.profile",
+      "templateVersion": 1,
+      "x": 375,
+      "y": 60,
+      "inputs": {
+        "biography": "",
+        "displayName": ""
+      }
+    },
+    {
+      "id": "output",
+      "kind": "output",
+      "name": "character",
+      "typeId": "ttkm.type.GameCharacter",
+      "x": 715,
+      "y": 60
+    }
+  ],
+  "edges": [
+    {
+      "from": {
+        "node": "create",
+        "port": "state"
+      },
+      "to": {
+        "node": "profile",
+        "port": "state"
+      }
+    },
+    {
+      "from": {
+        "node": "profile",
+        "port": "character"
+      },
+      "to": {
+        "node": "output",
+        "port": "value"
+      }
+    }
+  ]
+}

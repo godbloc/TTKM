@@ -1,0 +1,273 @@
+{
+  "id": "NPC_0287FEAA26E984535885C613BE05CCDFE",
+  "name": "Lận Thuần Tường",
+  "gender": "nu",
+  "birthDate": "0566-08-19",
+  "worldYear": 618,
+  "createdAtUtc": "0618-08-19T00:00:00.000Z",
+  "clan": "Nguyệt Loạn Lận Thị",
+  "faction": "Giang Hồ",
+  "group": "CLAN",
+  "status": "CONCEPT",
+  "role": "Du Hiệp",
+  "path": "Văn Đạo",
+  "sect": "Thương Môn",
+  "reputation": 7,
+  "rank": "B",
+  "level": 72,
+  "cultivationTarget": 36,
+  "koanCount": 24,
+  "seed": 42,
+  "biography": "Sinh tại Nguyệt Loạn, đọc hết Tàng Thư Các năm 578, gia nhập Thương Môn năm 583. Năm 618, bà điều tra bí mật Thiên Cơ Loạn Thư.",
+  "familyHistory": "Lận thị lập tộc năm 318, hưng thịnh từ 420 đến 548 rồi suy vi đến năm 590.",
+  "career": "583 · Gia nhập Thương Môn\n588 · Phát hiện Nguyệt Hải Tàn Thiên\n610 · Trở thành khách khanh\n618 · Điều tra bí mật Thiên Cơ Loạn Thư",
+  "epic": {
+    "identity": {
+      "as_of": "0618-08-19",
+      "race": "Nhân Tộc",
+      "origin": "Nguyệt Loạn",
+      "region": "Đông Hải",
+      "status": "Alive",
+      "alignment": "Neutral",
+      "title": [
+        "Hải Phong Thư Khách",
+        "Nữ Quân Sư Đông Hải"
+      ]
+    },
+    "family": {
+      "ancestor": [
+        "Lận Trường Hà",
+        "Lận Thanh Uyên"
+      ],
+      "father": {
+        "name": "Lận Văn Dật",
+        "status": "Đã mất"
+      },
+      "mother": {
+        "name": "Tô Mộng Dao",
+        "status": "Mất tích"
+      },
+      "siblings": [],
+      "descendants": []
+    },
+    "clan_history": {
+      "founding_year": 318,
+      "prosperity_period": "420-548",
+      "decline_period": "548-590",
+      "major_events": [
+        "Loạn Nguyệt Chi Dạ",
+        "Hải Minh Chiến Tranh",
+        "Mất Tích Thiên Cơ Loạn Thư"
+      ],
+      "clan_goal": [
+        "Phục hưng Lận thị",
+        "Khôi phục truyền thừa",
+        "Điều tra chân tướng biến cố"
+      ]
+    },
+    "combat": {
+      "realm": "Cảnh Lương"
+    },
+    "reputation": {
+      "east_sea": 34,
+      "merchant_union": 51
+    },
+    "attributes": {
+      "strength": 43,
+      "agility": 74,
+      "intelligence": 91,
+      "charisma": 82,
+      "perception": 88,
+      "luck": 65
+    },
+    "roles": {
+      "secondary": [
+        "Mưu sĩ",
+        "Học giả",
+        "Nhà khảo cổ"
+      ]
+    },
+    "occupation": {
+      "current": [
+        "Khách Khanh Thương Môn",
+        "Hành Giả Đông Hải"
+      ]
+    },
+    "cultivation_path": {
+      "heritage": [
+        "Nguyệt Hải Tàn Thiên"
+      ],
+      "martial_arts": [
+        "Hải Tâm Tàng Châm",
+        "Nguyệt Ảnh Bút Trận"
+      ],
+      "secret_arts": [
+        "Thiên Cơ Thập Nhị Cục",
+        "Loạn Thư Chân Giải"
+      ],
+      "mastery": {
+        "needle": 84,
+        "formation": 91,
+        "poison": 67,
+        "strategy": 95
+      }
+    },
+    "personality": {
+      "archetype": "Strategist",
+      "traits": [
+        "Bình tĩnh",
+        "Thận trọng",
+        "Hiếu tri thức",
+        "Giàu trách nhiệm"
+      ],
+      "flaws": [
+        "Đa nghi",
+        "Quá tính toán",
+        "Ít bộc lộ cảm xúc"
+      ]
+    },
+    "motivation": {
+      "short_term": [
+        "Thu thập cổ thư"
+      ],
+      "medium_term": [
+        "Điều tra Loạn Nguyệt Chi Dạ"
+      ],
+      "long_term": [
+        "Phục hưng Lận thị"
+      ]
+    },
+    "relationships": [
+      {
+        "type": "Ally",
+        "name": "Hải Vân thương hội"
+      },
+      {
+        "type": "Ally",
+        "name": "Chưởng môn Thương Môn"
+      },
+      {
+        "type": "Rival",
+        "name": "Hải Minh Cung"
+      },
+      {
+        "type": "Enemy",
+        "name": "Hắc Triều Hội"
+      },
+      {
+        "type": "Mentor",
+        "name": "Tô Mộng Dao"
+      },
+      {
+        "type": "Student",
+        "name": "Chu Yên Nhi"
+      }
+    ],
+    "timeline": [
+      {
+        "year": 566,
+        "event": "Sinh ra tại Nguyệt Loạn"
+      },
+      {
+        "year": 578,
+        "event": "Đọc hết Tàng Thư Các"
+      },
+      {
+        "year": 583,
+        "event": "Gia nhập Thương Môn"
+      },
+      {
+        "year": 588,
+        "event": "Phát hiện Nguyệt Hải Tàn Thiên"
+      },
+      {
+        "year": 610,
+        "event": "Trở thành khách khanh"
+      },
+      {
+        "year": 618,
+        "event": "Điều tra bí mật Thiên Cơ Loạn Thư"
+      }
+    ],
+    "story_arc": [
+      {
+        "id": "chapter_1",
+        "name": "Hải Vụ Đông Hải",
+        "status": "completed",
+        "scene": "Sương phủ bến Đông Hải. Khi trả tiền đò, Lận Thuần Tường nhận ra tờ giấy gói tiền lẻ là một góc gia phả. Trên mép giấy còn nguyên vết kim khâu kép của mẹ nàng.",
+        "conflict": "Chủ đò sắp rời bến. Ai đã đưa ông cuốn sổ ấy?",
+        "ally_text": "Hỏi người thu thuế bến",
+        "solo_text": "Theo đò sang bờ bắc",
+        "ally_result": "Hải Vân thương hội gửi lại sổ thuế có tên kho sách cũ.",
+        "solo_result": "Chủ đò chỉ cho nàng kho sách đã bị bỏ hoang từ đêm loạn."
+      },
+      {
+        "id": "chapter_2",
+        "name": "Bí Mật Nguyệt Loạn",
+        "status": "active",
+        "scene": "Trong kho sách Nguyệt Loạn, Chu Yên Nhi đọc tên những người đã mất. Tới dòng Tô Mộng Dao, nàng khựng lại. Bên cạnh tên mẹ của sư phụ là một biên nhận trả sách, đề ngày sau đêm loạn mười năm.",
+        "conflict": "Hải Vân thương hội giữ sổ đối chiếu, nhưng đòi ghi tên người tìm được biên nhận. Yên Nhi nắm chặt tay áo sư phụ.",
+        "ally_text": "Nhờ thương hội đối chiếu",
+        "solo_text": "Giấu tên Yên Nhi, mang sổ về từ đường",
+        "ally_result": "Thương hội xác nhận nét ký và giao hai bản chép cho Thuần Tường. Tên Yên Nhi đã lọt vào sổ khách.",
+        "solo_result": "Thuần Tường bỏ lỡ chuyến thuyền chở cổ thư. Đổi lại, Yên Nhi có thể âm thầm mời các gia đình sống sót về họp.",
+        "solo_next": "chapter_4"
+      },
+      {
+        "id": "chapter_3",
+        "name": "Loạn Thư Tái Hiện",
+        "status": "locked",
+        "goal": "Xác minh bản chép Thiên Cơ Loạn Thư",
+        "scene": "Đặt hai bản chép cạnh nhau, Thuần Tường thấy những chữ mất nét ghép thành tên mười bảy nhà từng che chở con cháu Lận thị. Ngoài cửa có tiếng người hỏi tìm Yên Nhi.",
+        "conflict": "Mang nguyên bản về sẽ chứng minh công lao của mười bảy nhà, nhưng cũng để lộ nơi ở của họ.",
+        "ally_text": "Gửi bản gốc cho thương hội bảo quản",
+        "solo_text": "Chỉ chép lại những trang đã che tên",
+        "ally_result": "Thương hội niêm phong danh sách, hứa cử người đến từ đường làm chứng.",
+        "solo_result": "Yên Nhi đem bản chép về từ đường. Mười bảy nhà vẫn được an toàn, nhưng lời kể thiếu người làm chứng."
+      },
+      {
+        "id": "chapter_4",
+        "name": "Trung Hưng Lận Thị",
+        "status": "locked",
+        "scene": "Trên án thờ Lận thị còn một chỗ trống. Thuần Tường đặt biên nhận trả sách vào đó. Một đứa trẻ hỏi liệu người không mang họ Lận có được ghi tên vào gia phả mới.",
+        "conflict": "Mở cửa từ đường cho mọi nhà từng cưu mang Lận thị, hay giữ gia phả trong tộc để bảo vệ những người còn lưu lạc?",
+        "ally_text": "Mở học đường chung",
+        "solo_text": "Giữ phả kín, chia sách cho từng nhà",
+        "ally_result": "Kết · Đèn sáng Đông Hải. Mùa xuân sau, Yên Nhi dạy lớp học đầu tiên. Đứa trẻ hôm ấy được ghi tên ở trang mở đầu với tư cách người chép sử.",
+        "solo_result": "Kết · Mạch ngầm Nguyệt Loạn. Từ đường vẫn đóng cửa. Mỗi năm, từ những làng chài xa xôi lại có một trang gia phả được lặng lẽ gửi về."
+      }
+    ],
+    "narrative": {
+      "importance": "MajorNPC",
+      "plot_tags": [
+        "ClanRevival",
+        "LostInheritance",
+        "EastSeaPolitics",
+        "AncientSecrets"
+      ],
+      "secrets": [
+        "Biết vị trí một phần Thiên Cơ Loạn Thư",
+        "Nghi ngờ thủ phạm Loạn Nguyệt Chi Dạ"
+      ],
+      "reveal_conditions": [
+        "reputation >= 40",
+        "quest_moon_03_complete"
+      ]
+    },
+    "journal": {
+      "memories": [
+        "Gặp sư phụ lần đầu",
+        "Vụ thảm sát gia tộc"
+      ],
+      "beliefs": [
+        "Tri thức mạnh hơn vũ lực"
+      ],
+      "fears": [
+        "Lận thị diệt vong"
+      ],
+      "ambitions": [
+        "Trở thành người tái thiết gia tộc"
+      ]
+    }
+  }
+}

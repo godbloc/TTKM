@@ -1,0 +1,121 @@
+{
+  "format": "TTKM.platform.graph",
+  "graphVersion": 1,
+  "id": "character-build",
+  "name": "Khởi tạo nhân vật",
+  "catalogHash": "add5bf124557eca23b0b3e5ac4c1912ad3a1f0843376311fcd99185476f43940",
+  "context": {
+    "now": "0620-01-01T00:00:00.000Z",
+    "seed": 17,
+    "id": "game-character"
+  },
+  "nodes": [
+    {
+      "id": "character",
+      "kind": "input",
+      "typeId": "ttkm.type.CharacterInput",
+      "x": 50,
+      "y": 150,
+      "name": "character",
+      "value": {
+        "name": "Lý An",
+        "birthDate": "0600-01-01",
+        "gender": "nu"
+      }
+    },
+    {
+      "id": "create",
+      "kind": "sdk",
+      "functionId": "ttkm.character.create",
+      "functionVersion": 1,
+      "x": 365,
+      "y": 125,
+      "inputs": {}
+    },
+    {
+      "id": "snapshot",
+      "kind": "sdk",
+      "functionId": "ttkm.character.snapshot",
+      "functionVersion": 1,
+      "x": 680,
+      "y": 125,
+      "inputs": {}
+    },
+    {
+      "id": "hp",
+      "kind": "property",
+      "typeId": "ttkm.type.BaseStats",
+      "x": 1015,
+      "y": 100,
+      "property": "HP"
+    },
+    {
+      "id": "stats",
+      "kind": "output",
+      "typeId": "ttkm.type.BaseStats",
+      "x": 1015,
+      "y": 310,
+      "name": "stats"
+    },
+    {
+      "id": "health",
+      "kind": "output",
+      "typeId": "json.number",
+      "x": 1320,
+      "y": 100,
+      "name": "health"
+    }
+  ],
+  "edges": [
+    {
+      "from": {
+        "node": "character",
+        "port": "value"
+      },
+      "to": {
+        "node": "create",
+        "port": "input"
+      }
+    },
+    {
+      "from": {
+        "node": "create",
+        "port": "state"
+      },
+      "to": {
+        "node": "snapshot",
+        "port": "state"
+      }
+    },
+    {
+      "from": {
+        "node": "snapshot",
+        "port": "stats"
+      },
+      "to": {
+        "node": "hp",
+        "port": "object"
+      }
+    },
+    {
+      "from": {
+        "node": "snapshot",
+        "port": "stats"
+      },
+      "to": {
+        "node": "stats",
+        "port": "value"
+      }
+    },
+    {
+      "from": {
+        "node": "hp",
+        "port": "value"
+      },
+      "to": {
+        "node": "health",
+        "port": "value"
+      }
+    }
+  ]
+}

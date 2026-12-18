@@ -1,0 +1,211 @@
+{
+  "id": "ttkm.character.snapshot",
+  "version": 1,
+  "category": "character",
+  "title": "Chỉ số hiện tại",
+  "description": "Tính trạng thái và chỉ số hiện hành mà không thay đổi dữ liệu.",
+  "engineFunction": "snapshot",
+  "effect": "read-only",
+  "domainGuard": false,
+  "context": {
+    "required": [
+      "now",
+      "seed"
+    ],
+    "schema": {
+      "$ref": "../../types/Context.json"
+    }
+  },
+  "inputs": [
+    {
+      "id": "state",
+      "direction": "input",
+      "required": true,
+      "schema": {
+        "$ref": "../../types/CharacterState.json"
+      },
+      "label": "Trạng thái nhân vật",
+      "typeId": "ttkm.type.CharacterState"
+    },
+    {
+      "id": "previewLevel",
+      "direction": "input",
+      "required": false,
+      "schema": {
+        "type": [
+          "integer",
+          "null"
+        ],
+        "minimum": 0,
+        "maximum": 60,
+        "default": null
+      },
+      "label": "Tầng mô phỏng",
+      "typeId": "json.integer|null"
+    },
+    {
+      "id": "previewTier",
+      "direction": "input",
+      "required": false,
+      "schema": {
+        "type": [
+          "integer",
+          "null"
+        ],
+        "minimum": 1,
+        "maximum": 10,
+        "default": null
+      },
+      "label": "Cấp bàn mô phỏng",
+      "typeId": "json.integer|null"
+    },
+    {
+      "id": "balanceMode",
+      "direction": "input",
+      "required": false,
+      "schema": {
+        "$ref": "../../types/BalanceMode.json",
+        "type": [
+          "string",
+          "null"
+        ],
+        "enum": [
+          "natural",
+          "balanced",
+          null
+        ],
+        "default": null
+      },
+      "label": "Chế độ cân bằng",
+      "typeId": "ttkm.type.BalanceMode"
+    }
+  ],
+  "outputs": [
+    {
+      "id": "result",
+      "direction": "output",
+      "required": true,
+      "schema": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": true
+      },
+      "label": "Kết quả",
+      "pointer": "",
+      "typeId": "json.object"
+    },
+    {
+      "id": "stats",
+      "direction": "output",
+      "required": true,
+      "schema": {
+        "$ref": "../../types/BaseStats.json"
+      },
+      "label": "Bát Đồ",
+      "pointer": "/growth/stats",
+      "typeId": "ttkm.type.BaseStats"
+    },
+    {
+      "id": "astro",
+      "direction": "output",
+      "required": true,
+      "schema": {
+        "$ref": "../../types/Astro.json"
+      },
+      "label": "Thiên mệnh",
+      "pointer": "/astro",
+      "typeId": "ttkm.type.Astro"
+    },
+    {
+      "id": "elements",
+      "direction": "output",
+      "required": true,
+      "schema": {
+        "$ref": "../../types/Elements.json"
+      },
+      "label": "Ngũ hành",
+      "pointer": "/elements",
+      "typeId": "ttkm.type.Elements"
+    }
+  ],
+  "example": null,
+  "kind": "function",
+  "execution": {
+    "transport": "ttkm-sdk-registry",
+    "method": "POST",
+    "path": "/api/v1/execute",
+    "stateWrites": false,
+    "deterministic": true
+  },
+  "inputSchema": {
+    "type": "object",
+    "properties": {
+      "state": {
+        "$ref": "../../types/CharacterState.json"
+      },
+      "previewLevel": {
+        "type": [
+          "integer",
+          "null"
+        ],
+        "minimum": 0,
+        "maximum": 60,
+        "default": null
+      },
+      "previewTier": {
+        "type": [
+          "integer",
+          "null"
+        ],
+        "minimum": 1,
+        "maximum": 10,
+        "default": null
+      },
+      "balanceMode": {
+        "$ref": "../../types/BalanceMode.json",
+        "type": [
+          "string",
+          "null"
+        ],
+        "enum": [
+          "natural",
+          "balanced",
+          null
+        ],
+        "default": null
+      }
+    },
+    "required": [
+      "state"
+    ],
+    "additionalProperties": false
+  },
+  "outputSchema": {
+    "type": "object",
+    "properties": {
+      "result": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": true
+      },
+      "stats": {
+        "$ref": "../../types/BaseStats.json"
+      },
+      "astro": {
+        "$ref": "../../types/Astro.json"
+      },
+      "elements": {
+        "$ref": "../../types/Elements.json"
+      }
+    },
+    "required": [
+      "result",
+      "stats",
+      "astro",
+      "elements"
+    ],
+    "additionalProperties": false
+  }
+}

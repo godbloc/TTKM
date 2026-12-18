@@ -1,0 +1,110 @@
+{
+  "format": "TTKM.ExtensionPackage",
+  "manifest": {
+    "id": "ext.world.shortage",
+    "kind": "addon",
+    "title": "Shortage Proposal (Demo)",
+    "description": "Example proposal from market tick; does not change world state.",
+    "dependencies": [
+      {
+        "id": "ext.world.market",
+        "version": "1.0.0"
+      }
+    ],
+    "extensionApi": "1.0.0",
+    "engineVersion": "7.0.0-alpha.2.2",
+    "sdkVersion": "2.0.0-alpha.3",
+    "version": "1.0.0"
+  },
+  "functions": [],
+  "rules": [
+    {
+      "id": "shortage",
+      "title": "Shortage proposal",
+      "description": "Prototype threshold 1.25; emits a proposal, not a state mutation.",
+      "topic": "world.market.tick",
+      "emits": "world.market.shortage.proposed",
+      "inputs": {
+        "supply": {
+          "type": "number",
+          "min": 0,
+          "max": 1000000
+        },
+        "demand": {
+          "type": "number",
+          "min": 0,
+          "max": 1000000
+        }
+      },
+      "outputs": {
+        "pressure": {
+          "type": "number",
+          "min": 0,
+          "max": 2
+        },
+        "severity": {
+          "type": "number",
+          "min": 0,
+          "max": 1
+        }
+      },
+      "when": {
+        "op": "gt",
+        "args": [
+          {
+            "call": "ext.world.market.pressure",
+            "inputs": {
+              "supply": {
+                "input": "supply"
+              },
+              "demand": {
+                "input": "demand"
+              }
+            },
+            "output": "pressure"
+          },
+          1.25
+        ]
+      },
+      "expressions": {
+        "pressure": {
+          "call": "ext.world.market.pressure",
+          "inputs": {
+            "supply": {
+              "input": "supply"
+            },
+            "demand": {
+              "input": "demand"
+            }
+          },
+          "output": "pressure"
+        },
+        "severity": {
+          "op": "clamp",
+          "args": [
+            {
+              "op": "sub",
+              "args": [
+                {
+                  "call": "ext.world.market.pressure",
+                  "inputs": {
+                    "supply": {
+                      "input": "supply"
+                    },
+                    "demand": {
+                      "input": "demand"
+                    }
+                  },
+                  "output": "pressure"
+                },
+                1
+              ]
+            },
+            0,
+            1
+          ]
+        }
+      }
+    }
+  ]
+}

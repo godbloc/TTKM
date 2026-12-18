@@ -1,0 +1,24 @@
+<!doctype html><html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TTKM · HTML &amp; API</title><link rel="stylesheet" href="sdk/ui.css">
+<nav><a href="/">TTKM / ENGINE</a><a href="lab/">Thử API</a><a href="registry/">SDK Registry</a><a href="library/">Tra cứu</a><a href="game/">Chơi ngay</a></nav>
+<small id="info">Đang kết nối…</small><h1>Không gian HTML</h1>
+<p>Trang độc lập dùng chung dữ liệu và phép tính của Thôi Bối Tâm Kinh.</p>
+<main class="cards" id="pages"></main>
+<details open class="panel"><summary>Tạo trang mới</summary><p>Sao chép thư mục <code>html/starter/</code>, đổi tên thư mục, thay tiêu đề và nội dung. Tải lại trang này để mở bản mới. Chỉ thêm mã bạn tin cậy vì trang chạy cùng nguồn với Workspace.</p>
+<pre>&lt;script src="/html/sdk/ttkm.js"&gt;&lt;/script&gt;
+&lt;script&gt;
+  TTKM.skills({ limit: 5 }).then(data =&gt; console.table(data.items))
+&lt;/script&gt;</pre><a href="/api/v1/info">Xem danh sách phương thức và dữ liệu mẫu →</a></details>
+<script src="sdk/ttkm.js"></script><script>
+const info=document.querySelector('#info')
+Promise.all([TTKM.info(),TTKM.pages()]).then(([meta,pages])=>{
+ info.textContent='TTKM '+meta.version+'   /   API '+meta.api+'   /   '+meta.routes.length+' phương thức'
+ for(const p of pages){
+  const a=document.createElement('a');a.className='panel';a.href=p.url
+  for(const [tag,value] of [['code',p.path],['h2',p.title],['p',p.description||'Công cụ độc lập'],['b','Mở trang →']]){
+   const el=document.createElement(tag);el.textContent=value;a.append(el)
+  }
+  document.querySelector('#pages').append(a)
+ }
+}).catch(e=>info.textContent=e.message)
+</script></html>

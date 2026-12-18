@@ -1,0 +1,77 @@
+{
+  "id": "ttkm.character.validate",
+  "version": 1,
+  "category": "character",
+  "title": "Kiểm tra hồ sơ",
+  "description": "Xác thực và chuẩn hóa trạng thái theo Engine.",
+  "engineFunction": "validateProfile",
+  "effect": "candidate-state",
+  "domainGuard": false,
+  "context": {
+    "required": [
+      "now",
+      "seed"
+    ],
+    "schema": {
+      "$ref": "../../types/Context.json"
+    }
+  },
+  "inputs": [
+    {
+      "id": "state",
+      "direction": "input",
+      "required": true,
+      "schema": {
+        "$ref": "../../types/CharacterState.json"
+      },
+      "label": "Trạng thái nhân vật",
+      "typeId": "ttkm.type.CharacterState"
+    }
+  ],
+  "outputs": [
+    {
+      "id": "state",
+      "direction": "output",
+      "required": true,
+      "schema": {
+        "$ref": "../../types/CharacterState.json"
+      },
+      "label": "Trạng thái mới",
+      "pointer": "",
+      "typeId": "ttkm.type.CharacterState"
+    }
+  ],
+  "example": null,
+  "kind": "function",
+  "execution": {
+    "transport": "ttkm-sdk-registry",
+    "method": "POST",
+    "path": "/api/v1/execute",
+    "stateWrites": false,
+    "deterministic": true
+  },
+  "inputSchema": {
+    "type": "object",
+    "properties": {
+      "state": {
+        "$ref": "../../types/CharacterState.json"
+      }
+    },
+    "required": [
+      "state"
+    ],
+    "additionalProperties": false
+  },
+  "outputSchema": {
+    "type": "object",
+    "properties": {
+      "state": {
+        "$ref": "../../types/CharacterState.json"
+      }
+    },
+    "required": [
+      "state"
+    ],
+    "additionalProperties": false
+  }
+}

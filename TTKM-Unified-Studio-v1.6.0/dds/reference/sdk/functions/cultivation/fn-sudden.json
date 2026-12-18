@@ -1,0 +1,95 @@
+{
+  "id": "ttkm.cultivation.sudden",
+  "version": 1,
+  "category": "cultivation",
+  "title": "Đốn ngộ",
+  "description": "Ứng viên đốn ngộ tầng kế tiếp, cần đủ điều kiện.",
+  "engineFunction": "sudden",
+  "effect": "candidate-state",
+  "domainGuard": true,
+  "context": {
+    "required": [
+      "now",
+      "seed"
+    ],
+    "schema": {
+      "$ref": "../../types/Context.json"
+    }
+  },
+  "inputs": [
+    {
+      "id": "state",
+      "direction": "input",
+      "required": true,
+      "schema": {
+        "$ref": "../../types/CharacterState.json"
+      },
+      "label": "Trạng thái nhân vật",
+      "typeId": "ttkm.type.CharacterState"
+    },
+    {
+      "id": "layer",
+      "direction": "input",
+      "required": true,
+      "schema": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 60
+      },
+      "label": "Tầng đích",
+      "typeId": "json.integer"
+    }
+  ],
+  "outputs": [
+    {
+      "id": "state",
+      "direction": "output",
+      "required": true,
+      "schema": {
+        "$ref": "../../types/CharacterState.json"
+      },
+      "label": "Trạng thái mới",
+      "pointer": "",
+      "typeId": "ttkm.type.CharacterState"
+    }
+  ],
+  "example": null,
+  "kind": "function",
+  "execution": {
+    "transport": "ttkm-sdk-registry",
+    "method": "POST",
+    "path": "/api/v1/execute",
+    "stateWrites": false,
+    "deterministic": true
+  },
+  "inputSchema": {
+    "type": "object",
+    "properties": {
+      "state": {
+        "$ref": "../../types/CharacterState.json"
+      },
+      "layer": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 60
+      }
+    },
+    "required": [
+      "state",
+      "layer"
+    ],
+    "additionalProperties": false
+  },
+  "outputSchema": {
+    "type": "object",
+    "properties": {
+      "state": {
+        "$ref": "../../types/CharacterState.json"
+      }
+    },
+    "required": [
+      "state"
+    ],
+    "additionalProperties": false
+  }
+}

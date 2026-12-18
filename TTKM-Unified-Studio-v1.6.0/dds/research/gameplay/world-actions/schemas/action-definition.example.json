@@ -1,0 +1,321 @@
+{
+  "format": "TTKM.ActionDefinition",
+  "schemaVersion": "0.1.0",
+  "identity": {
+    "id": "social.request-teaching",
+    "name": "Cầu học công pháp",
+    "category": "SOCIAL",
+    "description": "Gửi yêu cầu học qua kênh hợp lệ; thành công chỉ ghi nhận yêu cầu tới người nhận, không truyền công pháp.",
+    "version": "0.1.0",
+    "status": "DRAFT",
+    "sourceRefs": [
+      "WS-05",
+      "WS-21",
+      "WS-22",
+      "Precondition research example"
+    ]
+  },
+  "execution": {
+    "form": "ATOMIC",
+    "facets": [
+      "INTERACTION",
+      "COGNITIVE"
+    ],
+    "actor": {
+      "types": [
+        "character"
+      ],
+      "authority": "OWNER",
+      "requiresActive": true
+    },
+    "target": {
+      "types": [
+        "character"
+      ],
+      "minCount": 1,
+      "maxCount": 1,
+      "consent": "INDEPENDENT_RESPONSE"
+    },
+    "location": {
+      "policy": "REACHABLE_CHANNEL",
+      "ruleRef": {
+        "id": "draft.location.channel",
+        "version": "0.1.0"
+      }
+    },
+    "duration": {
+      "unit": "worldTick",
+      "mode": "FIXED",
+      "ticks": 1
+    },
+    "priority": 50,
+    "interruptibility": {
+      "mode": "BEFORE_COMMIT",
+      "policyRef": {
+        "id": "draft.interrupt.request",
+        "version": "0.1.0"
+      }
+    },
+    "slotKeys": [
+      "attention"
+    ],
+    "argumentsSchemaRef": {
+      "id": "draft.args.request-teaching",
+      "version": "0.1.0"
+    },
+    "handlerRef": {
+      "id": "draft.handler.request-teaching",
+      "version": "0.1.0"
+    }
+  },
+  "preconditions": [
+    {
+      "id": "actor-active",
+      "group": "LIFE",
+      "class": "REQUIRED",
+      "predicateRef": {
+        "id": "draft.guard.actor-active",
+        "version": "0.1.0"
+      },
+      "parameters": {},
+      "unknownPolicy": "PENDING",
+      "waivable": false,
+      "recheckAt": [
+        "ELIGIBILITY",
+        "START",
+        "COMMIT"
+      ]
+    },
+    {
+      "id": "authority",
+      "group": "AUTHORITY",
+      "class": "REQUIRED",
+      "predicateRef": {
+        "id": "draft.guard.authority",
+        "version": "0.1.0"
+      },
+      "parameters": {},
+      "unknownPolicy": "PENDING",
+      "waivable": false,
+      "recheckAt": [
+        "ELIGIBILITY",
+        "START",
+        "COMMIT"
+      ]
+    },
+    {
+      "id": "target-active",
+      "group": "TARGET",
+      "class": "REQUIRED",
+      "predicateRef": {
+        "id": "draft.guard.target-active",
+        "version": "0.1.0"
+      },
+      "parameters": {},
+      "unknownPolicy": "PENDING",
+      "waivable": false,
+      "recheckAt": [
+        "ELIGIBILITY",
+        "START",
+        "COMMIT"
+      ]
+    },
+    {
+      "id": "known-reference",
+      "group": "KNOWLEDGE",
+      "class": "REQUIRED",
+      "predicateRef": {
+        "id": "draft.guard.known-reference",
+        "version": "0.1.0"
+      },
+      "parameters": {},
+      "unknownPolicy": "PENDING",
+      "waivable": false,
+      "recheckAt": [
+        "ELIGIBILITY",
+        "START",
+        "COMMIT"
+      ]
+    },
+    {
+      "id": "channel",
+      "group": "LOCATION",
+      "class": "REQUIRED",
+      "predicateRef": {
+        "id": "draft.guard.channel",
+        "version": "0.1.0"
+      },
+      "parameters": {},
+      "unknownPolicy": "PENDING",
+      "waivable": true,
+      "recheckAt": [
+        "ELIGIBILITY",
+        "START",
+        "COMMIT"
+      ]
+    },
+    {
+      "id": "window",
+      "group": "TIME",
+      "class": "REQUIRED",
+      "predicateRef": {
+        "id": "draft.guard.window",
+        "version": "0.1.0"
+      },
+      "parameters": {},
+      "unknownPolicy": "PENDING",
+      "waivable": false,
+      "recheckAt": [
+        "ELIGIBILITY",
+        "START",
+        "COMMIT"
+      ]
+    },
+    {
+      "id": "busy",
+      "group": "CONFLICT",
+      "class": "PROHIBITED",
+      "predicateRef": {
+        "id": "draft.guard.busy",
+        "version": "0.1.0"
+      },
+      "parameters": {},
+      "unknownPolicy": "PENDING",
+      "waivable": false,
+      "recheckAt": [
+        "ELIGIBILITY",
+        "START",
+        "COMMIT"
+      ]
+    }
+  ],
+  "resources": [],
+  "outcomes": {
+    "success": {
+      "enabled": true,
+      "description": "Yêu cầu được chuyển tới mục tiêu; đối phương chưa chấp thuận",
+      "resultRuleRef": {
+        "id": "draft.teaching.request.success",
+        "version": "0.1.0"
+      },
+      "allowedEffectIds": [
+        "request-delivered"
+      ],
+      "settlementPolicyRef": {
+        "id": "draft.settlement.success",
+        "version": "0.1.0"
+      }
+    },
+    "partialSuccess": {
+      "enabled": false,
+      "description": "Không áp dụng cho request nguyên tử",
+      "resultRuleRef": {
+        "id": "draft.teaching.request.partial",
+        "version": "0.1.0"
+      },
+      "allowedEffectIds": [],
+      "settlementPolicyRef": {
+        "id": "draft.settlement.partial",
+        "version": "0.1.0"
+      }
+    },
+    "failure": {
+      "enabled": true,
+      "description": "Không chuyển được yêu cầu",
+      "resultRuleRef": {
+        "id": "draft.teaching.request.failure",
+        "version": "0.1.0"
+      },
+      "allowedEffectIds": [],
+      "settlementPolicyRef": {
+        "id": "draft.settlement.failure",
+        "version": "0.1.0"
+      }
+    },
+    "interrupted": {
+      "enabled": true,
+      "description": "Bị gián đoạn trước khi gửi",
+      "resultRuleRef": {
+        "id": "draft.teaching.request.interrupted",
+        "version": "0.1.0"
+      },
+      "allowedEffectIds": [],
+      "settlementPolicyRef": {
+        "id": "draft.settlement.interrupted",
+        "version": "0.1.0"
+      }
+    },
+    "cancelled": {
+      "enabled": true,
+      "description": "Người yêu cầu hủy trước khi gửi",
+      "resultRuleRef": {
+        "id": "draft.teaching.request.cancelled",
+        "version": "0.1.0"
+      },
+      "allowedEffectIds": [],
+      "settlementPolicyRef": {
+        "id": "draft.settlement.cancelled",
+        "version": "0.1.0"
+      }
+    }
+  },
+  "consequences": [
+    {
+      "id": "request-delivered",
+      "domain": "KNOWLEDGE",
+      "ruleRef": {
+        "id": "draft.info.request-delivered",
+        "version": "0.1.0"
+      },
+      "trigger": "AFTER_COMMITTED_FACT",
+      "writeOwner": "information",
+      "factTopic": "social.teaching-request-delivered"
+    }
+  ],
+  "ai": {
+    "decisionMode": "PLAYER_OR_NPC",
+    "instructionRef": {
+      "id": "draft.instructions.request-teaching",
+      "version": "0.1.0"
+    },
+    "contextRequirements": [
+      "OWN_GOALS",
+      "OWN_CAPABILITIES",
+      "KNOWN_BELIEFS",
+      "KNOWN_RELATIONS",
+      "VISIBLE_LOCATION",
+      "CLOCK",
+      "ELIGIBLE_CANDIDATES"
+    ],
+    "decisionConstraints": [
+      "Chỉ chọn candidate đã được cung cấp",
+      "Không tự gán tri thức hay đồng thuận của người dạy"
+    ],
+    "outputSchemaRef": {
+      "id": "TTKM.DecisionProposal",
+      "version": "0.1.0"
+    },
+    "confirmation": "EXPLICIT_PLAYER",
+    "fallback": "RULE_BASED"
+  },
+  "history": {
+    "record": [
+      "EVENT_ID",
+      "CAUSAL_ORIGIN",
+      "EXECUTION_RESULT",
+      "STATE_CHANGES",
+      "DEFINITION_VERSION",
+      "DECISION_PROVENANCE",
+      "GUARD_TRACE",
+      "RESOURCE_RECEIPTS"
+    ],
+    "retentionPolicyRef": {
+      "id": "draft.history.retention",
+      "version": "0.1.0"
+    },
+    "redactionPolicyRef": {
+      "id": "draft.history.redaction",
+      "version": "0.1.0"
+    }
+  }
+}

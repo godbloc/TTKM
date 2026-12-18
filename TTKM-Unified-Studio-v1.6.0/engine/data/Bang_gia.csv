@@ -1,0 +1,12 @@
+﻿Nhóm,Gốc gợi ý (đồng),Thuế,Mua gồm thuế,Bán sau thuế,Điều kiện
+CONSUMABLE,50,1%,59,41,"1 đơn vị, giá Tiên Thiên bằng gốc, cung cầu chuẩn"
+MATERIAL,25,2%,30,20,"1 đơn vị, giá Tiên Thiên bằng gốc, cung cầu chuẩn"
+TRADE,100,3%,119,82,"1 đơn vị, giá Tiên Thiên bằng gốc, cung cầu chuẩn"
+TOOL,150,3%,179,123,"1 đơn vị, giá Tiên Thiên bằng gốc, cung cầu chuẩn"
+FURNITURE,250,3%,297,205,"1 đơn vị, giá Tiên Thiên bằng gốc, cung cầu chuẩn"
+TALISMAN,180,3%,214,148,"1 đơn vị, giá Tiên Thiên bằng gốc, cung cầu chuẩn"
+DOCUMENT,400,3%,474,329,"1 đơn vị, giá Tiên Thiên bằng gốc, cung cầu chuẩn"
+ACCESSORY,500,5%,604,403,"1 đơn vị, giá Tiên Thiên bằng gốc, cung cầu chuẩn"
+ARMOR,800,5%,966,646,"1 đơn vị, giá Tiên Thiên bằng gốc, cung cầu chuẩn"
+WEAPON,1000,5%,1208,807,"1 đơn vị, giá Tiên Thiên bằng gốc, cung cầu chuẩn"
+QUEST,0,,,,Cấm giao dịch

@@ -1,0 +1,1596 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>THÔI BỐI TÂM KINH & TƯỢNG KINH — Hệ Thống Tu Luyện Thống Nhất Thượng – Hạ</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Serif:ital,wght@0,400;0,600;0,700;1,400&family=Playfair+Display:ital,wght@0,600;0,700;1,400&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            serif: ['"Noto Serif"', '"Playfair Display"', 'Georgia', 'serif'],
+            sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    :root {
+      --bg-paper: #F6F1E7;
+      --bg-silk: #EFE7D6;
+      --bg-card: #FAF6EE;
+      --bg-elev: #E6DCC6;
+      --ink-main: #1E1C1A;
+      --ink-muted: #524B42;
+      --accent-red: #A63A2B;
+      --accent-jade: #2E5A4E;
+      --accent-gold: #9A6B16;
+      --border-hairline: rgba(30, 28, 26, 0.14);
+      --border-strong: rgba(166, 58, 43, 0.38);
+      --card-shadow: 0 10px 28px -12px rgba(30, 28, 26, 0.08);
+    }
+
+    html.dark {
+      --bg-paper: #0B0F17;
+      --bg-silk: #121826;
+      --bg-card: #151E2F;
+      --bg-elev: #1B273D;
+      --ink-main: #ECE5D8;
+      --ink-muted: #A49B8B;
+      --accent-red: #E06350;
+      --accent-jade: #47C1A8;
+      --accent-gold: #F5C242;
+      --border-hairline: rgba(236, 229, 216, 0.14);
+      --border-strong: rgba(245, 194, 66, 0.42);
+      --card-shadow: 0 12px 32px -12px rgba(0, 0, 0, 0.58);
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--bg-paper);
+      color: var(--ink-main);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      transition: background-color 0.3s ease, color 0.3s ease;
+      overflow-x: hidden;
+    }
+
+    .paper-bg {
+      background-image:
+        radial-gradient(circle at 12% 6%, rgba(166, 58, 43, 0.05) 0%, transparent 38%),
+        radial-gradient(circle at 88% 14%, rgba(46, 90, 78, 0.06) 0%, transparent 42%),
+        radial-gradient(circle at 50% 95%, rgba(154, 107, 22, 0.04) 0%, transparent 45%);
+    }
+
+    html.dark .paper-bg {
+      background-image:
+        radial-gradient(circle at 14% 8%, rgba(245, 194, 66, 0.06) 0%, transparent 36%),
+        radial-gradient(circle at 86% 16%, rgba(71, 193, 168, 0.06) 0%, transparent 40%),
+        radial-gradient(circle at 50% 96%, rgba(224, 99, 80, 0.05) 0%, transparent 45%);
+    }
+
+    .ancient-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-hairline);
+      box-shadow: var(--card-shadow);
+      border-radius: 14px;
+      transition: transform 0.22s ease, border-color 0.22s ease, background-color 0.3s ease;
+    }
+
+    .ancient-card:hover {
+      border-color: var(--border-strong);
+    }
+
+    .seal-badge {
+      border: 1.5px solid var(--accent-red);
+      color: var(--accent-red);
+      border-radius: 6px;
+      letter-spacing: 0.05em;
+    }
+
+    .jade-pill {
+      border: 1px solid rgba(46, 90, 78, 0.35);
+      background-color: rgba(46, 90, 78, 0.1);
+      color: var(--accent-jade);
+    }
+
+    html.dark .jade-pill {
+      border-color: rgba(71, 193, 168, 0.38);
+      background-color: rgba(71, 193, 168, 0.14);
+    }
+
+    .gold-pill {
+      border: 1px solid rgba(154, 107, 22, 0.35);
+      background-color: rgba(154, 107, 22, 0.11);
+      color: var(--accent-gold);
+    }
+
+    html.dark .gold-pill {
+      border-color: rgba(245, 194, 66, 0.4);
+      background-color: rgba(245, 194, 66, 0.14);
+    }
+
+    .nav-tab {
+      transition: all 0.18s ease;
+    }
+
+    .nav-tab.active {
+      background-color: var(--accent-red);
+      color: #FAF6EE;
+      border-color: var(--accent-red);
+    }
+
+    html.dark .nav-tab.active {
+      background-color: rgba(245, 194, 66, 0.2);
+      color: #F5C242;
+      border-color: #F5C242;
+    }
+
+    .dialogue-vong {
+      border-left: 3.5px solid var(--accent-red);
+      background-color: rgba(166, 58, 43, 0.06);
+      transition: all 0.25s ease;
+    }
+
+    .dialogue-chan {
+      border-left: 3.5px solid var(--accent-jade);
+      background-color: rgba(46, 90, 78, 0.07);
+      transition: all 0.25s ease;
+    }
+
+    .transformed-state .dialogue-vong {
+      opacity: 0.68;
+    }
+
+    .transformed-state .dialogue-chan {
+      background-color: rgba(46, 90, 78, 0.16);
+      box-shadow: inset 0 0 0 1px rgba(46, 90, 78, 0.35);
+    }
+
+    html.dark .transformed-state .dialogue-chan {
+      background-color: rgba(71, 193, 168, 0.16);
+      box-shadow: inset 0 0 0 1px rgba(71, 193, 168, 0.38);
+    }
+
+    .verse-active {
+      background-color: rgba(166, 58, 43, 0.11) !important;
+      border-left: 4px solid var(--accent-red) !important;
+    }
+
+    .phase-card.active-phase {
+      border-color: var(--accent-gold);
+      background-color: rgba(154, 107, 22, 0.1);
+      box-shadow: 0 0 0 1px rgba(154, 107, 22, 0.25);
+    }
+
+    html.dark .phase-card.active-phase {
+      border-color: #F5C242;
+      background-color: rgba(245, 194, 66, 0.12);
+    }
+
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    .toast-msg {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      z-index: 90;
+      transition: opacity 0.22s ease, transform 0.22s ease;
+    }
+  </style>
+</head>
+<body class="paper-bg antialiased">
+  <!-- Sticky Top Header -->
+  <header class="sticky top-0 z-40 border-b border-[var(--border-hairline)] bg-[var(--bg-paper)]/92 backdrop-blur-md">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 space-y-2.5">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-3 min-w-0">
+          <div class="seal-badge px-2.5 py-1 font-serif font-bold text-xs sm:text-sm shrink-0 bg-[var(--bg-card)]">
+            推背心經
+          </div>
+          <div class="truncate">
+            <span class="font-serif font-bold text-base sm:text-xl tracking-wide text-[var(--ink-main)]">
+              THÔI BỐI TÂM KINH &amp; TƯỢNG KINH
+            </span>
+            <span class="hidden lg:inline-block ml-2 text-xs text-[var(--ink-muted)] font-serif italic">
+              Thống Nhất Quyển Thượng (Tâm Pháp) &amp; Quyển Hạ (60 Tầng Nội Công · Chu Thiên · Tàng Quyết)
+            </span>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2 shrink-0">
+          <span id="status-badge-layer" class="hidden sm:inline-block gold-pill px-2.5 py-1 rounded-full text-xs font-semibold">
+            Tầng 29 · Nhâm Thìn
+          </span>
+          <button
+            id="btn-theme-toggle"
+            type="button"
+            class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium border border-[var(--border-hairline)] bg-[var(--bg-card)] hover:border-[var(--accent-red)] text-[var(--ink-main)] cursor-pointer flex items-center gap-1.5"
+            aria-label="Chuyển đổi giao diện Sáng / Tối"
+          >
+            <span id="theme-icon">🌙</span>
+            <span id="theme-label" class="hidden sm:inline">Mực Đêm</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Primary Mode Tabs -->
+      <nav aria-label="Chế độ tu luyện thống nhất" class="flex items-center gap-1.5 sm:gap-2 overflow-x-auto no-scrollbar pb-0.5">
+        <button type="button" data-mode="mode-thuong" class="nav-tab active px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold border border-[var(--border-hairline)] whitespace-nowrap cursor-pointer">
+          1. Quyển Thượng · Tâm Pháp (推背心經)
+        </button>
+        <button type="button" data-mode="mode-ha" class="nav-tab px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold border border-[var(--border-hairline)] text-[var(--ink-muted)] hover:text-[var(--ink-main)] whitespace-nowrap cursor-pointer">
+          2. Quyển Hạ · 60 Tầng &amp; Đồ Nhân Chu Thiên
+        </button>
+        <button type="button" data-mode="mode-hop-nhat" class="nav-tab px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold border border-[var(--border-hairline)] text-[var(--ink-muted)] hover:text-[var(--ink-main)] whitespace-nowrap cursor-pointer">
+          3. Hợp Nhất Tâm – Khí (Thượng × Hạ)
+        </button>
+        <button type="button" data-mode="mode-danh-muc" class="nav-tab px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold border border-[var(--border-hairline)] text-[var(--ink-muted)] hover:text-[var(--ink-main)] whitespace-nowrap cursor-pointer">
+          4. Danh Mục 60 Tầng
+        </button>
+        <button type="button" data-mode="mode-json" class="nav-tab px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold border border-[var(--border-hairline)] text-[var(--ink-muted)] hover:text-[var(--ink-main)] whitespace-nowrap cursor-pointer">
+          5. Xuất / Nhập JSON
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 pt-6 pb-20 space-y-8">
+    <!-- =====================================================================
+         CHẾ ĐỘ 1: QUYỂN THƯỢNG — TÂM PHÁP (THÔI BỐI TÂM KINH 推背心經)
+    ====================================================================== -->
+    <section id="mode-thuong" class="mode-panel space-y-12">
+      <!-- Tông Chỉ -->
+      <div class="text-center space-y-3 pt-1">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full border border-[var(--border-hairline)] bg-[var(--bg-card)] text-xs tracking-wider uppercase text-[var(--ink-muted)]">
+          <span>Quyển Thượng · Tâm Pháp</span>
+          <span>•</span>
+          <span>Tàng Thức · Tam Quan · Bản Ngã ↔ Tự Ngã</span>
+        </div>
+        <h1 class="font-serif text-3xl sm:text-5xl font-bold text-[var(--ink-main)]">
+          THÔI BỐI TÂM KINH
+        </h1>
+        <p class="font-serif text-xl sm:text-2xl text-[var(--accent-red)] tracking-widest">
+          (推背心經)
+        </p>
+
+        <div class="max-w-4xl mx-auto ancient-card p-5 sm:p-7 text-left mt-4">
+          <div class="flex items-center gap-2 mb-2">
+            <span class="w-2.5 h-2.5 rounded-full bg-[var(--accent-red)]"></span>
+            <h2 class="font-serif font-bold text-sm uppercase tracking-wider text-[var(--accent-red)]">
+              Tông chỉ
+            </h2>
+          </div>
+          <p class="font-serif text-base sm:text-lg leading-relaxed text-[var(--ink-main)]">
+            Gạt bỏ lớp vỏ dự đoán thời cuộc hay biến động bên ngoài, lấy 60 tượng của vũ trụ làm vòng tuần hoàn Tàng thức để soi chiếu Tam quan, mài giũa Vọng tâm và hợp nhất Bản ngã vào Tự ngã.
+          </p>
+        </div>
+      </div>
+
+      <!-- PHẦN I: KHAI -->
+      <div id="part-khai" class="ancient-card p-6 sm:p-8 space-y-6">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--border-hairline)] pb-4">
+          <div>
+            <p class="text-xs uppercase tracking-widest text-[var(--accent-red)] font-semibold">Khởi Pháp Thu Nhiếp</p>
+            <h2 class="font-serif text-2xl sm:text-3xl font-bold mt-0.5">
+              PHẦN I: KHAI (Khai Kinh Kệ – 24 chữ)
+            </h2>
+          </div>
+          <div class="flex items-center gap-2">
+            <button id="btn-khai-slow" type="button" class="px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-[var(--accent-red)] text-[#FAF6EE] hover:opacity-90 cursor-pointer">
+              Đọc chậm / Quán chiếu
+            </button>
+            <button id="btn-khai-stop" type="button" class="hidden px-3 py-2 rounded-lg text-xs sm:text-sm font-medium border border-[var(--border-hairline)] bg-[var(--bg-silk)] cursor-pointer">
+              Dừng
+            </button>
+          </div>
+        </div>
+
+        <p class="font-serif italic text-base sm:text-lg text-[var(--ink-muted)] border-l-2 border-[var(--accent-jade)] pl-4">
+          Quay lưng với bụi trần, thu nhiếp 60 tượng về một mối tâm thức.
+        </p>
+
+        <div id="khai-verses-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5"></div>
+
+        <div id="khai-active-guide" class="hidden rounded-xl border border-[var(--accent-jade)]/40 bg-[var(--accent-jade)]/10 p-4 text-sm text-[var(--ink-main)]"></div>
+
+        <div class="pt-4 border-t border-[var(--border-hairline)]">
+          <p class="text-sm sm:text-base leading-relaxed text-[var(--ink-main)]">
+            <strong class="font-serif text-[var(--accent-jade)]">- Dịch nghĩa:</strong> Quay lưng lại với trần thế huyễn ảo để tìm về sự tỉnh thức nguyên sơ; đẩy lùi vọng tưởng để bước vào lẽ chân thật vĩnh cửu. Sáu mươi tượng đất trời đều thu gọn về làm dấu ấn soi tâm; ba ngôi Thiên – Địa – Nhân quy tụ về một giềng mối duy nhất.
+          </p>
+        </div>
+      </div>
+
+      <!-- PHẦN II: KINH -->
+      <div id="part-kinh" class="space-y-5">
+        <div class="border-b border-[var(--border-hairline)] pb-3">
+          <p class="text-xs uppercase tracking-widest text-[var(--accent-jade)] font-semibold">Khẩu Quyết Cốt Lõi</p>
+          <h2 class="font-serif text-2xl sm:text-3xl font-bold mt-0.5">
+            PHẦN II: KINH (Chánh Văn Tam Uẩn – 72 chữ)
+          </h2>
+          <p class="text-sm sm:text-base text-[var(--ink-muted)] mt-1">
+            Khẩu quyết đúc kết toàn bộ quy luật vũ trụ, hoàn cảnh đời người và sự giải thoát nội tâm.
+          </p>
+        </div>
+        <div id="tam-uan-sections" class="space-y-5"></div>
+      </div>
+
+      <!-- PHẦN III: GIẢI (ĐẦY ĐỦ 30 CẶP TƯƠNG BIẾN ĐỐI CHIẾU) -->
+      <div id="part-giai" class="space-y-5">
+        <div class="border-b border-[var(--border-hairline)] pb-3">
+          <p class="text-xs uppercase tracking-widest text-[var(--accent-red)] font-semibold">Vọng Tâm Tự Đối Thoại &amp; Chuyển Hóa Chân Tâm</p>
+          <h2 class="font-serif text-2xl sm:text-3xl font-bold mt-0.5">
+            PHẦN III: GIẢI (30 Cặp Tương Biến Đối Chiếu)
+          </h2>
+          <p class="text-sm sm:text-base text-[var(--ink-muted)] mt-1">
+            Dùng trục Hoành Kinh đặt 60 tượng thành 30 cặp đối ngẫu để Vọng tâm tự đối thoại và chuyển hóa thành Chân tâm.
+          </p>
+        </div>
+
+        <div class="ancient-card p-4 sm:p-5 space-y-4">
+          <div class="flex flex-col md:flex-row gap-3">
+            <input
+              id="giai-search"
+              type="text"
+              placeholder="Tìm từ khóa, tên cặp, Tượng 1–2, Vọng tâm, Chân tâm..."
+              class="flex-1 px-4 py-2.5 rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-silk)] text-sm text-[var(--ink-main)] placeholder:text-[var(--ink-muted)] focus:outline-none focus:border-[var(--accent-red)]"
+            />
+            <div class="flex flex-wrap gap-2">
+              <button id="btn-giai-transform" type="button" class="px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold border border-[var(--accent-jade)] bg-[var(--accent-jade)]/12 text-[var(--accent-jade)] hover:bg-[var(--accent-jade)] hover:text-white transition-all cursor-pointer">
+                Chuyển hóa Vọng tâm → Chân tâm
+              </button>
+              <button id="btn-giai-random" type="button" class="px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-[var(--accent-red)] text-[#FAF6EE] hover:opacity-90 transition-all cursor-pointer">
+                Rút ngẫu nhiên 1 cặp
+              </button>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex flex-wrap gap-1.5" id="giai-uan-filters">
+              <button type="button" data-giai-uan="all" class="giai-filter-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium bg-[var(--ink-main)] text-[var(--bg-paper)] cursor-pointer">Tất cả (30)</button>
+              <button type="button" data-giai-uan="thien" class="giai-filter-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium border border-[var(--border-hairline)] bg-[var(--bg-silk)] text-[var(--ink-muted)] hover:text-[var(--ink-main)] cursor-pointer">Thiên Uẩn (1–10)</button>
+              <button type="button" data-giai-uan="dia" class="giai-filter-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium border border-[var(--border-hairline)] bg-[var(--bg-silk)] text-[var(--ink-muted)] hover:text-[var(--ink-main)] cursor-pointer">Địa Uẩn (11–20)</button>
+              <button type="button" data-giai-uan="nhan" class="giai-filter-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium border border-[var(--border-hairline)] bg-[var(--bg-silk)] text-[var(--ink-muted)] hover:text-[var(--ink-main)] cursor-pointer">Nhân Uẩn (21–30)</button>
+            </div>
+            <span id="giai-count-text" class="text-xs sm:text-sm text-[var(--ink-muted)] font-medium">Hiển thị 30 / 30 cặp</span>
+          </div>
+        </div>
+
+        <div id="giai-random-box" class="hidden ancient-card p-5 sm:p-6 border-2 border-[var(--accent-red)]/60 space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <span class="seal-badge px-2.5 py-0.5 text-xs font-serif font-bold">CẶP QUÁN CHIẾU NGẪU NHIÊN</span>
+            <div class="flex items-center gap-2">
+              <button id="btn-giai-random-again" type="button" class="text-xs px-2.5 py-1 rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-silk)] cursor-pointer">Rút lại</button>
+              <button id="btn-giai-random-close" type="button" class="text-xs px-2.5 py-1 rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-silk)] cursor-pointer">Ẩn</button>
+            </div>
+          </div>
+          <div id="giai-random-content"></div>
+        </div>
+
+        <div id="giai-pairs-list" class="space-y-8"></div>
+      </div>
+
+      <!-- PHẦN IV: XẢ -->
+      <div id="part-xa" class="ancient-card p-6 sm:p-8 space-y-6">
+        <div class="border-b border-[var(--border-hairline)] pb-4">
+          <p class="text-xs uppercase tracking-widest text-[var(--accent-jade)] font-semibold">Buông Bỏ Chấp Niệm · Quy Về Chân Tiêu</p>
+          <h2 class="font-serif text-2xl sm:text-3xl font-bold mt-0.5">
+            PHẦN IV: XẢ (Xả Kinh Kệ – 24 chữ)
+          </h2>
+          <p class="font-serif italic text-base text-[var(--ink-muted)] mt-1">
+            Hạ màn kiến tập – Buông bỏ cả kinh văn lẫn tri thức để thống nhất Bản ngã và Tự ngã.
+          </p>
+        </div>
+
+        <div id="xa-verses-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5"></div>
+
+        <div class="pt-4 border-t border-[var(--border-hairline)]">
+          <p class="text-sm sm:text-base leading-relaxed text-[var(--ink-main)]">
+            <strong class="font-serif text-[var(--accent-jade)]">- Dịch nghĩa:</strong> Lên đến bờ rồi thì quên đi chiếc thuyền bè đã đưa mình qua sông; thấy được ánh trăng sáng rồi thì bỏ đi ngón tay chỉ trăng. Cái "Tôi" rỗng rang tan hòa trở về với biển lớn; không còn một chữ nào mới chính là dấu ấn chân thật nhất của bộ kinh.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         CHẾ ĐỘ 2: QUYỂN HẠ — 60 TẦNG NỘI CÔNG & ĐỒ NHÂN CHU THIÊN
+    ====================================================================== -->
+    <section id="mode-ha" class="mode-panel hidden space-y-6">
+      <div class="ancient-card p-5 sm:p-6 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <p class="text-xs uppercase tracking-widest text-[var(--accent-gold)] font-semibold">
+              Thôi Bối Huyền Công – Nhất Nguyên Chi Đạo – Hóa Kinh Cảnh
+            </p>
+            <h2 class="font-serif text-2xl sm:text-3xl font-bold">
+              QUYỂN HẠ: 60 TẦNG NỘI CÔNG, ĐỒ NHÂN CHU THIÊN &amp; TÀNG QUYẾT QUÁN CHIẾU
+            </h2>
+          </div>
+          <span class="jade-pill px-3 py-1 rounded-full text-xs font-semibold">3 Quyển × 20 Tầng (01–60)</span>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+          <select id="ha-layer-select" aria-label="Chọn tầng từ 01 đến 60" class="px-3 py-2 rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-silk)] text-sm"></select>
+          <select id="ha-quyen-filter" aria-label="Lọc theo Quyển" class="px-3 py-2 rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-silk)] text-sm">
+            <option value="all">Tất cả 3 Quyển (01–60)</option>
+            <option value="1">Quyển 1 · Thiên Cơ Quyết (01–20)</option>
+            <option value="2">Quyển 2 · Quy Chân Công (21–40)</option>
+            <option value="3">Quyển 3 · Bối Tâm Kinh (41–60)</option>
+          </select>
+          <select id="ha-hanh-filter" aria-label="Lọc theo Ngũ Hành" class="px-3 py-2 rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-silk)] text-sm">
+            <option value="all">Tất cả Ngũ Hành</option>
+            <option value="Mộc">Mộc</option>
+            <option value="Hỏa">Hỏa</option>
+            <option value="Thổ">Thổ</option>
+            <option value="Kim">Kim</option>
+            <option value="Thủy">Thủy</option>
+          </select>
+          <input id="ha-keyword-input" type="text" placeholder="Tìm Can Chi, Quẻ, tên thức, khẩu quyết..." class="px-3.5 py-2 rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-silk)] text-sm placeholder:text-[var(--ink-muted)]" />
+        </div>
+
+        <div class="rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-silk)] p-3.5 space-y-2">
+          <div class="flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm">
+            <strong id="ha-slider-title" class="font-serif text-[var(--accent-gold)] text-base">Tầng 29 · Nhâm Thìn — Thăng Hoa Quy Nhất Thức</strong>
+            <span id="ha-match-info" class="text-[var(--accent-jade)] font-medium">60 / 60 tầng</span>
+          </div>
+          <input id="ha-layer-range" type="range" min="1" max="60" value="29" class="w-full accent-[#A63A2B] dark:accent-[#F5C242] cursor-pointer" />
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <!-- Left: Full Layer Details, 4 Phases, Tàng Quyết Quán Chiếu, Posture & Diệu Dụng -->
+        <div id="ha-left-detail" class="lg:col-span-7 ancient-card p-5 sm:p-7 space-y-5"></div>
+
+        <!-- Right: Interactive 8-Meridian Figure SVG + Breath & Clock Simulation -->
+        <div class="lg:col-span-5 ancient-card p-5 sm:p-6 space-y-4">
+          <div>
+            <h3 class="font-serif text-lg sm:text-xl font-bold text-[var(--ink-main)]">
+              Đồ Nhân Chu Thiên &amp; 8 Kỳ Kinh Bát Mạch
+            </h3>
+            <p class="text-xs sm:text-sm text-[var(--ink-muted)]">
+              Bật/tắt từng kỳ kinh để quan sát lộ trình khí và hạt khí chuyển động theo nhịp thở.
+            </p>
+          </div>
+
+          <div id="meridian-toggle-bar" class="flex flex-wrap gap-1.5"></div>
+
+          <div id="figure-svg-wrap" class="rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-silk)] p-2.5"></div>
+
+          <div id="meridian-legend-list" class="space-y-2 max-h-64 overflow-y-auto pr-1"></div>
+
+          <!-- Breath & Timer Controls -->
+          <div class="rounded-xl border border-[var(--accent-jade)]/40 bg-[var(--bg-silk)] p-4 space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <div>
+                <div class="text-[11px] uppercase tracking-wider font-bold text-[var(--accent-jade)]">Nhịp Thở Đồng Bộ Chu Thiên</div>
+                <div id="breath-phase-title" class="text-sm font-bold text-[var(--ink-main)] mt-0.5">Nhịp 1 · Hít Vào</div>
+              </div>
+              <div id="session-clock" class="font-mono text-xl font-bold text-[var(--accent-gold)]">12:00</div>
+            </div>
+
+            <div class="flex items-center gap-3.5">
+              <div id="breath-orb" class="w-16 h-16 rounded-full border-2 border-[var(--accent-jade)] bg-[var(--accent-jade)]/15 flex items-center justify-center text-[11px] font-bold text-center shrink-0 transition-transform duration-500">
+                HÍT VÀO
+              </div>
+              <p id="breath-phase-desc" class="text-xs sm:text-sm text-[var(--ink-muted)] leading-relaxed"></p>
+            </div>
+
+            <div class="flex flex-wrap gap-2 pt-1">
+              <button id="btn-cycle-toggle" type="button" class="px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-[var(--accent-jade)] text-white hover:opacity-90 cursor-pointer">
+                Bắt đầu chu thiên
+              </button>
+              <button id="btn-cycle-next" type="button" class="px-3 py-2 rounded-lg text-xs sm:text-sm font-medium border border-[var(--border-hairline)] bg-[var(--bg-card)] hover:border-[var(--accent-gold)] cursor-pointer">
+                Nhịp kế tiếp
+              </button>
+              <button id="btn-cycle-reset" type="button" class="px-3 py-2 rounded-lg text-xs sm:text-sm font-medium border border-[var(--border-hairline)] bg-[var(--bg-card)] text-[var(--ink-muted)] hover:text-[var(--ink-main)] cursor-pointer">
+                Đặt lại
+              </button>
+              <button id="btn-bell-toggle" type="button" class="px-3 py-2 rounded-lg text-xs sm:text-sm font-medium gold-pill cursor-pointer">
+                Chuông: Bật
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         CHẾ ĐỘ 3: HỢP NHẤT TÂM – KHÍ (THỐNG NHẤT THƯỢNG × HẠ)
+    ====================================================================== -->
+    <section id="mode-hop-nhat" class="mode-panel hidden space-y-6">
+      <div class="ancient-card p-5 sm:p-6 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <p class="text-xs uppercase tracking-widest text-[var(--accent-red)] font-semibold">
+              Bản Ngã Hợp Nhất Vào Tự Ngã · Tâm Pháp × Nội Công Chu Thiên
+            </p>
+            <h2 class="font-serif text-2xl sm:text-3xl font-bold">
+              HỢP NHẤT TÂM – KHÍ (THƯỢNG × HẠ)
+            </h2>
+          </div>
+          <div class="flex items-center gap-2">
+            <label for="unity-layer-select" class="text-xs sm:text-sm font-medium text-[var(--ink-muted)]">Chọn Tầng (01–60):</label>
+            <select id="unity-layer-select" class="px-3 py-2 rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-silk)] text-sm font-semibold"></select>
+          </div>
+        </div>
+        <input id="unity-layer-range" type="range" min="1" max="60" value="29" class="w-full accent-[#A63A2B] dark:accent-[#F5C242] cursor-pointer" />
+      </div>
+
+      <div id="unity-content" class="space-y-6"></div>
+    </section>
+
+    <!-- =====================================================================
+         CHẾ ĐỘ 4: DANH MỤC 60 TẦNG
+    ====================================================================== -->
+    <section id="mode-danh-muc" class="mode-panel hidden space-y-5">
+      <div class="ancient-card p-5 sm:p-6 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="font-serif text-2xl sm:text-3xl font-bold">Danh Mục Toàn Bộ 60 Tầng (01 – 60)</h2>
+            <p class="text-sm text-[var(--ink-muted)]">Đối chiếu nhanh Tam Uẩn, Cặp Tương Biến 1–30, Quẻ Dịch, Kỳ Kinh và mở ngay chế độ luyện công hoặc Hợp Nhất Tâm – Khí.</p>
+          </div>
+        </div>
+        <div id="index-60-grid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4"></div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         CHẾ ĐỘ 5: XUẤT / NHẬP JSON TIẾN ĐỘ
+    ====================================================================== -->
+    <section id="mode-json" class="mode-panel hidden">
+      <div class="ancient-card p-5 sm:p-7 space-y-4">
+        <div>
+          <h2 class="font-serif text-2xl font-bold">Xuất / Nhập JSON Tiến Độ Tu Luyện (localStorage)</h2>
+          <p class="text-sm text-[var(--ink-muted)] mt-1">
+            Mọi thay đổi về tầng đang chọn, nhịp chu thiên, kỳ kinh bật/tắt và các nhịp hoàn thành đều tự động lưu vào <code>localStorage</code>.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap gap-2">
+          <button id="btn-json-export" type="button" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-[var(--accent-red)] text-[#FAF6EE] hover:opacity-90 cursor-pointer">
+            Tải file JSON
+          </button>
+          <button id="btn-json-copy" type="button" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-medium border border-[var(--border-hairline)] bg-[var(--bg-silk)] hover:border-[var(--accent-gold)] cursor-pointer">
+            Sao chép JSON
+          </button>
+          <button id="btn-json-import" type="button" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-[var(--accent-jade)] text-white hover:opacity-90 cursor-pointer">
+            Nạp JSON từ khung dưới
+          </button>
+          <button id="btn-json-reset" type="button" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-medium border border-[var(--border-hairline)] bg-[var(--bg-silk)] text-[var(--ink-muted)] hover:text-[var(--ink-main)] cursor-pointer">
+            Khôi phục mặc định
+          </button>
+        </div>
+
+        <textarea
+          id="json-textarea"
+          rows="14"
+          spellcheck="false"
+          class="w-full p-4 rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-silk)] font-mono text-xs text-[var(--ink-main)] focus:outline-none focus:border-[var(--accent-gold)]"
+        ></textarea>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast-box" class="toast-msg opacity-0 translate-y-2 pointer-events-none px-4 py-2.5 rounded-xl border border-[var(--accent-jade)] bg-[var(--bg-card)] text-xs sm:text-sm font-semibold text-[var(--accent-jade)] shadow-lg"></div>
+
+  <script src="content.js"></script><script src="data.js"></script><script src="engine.js"></script>
+  <script>
+    // =========================================================================
+    // I. NGUYÊN VĂN QUYỂN THƯỢNG — THÔI BỐI TÂM KINH (推背心經)
+    // =========================================================================
+    const {THUONG_KHAI,THUONG_TAM_UAN,THUONG_30_PAIRS,THUONG_XA,POSTURES,RAW_60}=globalThis.TB_CONTENT;
+    const {STEMS,BRANCHES,MERIDIAN_META,MERIDIAN_ORDER}=globalThis.TB_DATA;
+    const {buildLayers60,getUanMetaForLayer,getPairForLayer}=globalThis.ThoiBoiEngine;
+    // =========================================================================
+    // III. TRẠNG THÁI ỨNG DỤNG & LƯU TRỮ LOCALSTORAGE
+    // =========================================================================
+    const STORAGE_KEY = "thoi_boi_thong_nhat_thuong_ha_v1";
+    const THEME_KEY = "thoi_boi_thong_nhat_theme_v1";
+
+    const defaultMeridians = () => {
+      const o = {};
+      MERIDIAN_ORDER.forEach(m => { o[m] = true; });
+      return o;
+    };
+
+    const state = {
+      activeMode: "mode-thuong",
+      selectedStt: 29,
+      activePhaseIndex: 0,
+      meridianEnabled: defaultMeridians(),
+      donePhaseKeys: {},
+      giaiUanFilter: "all",
+      giaiSearch: "",
+      giaiTransformed: false,
+      haFilters: { quyen: "all", element: "all", keyword: "" },
+      timer: {
+        running: false,
+        bellEnabled: true,
+        remainingSec: 12 * 60,
+        phaseTick: 0
+      },
+      layers: buildLayers60()
+    };
+
+    let khaiSlowTimer = null;
+    let cycleIntervalId = null;
+    let audioCtx = null;
+
+    function showToast(msg) {
+      const box = document.getElementById("toast-box");
+      if (!box) return;
+      box.textContent = msg;
+      box.classList.remove("opacity-0", "translate-y-2", "pointer-events-none");
+      box.classList.add("opacity-100", "translate-y-0");
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => {
+        box.classList.add("opacity-0", "translate-y-2", "pointer-events-none");
+        box.classList.remove("opacity-100", "translate-y-0");
+      }, 2200);
+    }
+
+    function playChime(freq = 528, dur = 0.55) {
+      if (!state.timer.bellEnabled) return;
+      try {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) return;
+        if (!audioCtx) audioCtx = new AC();
+        if (audioCtx.state === "suspended") audioCtx.resume();
+        const now = audioCtx.currentTime;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(freq, now);
+        gain.gain.setValueAtTime(0.001, now);
+        gain.gain.exponentialRampToValueAtTime(0.07, now + 0.03);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + dur);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(now);
+        osc.stop(now + dur + 0.05);
+      } catch (_) {}
+    }
+
+    function persistState() {
+      try {
+        const payload = {
+          activeMode: state.activeMode,
+          selectedStt: state.selectedStt,
+          activePhaseIndex: state.activePhaseIndex,
+          meridianEnabled: state.meridianEnabled,
+          donePhaseKeys: state.donePhaseKeys,
+          giaiUanFilter: state.giaiUanFilter,
+          giaiTransformed: state.giaiTransformed,
+          bellEnabled: state.timer.bellEnabled
+        };
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
+      } catch (_) {}
+      syncJsonEditor();
+    }
+
+    function loadPersistedState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return;
+        const p = JSON.parse(raw);
+        if (p.activeMode) state.activeMode = p.activeMode;
+        if (p.selectedStt) state.selectedStt = Math.max(1, Math.min(60, Number(p.selectedStt) || 29));
+        if (typeof p.activePhaseIndex === "number") state.activePhaseIndex = Math.max(0, Math.min(3, p.activePhaseIndex));
+        if (p.meridianEnabled && typeof p.meridianEnabled === "object") {
+          state.meridianEnabled = Object.assign(defaultMeridians(), p.meridianEnabled);
+        }
+        if (p.donePhaseKeys && typeof p.donePhaseKeys === "object") {
+          state.donePhaseKeys = p.donePhaseKeys;
+        }
+        if (p.giaiUanFilter) state.giaiUanFilter = p.giaiUanFilter;
+        if (typeof p.giaiTransformed === "boolean") state.giaiTransformed = p.giaiTransformed;
+        if (typeof p.bellEnabled === "boolean") state.timer.bellEnabled = p.bellEnabled;
+      } catch (_) {}
+    }
+
+    // =========================================================================
+    // IV. GIAO DIỆN SÁNG / TỐI & CHUYỂN CHẾ ĐỘ
+    // =========================================================================
+    function applyTheme(mode) {
+      const root = document.documentElement;
+      const icon = document.getElementById("theme-icon");
+      const label = document.getElementById("theme-label");
+      if (mode === "dark") {
+        root.classList.add("dark");
+        icon.textContent = "☀️";
+        label.textContent = "Giấy Tuyên";
+      } else {
+        root.classList.remove("dark");
+        icon.textContent = "🌙";
+        label.textContent = "Mực Đêm";
+      }
+      try {
+        localStorage.setItem(THEME_KEY, mode);
+      } catch (_) {}
+    }
+
+    function switchMode(modeId, save = true) {
+      state.activeMode = modeId;
+      document.querySelectorAll(".nav-tab").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.mode === modeId);
+      });
+      document.querySelectorAll(".mode-panel").forEach(sec => {
+        sec.classList.toggle("hidden", sec.id !== modeId);
+      });
+      if (save) persistState();
+      if (modeId === "mode-hop-nhat") renderUnityMode();
+      if (modeId === "mode-ha") renderHaMode();
+      if (modeId === "mode-danh-muc") renderIndex60();
+      if (modeId === "mode-json") syncJsonEditor();
+    }
+
+    // =========================================================================
+    // V. RENDER QUYỂN THƯỢNG (KHAI, KINH TAM UẨN, GIẢI 30 CẶP, XẢ)
+    // =========================================================================
+    function renderKhai() {
+      const grid = document.getElementById("khai-verses-grid");
+      grid.innerHTML = THUONG_KHAI.verses.map((v, idx) => `
+        <button
+          type="button"
+          data-khai-idx="${idx}"
+          class="khai-verse-btn text-left p-4 rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-silk)] hover:border-[var(--accent-red)] transition-all cursor-pointer"
+        >
+          <div class="flex items-center justify-between gap-2">
+            <span class="font-serif text-lg sm:text-xl font-semibold text-[var(--ink-main)]">${v.text}</span>
+            <span class="text-xs text-[var(--ink-muted)]">Câu ${idx + 1}</span>
+          </div>
+          <p class="khai-sub hidden mt-2 text-xs sm:text-sm text-[var(--accent-jade)] leading-relaxed">${v.guide}</p>
+        </button>
+      `).join("");
+
+      grid.querySelectorAll(".khai-verse-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          stopKhaiSlow();
+          const idx = Number(btn.dataset.khaiIdx);
+          const isOpen = btn.classList.contains("verse-active");
+          grid.querySelectorAll(".khai-verse-btn").forEach(b => {
+            b.classList.remove("verse-active");
+            b.querySelector(".khai-sub").classList.add("hidden");
+          });
+          const guideBox = document.getElementById("khai-active-guide");
+          if (!isOpen) {
+            btn.classList.add("verse-active");
+            btn.querySelector(".khai-sub").classList.remove("hidden");
+            guideBox.classList.remove("hidden");
+            guideBox.innerHTML = `<strong class="text-[var(--accent-jade)]">Quán chiếu câu ${idx + 1}:</strong> ${THUONG_KHAI.verses[idx].guide}`;
+          } else {
+            guideBox.classList.add("hidden");
+          }
+        });
+      });
+    }
+
+    function stopKhaiSlow() {
+      if (khaiSlowTimer) {
+        clearInterval(khaiSlowTimer);
+        khaiSlowTimer = null;
+      }
+      document.getElementById("btn-khai-slow").textContent = "Đọc chậm / Quán chiếu";
+      document.getElementById("btn-khai-stop").classList.add("hidden");
+    }
+
+    function startKhaiSlow() {
+      stopKhaiSlow();
+      let step = 0;
+      const btns = Array.from(document.querySelectorAll(".khai-verse-btn"));
+      const guideBox = document.getElementById("khai-active-guide");
+      document.getElementById("btn-khai-slow").textContent = "Đang quán chiếu chậm...";
+      document.getElementById("btn-khai-stop").classList.remove("hidden");
+      guideBox.classList.remove("hidden");
+
+      const highlightStep = (i) => {
+        btns.forEach((b, k) => {
+          const active = k === i;
+          b.classList.toggle("verse-active", active);
+          b.querySelector(".khai-sub").classList.toggle("hidden", !active);
+        });
+        guideBox.innerHTML = `<strong class="text-[var(--accent-jade)]">Nhịp quán chiếu ${i + 1}/4:</strong> ${THUONG_KHAI.verses[i].guide}`;
+      };
+
+      highlightStep(0);
+      khaiSlowTimer = setInterval(() => {
+        step += 1;
+        if (step >= THUONG_KHAI.verses.length) {
+          stopKhaiSlow();
+          return;
+        }
+        highlightStep(step);
+      }, 3000);
+    }
+
+    function renderTamUan() {
+      const container = document.getElementById("tam-uan-sections");
+      container.innerHTML = THUONG_TAM_UAN.map(uan => `
+        <div class="ancient-card p-5 sm:p-7 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border-hairline)] pb-2.5">
+            <h3 class="font-serif text-lg sm:text-xl font-bold text-[var(--ink-main)]">${uan.title}</h3>
+            <span class="gold-pill px-2.5 py-0.5 rounded-full text-xs font-semibold">${uan.rangeText}</span>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            ${uan.lines.map(line => `
+              <div class="p-3.5 rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-silk)] font-serif text-base sm:text-lg font-semibold text-[var(--ink-main)]">
+                ${line}
+              </div>
+            `).join("")}
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function buildPairCardHtml(pair, isSpotlight = false) {
+      const pairStartLayer = (pair.num - 1) * 2 + 1;
+      const pairEndLayer = pair.num * 2;
+      const transformCls = state.giaiTransformed ? "transformed-state" : "";
+
+      return `
+        <article class="ancient-card p-5 sm:p-6 space-y-4 ${transformCls}">
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-[var(--border-hairline)]">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="seal-badge px-2.5 py-0.5 text-xs font-serif font-bold">Cặp ${pair.num}</span>
+              <span class="jade-pill px-2.5 py-0.5 rounded-full text-xs font-semibold">${pair.tuong}</span>
+              <span class="gold-pill px-2.5 py-0.5 rounded-full text-xs font-medium">${pair.uanLabel}</span>
+            </div>
+            <button
+              type="button"
+              onclick="openLayerInUnity(${pairStartLayer})"
+              class="text-xs px-3 py-1.5 rounded-lg border border-[var(--accent-jade)] text-[var(--accent-jade)] hover:bg-[var(--accent-jade)] hover:text-white transition-colors font-semibold cursor-pointer"
+            >
+              Đối chiếu Tầng ${String(pairStartLayer).padStart(2, "0")}–${String(pairEndLayer).padStart(2, "0")} (Tâm × Khí)
+            </button>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2 sm:gap-3 font-serif text-lg sm:text-xl font-bold text-[var(--ink-main)]">
+            <span>${pair.left}</span>
+            <span class="text-[var(--accent-red)] px-2 py-0.5 rounded bg-[var(--accent-red)]/10">↔</span>
+            <span>${pair.right}</span>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+            <div class="dialogue-vong rounded-xl p-4 space-y-1.5">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-bold uppercase tracking-wider text-[var(--accent-red)]">Vọng tâm</span>
+                <span class="text-[11px] text-[var(--ink-muted)]">${isSpotlight ? "Đang soi chiếu" : "Vọng niệm"}</span>
+              </div>
+              <p class="font-serif italic text-sm sm:text-base leading-relaxed text-[var(--ink-main)]">“${pair.vong}”</p>
+            </div>
+
+            <div class="dialogue-chan rounded-xl p-4 space-y-1.5">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-bold uppercase tracking-wider text-[var(--accent-jade)]">Chân tâm</span>
+                <span class="text-[11px] text-[var(--ink-muted)]">Chuyển hóa</span>
+              </div>
+              <p class="font-serif text-sm sm:text-base leading-relaxed text-[var(--ink-main)]">“${pair.chan}”</p>
+            </div>
+          </div>
+        </article>
+      `;
+    }
+
+    function render30Pairs() {
+      const q = state.giaiSearch.trim().toLowerCase();
+      const filtered = THUONG_30_PAIRS.filter(p => {
+        if (state.giaiUanFilter !== "all" && p.uan !== state.giaiUanFilter) return false;
+        if (!q) return true;
+        const blob = `cặp ${p.num} ${p.tuong} ${p.left} ${p.right} ${p.vong} ${p.chan} ${p.uanLabel}`.toLowerCase();
+        return blob.includes(q);
+      });
+
+      document.getElementById("giai-count-text").textContent = `Hiển thị ${filtered.length} / 30 cặp`;
+
+      const groupsMeta = [
+        { key: "thien", heading: "1. Thiên Uẩn (Cặp 1 – 10 | Quy luật vận hành)" },
+        { key: "dia", heading: "2. Địa Uẩn (Cặp 11 – 20 | Hoàn cảnh & Nhân duyên)" },
+        { key: "nhan", heading: "3. Nhân Uẩn (Cặp 21 – 30 | Tâm thức & Giải thoát)" }
+      ];
+
+      const listEl = document.getElementById("giai-pairs-list");
+      let html = "";
+      groupsMeta.forEach(g => {
+        const items = filtered.filter(x => x.uan === g.key);
+        if (items.length > 0) {
+          html += `
+            <div class="space-y-4">
+              <h3 class="font-serif text-lg sm:text-xl font-bold text-[var(--ink-main)] border-b border-[var(--border-hairline)] pb-2">${g.heading}</h3>
+              <div class="grid grid-cols-1 gap-4">
+                ${items.map(p => buildPairCardHtml(p, false)).join("")}
+              </div>
+            </div>
+          `;
+        }
+      });
+
+      listEl.innerHTML = html || `<div class="ancient-card p-6 text-center text-sm text-[var(--ink-muted)]">Không tìm thấy cặp tương biến phù hợp.</div>`;
+    }
+
+    function renderXa() {
+      const grid = document.getElementById("xa-verses-grid");
+      grid.innerHTML = THUONG_XA.verses.map((line, i) => `
+        <div class="p-4 rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-silk)] flex items-center justify-between gap-2">
+          <span class="font-serif text-lg sm:text-xl font-semibold text-[var(--ink-main)]">${line}</span>
+          <span class="text-xs font-semibold text-[var(--accent-jade)]">${i + 1}/4</span>
+        </div>
+      `).join("");
+    }
+
+    // =========================================================================
+    // VI. RENDER QUYỂN HẠ (60 TẦNG, 4 NHỊP CHU THIÊN, ĐỒ NHÂN SVG & NHỊP THỞ)
+    // =========================================================================
+    function populateLayerSelects() {
+      const optionsHtml = state.layers.map(item => {
+        const pad = String(item.stt).padStart(2, "0");
+        return `<option value="${item.stt}">Tầng ${pad} · ${item.canChi} (${item.hexagram})</option>`;
+      }).join("");
+
+      const haSel = document.getElementById("ha-layer-select");
+      const unitySel = document.getElementById("unity-layer-select");
+      if (haSel) {
+        haSel.innerHTML = optionsHtml;
+        haSel.value = String(state.selectedStt);
+      }
+      if (unitySel) {
+        unitySel.innerHTML = optionsHtml;
+        unitySel.value = String(state.selectedStt);
+      }
+    }
+
+    function getMatchingHaLayers() {
+      const kw = state.haFilters.keyword.trim().toLowerCase();
+      return state.layers.filter(item => {
+        if (state.haFilters.quyen !== "all" && String(item.quyen) !== state.haFilters.quyen) return false;
+        if (state.haFilters.element !== "all" && item.element !== state.haFilters.element) return false;
+        if (!kw) return true;
+        const blob = `${item.stt} ${item.canChi} ${item.hexagram} ${item.art} ${item.poem} ${item.focus} ${item.tangQuyet}`.toLowerCase();
+        return blob.includes(kw);
+      });
+    }
+
+    function setSelectedStt(stt, resetPhase = true) {
+      state.selectedStt = Math.max(1, Math.min(60, Number(stt) || 29));
+      if (resetPhase) state.activePhaseIndex = 0;
+      document.getElementById("status-badge-layer").textContent = `Tầng ${String(state.selectedStt).padStart(2, "0")} · ${state.layers[state.selectedStt - 1].canChi}`;
+      populateLayerSelects();
+      const haRange = document.getElementById("ha-layer-range");
+      const unityRange = document.getElementById("unity-layer-range");
+      if (haRange) haRange.value = String(state.selectedStt);
+      if (unityRange) unityRange.value = String(state.selectedStt);
+      persistState();
+    }
+
+    function setHaPhase(idx) {
+      const item = state.layers[state.selectedStt - 1] || state.layers[0];
+      state.activePhaseIndex = ((idx % item.phases.length) + item.phases.length) % item.phases.length;
+      persistState();
+      renderHaMode();
+    }
+
+    function toggleHaPhaseDone(stt, idx) {
+      const k = `${stt}-p${idx}`;
+      state.donePhaseKeys[k] = !state.donePhaseKeys[k];
+      persistState();
+      renderHaMode();
+    }
+
+    function toggleMeridianKey(mName) {
+      state.meridianEnabled[mName] = !state.meridianEnabled[mName];
+      persistState();
+      renderHaMode();
+    }
+
+    function renderHaMode() {
+      const matches = getMatchingHaLayers();
+      const item = state.layers[state.selectedStt - 1] || state.layers[0];
+      const pad = String(item.stt).padStart(2, "0");
+
+      document.getElementById("ha-match-info").textContent = `${matches.length} / 60 tầng khớp bộ lọc`;
+      document.getElementById("ha-slider-title").textContent = `Tầng ${pad} · ${item.canChi} — ${item.art}`;
+
+      const leftEl = document.getElementById("ha-left-detail");
+      const phasesHtml = item.phases.map((p, idx) => {
+        const isCur = idx === state.activePhaseIndex;
+        const isDone = !!state.donePhaseKeys[`${item.stt}-p${idx}`];
+        return `
+          <div onclick="setHaPhase(${idx})" class="phase-card ${isCur ? "active-phase" : ""} p-3.5 rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-silk)] cursor-pointer transition-all space-y-1.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs sm:text-sm font-bold text-[var(--accent-jade)]">${isDone ? "✓ " : ""}${p.name}</span>
+              <span class="font-mono text-xs px-2 py-0.5 rounded bg-[var(--bg-card)] border border-[var(--border-hairline)]">${p.beats}</span>
+            </div>
+            <div class="text-xs sm:text-sm font-bold text-[var(--accent-gold)]">Lộ khí: ${p.transfer}</div>
+            <p class="text-xs sm:text-sm text-[var(--ink-main)] leading-relaxed">${p.desc}</p>
+            <p class="text-xs italic text-[var(--ink-muted)] leading-relaxed border-t border-[var(--border-hairline)] pt-1.5">${p.tangQuyet}</p>
+            <div class="pt-1">
+              <button type="button" onclick="event.stopPropagation();toggleHaPhaseDone(${item.stt}, ${idx})" class="text-xs px-2.5 py-1 rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-card)] hover:border-[var(--accent-jade)] cursor-pointer">
+                ${isDone ? "Đã hoàn thành nhịp" : "Đánh dấu hoàn thành"}
+              </button>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      leftEl.innerHTML = `
+        <div class="flex flex-wrap items-start justify-between gap-3 pb-4 border-b border-[var(--border-hairline)]">
+          <div>
+            <h3 class="font-serif text-xl sm:text-2xl font-bold text-[var(--ink-main)]">
+              Tầng ${pad} · ${item.canChi} (${item.polarity})
+            </h3>
+            <p class="text-xs sm:text-sm text-[var(--ink-muted)] mt-0.5">
+              Quẻ <strong>${item.hexagram}</strong> ${item.symbol} · Công pháp: <strong class="text-[var(--accent-gold)]">${item.art}</strong>
+            </p>
+          </div>
+          <div class="flex flex-wrap gap-1.5">
+            <span class="gold-pill px-2.5 py-0.5 rounded-full text-xs font-semibold">Hành ${item.element}</span>
+            <span class="jade-pill px-2.5 py-0.5 rounded-full text-xs font-semibold">${item.quyenTen}</span>
+            <span class="seal-badge px-2 py-0.5 text-xs font-mono font-bold">${item.code}</span>
+          </div>
+        </div>
+
+        <div class="rounded-xl border-l-4 border-[var(--accent-gold)] bg-[var(--bg-silk)] p-3.5 font-serif italic text-sm sm:text-base text-[var(--ink-main)]">
+          “${item.poem}”
+        </div>
+
+        <div class="rounded-xl border border-[var(--accent-jade)]/40 bg-[var(--accent-jade)]/8 p-4 space-y-1">
+          <div class="text-xs font-bold uppercase tracking-wider text-[var(--accent-jade)]">Tàng Quyết Quán Chiếu (Tâm Pháp &amp; Quẻ Dịch)</div>
+          <p class="font-serif text-sm sm:text-base text-[var(--ink-main)] leading-relaxed">${item.tangQuyet}</p>
+        </div>
+
+        <div class="space-y-2.5">
+          <h4 class="font-serif text-base sm:text-lg font-bold text-[var(--ink-main)]">Lộ Trình 4 Nhịp Hít Thở Chuyển Mạch Chu Thiên</h4>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">${phasesHtml}</div>
+        </div>
+
+        <div class="rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-silk)] p-4 space-y-2">
+          <div class="text-sm font-bold text-[var(--accent-jade)]">Tư Thế Tọa Thiền: ${item.posture.name}</div>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs sm:text-sm">
+            <div class="p-2.5 rounded-lg bg-[var(--bg-card)] border border-[var(--border-hairline)]">
+              <strong class="block text-[11px] uppercase text-[var(--accent-gold)] mb-0.5">Chân &amp; Tọa</strong>
+              ${item.posture.legs}
+            </div>
+            <div class="p-2.5 rounded-lg bg-[var(--bg-card)] border border-[var(--border-hairline)]">
+              <strong class="block text-[11px] uppercase text-[var(--accent-gold)] mb-0.5">Thủ ấn</strong>
+              ${item.posture.hands}
+            </div>
+            <div class="p-2.5 rounded-lg bg-[var(--bg-card)] border border-[var(--border-hairline)]">
+              <strong class="block text-[11px] uppercase text-[var(--accent-gold)] mb-0.5">Trục thân &amp; Thần</strong>
+              ${item.posture.spine}
+            </div>
+          </div>
+        </div>
+
+        <div class="rounded-xl border border-[var(--accent-jade)]/35 bg-[var(--accent-jade)]/10 p-3.5 text-xs sm:text-sm text-[var(--accent-jade)] font-medium">
+          <strong>Diệu dụng tầng ${pad}:</strong> ${item.dieuDung}
+        </div>
+      `;
+
+      renderMeridianFigure(item);
+      renderBreathBox(item);
+    }
+
+    function renderMeridianFigure(item) {
+      const activePhase = item.phases[state.activePhaseIndex] || item.phases[0];
+      const highlightSet = new Set(activePhase.meridians || []);
+
+      const toggleBar = document.getElementById("meridian-toggle-bar");
+      toggleBar.innerHTML = MERIDIAN_ORDER.map(mName => {
+        const meta = MERIDIAN_META[mName];
+        const on = !!state.meridianEnabled[mName];
+        return `
+          <button
+            type="button"
+            onclick="toggleMeridianKey('${mName}')"
+            class="px-2.5 py-1 rounded-full text-xs font-semibold border cursor-pointer flex items-center gap-1.5 transition-all ${on ? "bg-[var(--bg-silk)] text-[var(--ink-main)]" : "opacity-45 bg-[var(--bg-card)] text-[var(--ink-muted)]"}"
+            style="border-color:${on ? meta.color : "var(--border-hairline)"};"
+          >
+            <span class="w-2.5 h-2.5 rounded-full inline-block" style="background:${meta.color};"></span>
+            <span>${mName}</span>
+          </button>
+        `;
+      }).join("");
+
+      const pathsSvg = MERIDIAN_ORDER.map((mName, idx) => {
+        if (!state.meridianEnabled[mName]) return "";
+        const meta = MERIDIAN_META[mName];
+        const isFocus = highlightSet.has(mName);
+        const dur = (2.1 + idx * 0.25).toFixed(2) + "s";
+        return `
+          <g>
+            <path d="${meta.pathD}" fill="none" stroke="${meta.color}" stroke-width="${isFocus ? 3.5 : 1.7}" stroke-opacity="${isFocus ? 0.98 : 0.42}" stroke-linecap="round"/>
+            <circle r="${isFocus ? 4.8 : 3.2}" fill="${meta.color}">
+              <animateMotion dur="${dur}" repeatCount="indefinite" path="${meta.pathD}" />
+            </circle>
+          </g>
+        `;
+      }).join("");
+
+      document.getElementById("figure-svg-wrap").innerHTML = `
+        <svg viewBox="0 0 360 365" class="w-full h-auto max-h-[430px] block" role="img" aria-label="Đồ Nhân Chu Thiên 8 Kỳ Kinh Bát Mạch">
+          <defs>
+            <radialGradient id="dantianAura" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#f5c242" stop-opacity="0.85"/>
+              <stop offset="100%" stop-color="#f5c242" stop-opacity="0"/>
+            </radialGradient>
+          </defs>
+          <circle cx="180" cy="182" r="156" fill="none" stroke="currentColor" stroke-opacity="0.14" stroke-dasharray="4 4"/>
+          <g stroke="currentColor" stroke-opacity="0.38" fill="currentColor" fill-opacity="0.06" stroke-width="1.6">
+            <ellipse cx="180" cy="76" rx="22" ry="27"/>
+            <path d="M 171 101 L 171 116 L 189 116 L 189 101 Z"/>
+            <path d="M 136 126 C 148 116, 212 116, 224 126 L 216 238 C 200 250, 160 250, 144 238 Z"/>
+            <path d="M 136 128 C 114 152, 112 195, 136 226 L 150 222 C 132 194, 134 160, 148 142 Z"/>
+            <path d="M 224 128 C 246 152, 248 195, 224 226 L 210 222 C 228 194, 226 160, 212 142 Z"/>
+            <path d="M 144 242 C 112 256, 98 286, 118 312 C 142 336, 218 336, 242 312 C 262 286, 248 256, 216 242 C 196 254, 164 254, 144 242 Z"/>
+          </g>
+          <circle cx="180" cy="52" r="5" fill="#f5c242"/>
+          <text x="180" y="37" text-anchor="middle" fill="#f5c242" font-size="10" font-weight="bold">Bách Hội</text>
+          <circle cx="180" cy="252" r="14" fill="url(#dantianAura)"/>
+          <circle cx="180" cy="252" r="4.5" fill="#f5c242"/>
+          <text x="180" y="274" text-anchor="middle" fill="#2dd4bf" font-size="9.5" font-weight="bold">Đan Điền / Hội Âm</text>
+          ${pathsSvg}
+          <rect x="20" y="338" width="320" height="22" rx="6" fill="#0b0f17" fill-opacity="0.88" stroke="#f5c242" stroke-opacity="0.45"/>
+          <text x="180" y="352" text-anchor="middle" fill="#fde68a" font-size="9.5" font-weight="bold">${activePhase.shortLabel}: ${activePhase.transfer}</text>
+        </svg>
+      `;
+
+      document.getElementById("meridian-legend-list").innerHTML = MERIDIAN_ORDER.map(mName => {
+        const meta = MERIDIAN_META[mName];
+        const on = !!state.meridianEnabled[mName];
+        const isFocus = highlightSet.has(mName) && on;
+        return `
+          <div class="p-2.5 rounded-lg border text-xs ${isFocus ? "border-[var(--accent-gold)] bg-[var(--bg-silk)]" : "border-[var(--border-hairline)] bg-[var(--bg-card)]"} ${on ? "" : "opacity-45"}">
+            <div class="flex items-center justify-between gap-2">
+              <strong style="color:${meta.color};">${mName}</strong>
+              <span class="text-[11px] font-semibold">${isFocus ? "Đang dẫn" : (on ? "Bật" : "Tắt")}</span>
+            </div>
+            <div class="text-[11px] text-[var(--ink-muted)] mt-0.5">${meta.startPoint} → ${meta.endPoint}</div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function renderBreathBox(item) {
+      const p = item.phases[state.activePhaseIndex] || item.phases[0];
+      document.getElementById("breath-phase-title").textContent = `${p.name} (${p.transfer})`;
+      document.getElementById("breath-phase-desc").textContent = p.desc;
+
+      const orb = document.getElementById("breath-orb");
+      orb.textContent = p.shortLabel;
+      const scaleMap = { inhale: "scale(1.16)", hold: "scale(1.16)", exhale: "scale(0.9)", bridge: "scale(1.02)" };
+      orb.style.transform = scaleMap[p.id] || "scale(1)";
+
+      const mins = String(Math.floor(state.timer.remainingSec / 60)).padStart(2, "0");
+      const secs = String(state.timer.remainingSec % 60).padStart(2, "0");
+      document.getElementById("session-clock").textContent = `${mins}:${secs}`;
+      document.getElementById("btn-cycle-toggle").textContent = state.timer.running ? "Tạm dừng" : "Bắt đầu chu thiên";
+      document.getElementById("btn-bell-toggle").textContent = state.timer.bellEnabled ? "Chuông: Bật" : "Chuông: Tắt";
+    }
+
+    function stopAutoCycle() {
+      state.timer.running = false;
+      if (cycleIntervalId) {
+        clearInterval(cycleIntervalId);
+        cycleIntervalId = null;
+      }
+      const item = state.layers[state.selectedStt - 1] || state.layers[0];
+      renderBreathBox(item);
+    }
+
+    function startAutoCycle() {
+      if (state.timer.running) return;
+      state.timer.running = true;
+      playChime(587.33, 0.5);
+      const item0 = state.layers[state.selectedStt - 1] || state.layers[0];
+      renderBreathBox(item0);
+
+      cycleIntervalId = setInterval(() => {
+        if (!state.timer.running) return;
+        state.timer.remainingSec = Math.max(0, state.timer.remainingSec - 1);
+        state.timer.phaseTick += 1;
+
+        if (state.timer.phaseTick % 4 === 0) {
+          const curItem = state.layers[state.selectedStt - 1] || state.layers[0];
+          state.activePhaseIndex = (state.activePhaseIndex + 1) % curItem.phases.length;
+          playChime(440 + state.activePhaseIndex * 55, 0.4);
+          renderHaMode();
+        } else {
+          const curItem = state.layers[state.selectedStt - 1] || state.layers[0];
+          renderBreathBox(curItem);
+        }
+
+        if (state.timer.remainingSec <= 0) {
+          stopAutoCycle();
+          playChime(659.25, 0.85);
+          showToast("Hoàn tất phiên tọa thiền chu thiên!");
+        }
+      }, 1000);
+    }
+
+    // =========================================================================
+    // VII. CHẾ ĐỘ 3: HỢP NHẤT TÂM – KHÍ (THƯỢNG × HẠ)
+    // =========================================================================
+    function renderUnityMode() {
+      const item = state.layers[state.selectedStt - 1] || state.layers[0];
+      const pad = String(item.stt).padStart(2, "0");
+      const uanMeta = getUanMetaForLayer(item.stt);
+      const tamUanObj = THUONG_TAM_UAN.find(u => u.key === uanMeta.key) || THUONG_TAM_UAN[0];
+      const pairObj = getPairForLayer(item.stt);
+
+      document.getElementById("unity-content").innerHTML = `
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <!-- Quyển Thượng: Tâm Pháp -->
+          <div class="ancient-card p-6 space-y-4">
+            <div class="flex items-center justify-between border-b border-[var(--border-hairline)] pb-3">
+              <h3 class="font-serif text-xl font-bold text-[var(--accent-red)]">
+                (a) &amp; (b) Quyển Thượng — Tâm Pháp Soi Chiếu
+              </h3>
+              <span class="gold-pill px-2.5 py-0.5 rounded-full text-xs font-semibold">Tầng ${pad}</span>
+            </div>
+
+            <div class="p-3.5 rounded-xl bg-[var(--bg-silk)] border border-[var(--border-hairline)] space-y-2">
+              <div class="text-xs font-bold uppercase tracking-wider text-[var(--accent-gold)]">${tamUanObj.title}</div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5 font-serif text-sm font-semibold">
+                ${tamUanObj.lines.map(l => `<div class="p-2 rounded bg-[var(--bg-card)] border border-[var(--border-hairline)]">${l}</div>`).join("")}
+              </div>
+            </div>
+
+            <div class="p-4 rounded-xl bg-[var(--bg-silk)] border border-[var(--border-hairline)] space-y-3">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <span class="seal-badge px-2 py-0.5 text-xs font-serif font-bold">Cặp ${pairObj.num} · ${pairObj.tuong}</span>
+                <span class="font-serif font-bold text-base">${pairObj.left} ↔ ${pairObj.right}</span>
+              </div>
+              <div class="dialogue-vong rounded-lg p-3">
+                <div class="text-xs font-bold uppercase text-[var(--accent-red)]">Vọng tâm</div>
+                <p class="font-serif italic text-sm mt-1">“${pairObj.vong}”</p>
+              </div>
+              <div class="dialogue-chan rounded-lg p-3">
+                <div class="text-xs font-bold uppercase text-[var(--accent-jade)]">Chân tâm</div>
+                <p class="font-serif text-sm mt-1">“${pairObj.chan}”</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Quyển Hạ: Nội Công, Kinh Gốc, Chu Thiên & Tàng Quyết -->
+          <div class="ancient-card p-6 space-y-4">
+            <div class="flex items-center justify-between border-b border-[var(--border-hairline)] pb-3">
+              <h3 class="font-serif text-xl font-bold text-[var(--accent-jade)]">
+                (c), (d) &amp; (e) Quyển Hạ — Nội Công &amp; Tàng Quyết
+              </h3>
+              <span class="jade-pill px-2.5 py-0.5 rounded-full text-xs font-semibold">${item.canChi}</span>
+            </div>
+
+            <div class="p-3.5 rounded-xl bg-[var(--bg-silk)] border border-[var(--border-hairline)] space-y-1.5">
+              <div class="text-xs font-bold uppercase tracking-wider text-[var(--accent-gold)]">
+                Khẩu quyết Kinh gốc &amp; Quẻ Dịch · ${item.hexagram} ${item.symbol} (${item.code})
+              </div>
+              <p class="font-serif italic text-sm sm:text-base text-[var(--ink-main)]">“${item.poem}”</p>
+              <p class="text-xs text-[var(--ink-muted)]">${item.quyenTen} — <strong>${item.art}</strong></p>
+            </div>
+
+            <div class="space-y-2">
+              <div class="text-xs font-bold uppercase tracking-wider text-[var(--accent-jade)]">Lộ trình 4 nhịp chuyển mạch 8 Kỳ Kinh</div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                ${item.phases.map(ph => `
+                  <div class="p-2.5 rounded-lg bg-[var(--bg-silk)] border border-[var(--border-hairline)] text-xs space-y-1">
+                    <div class="font-bold text-[var(--ink-main)]">${ph.name}</div>
+                    <div class="font-semibold text-[var(--accent-gold)]">${ph.transfer}</div>
+                    <p class="text-[var(--ink-muted)]">${ph.desc}</p>
+                  </div>
+                `).join("")}
+              </div>
+            </div>
+
+            <div class="p-4 rounded-xl border border-[var(--accent-jade)]/40 bg-[var(--accent-jade)]/10 space-y-1">
+              <div class="text-xs font-bold uppercase tracking-wider text-[var(--accent-jade)]">
+                Tàng Quyết Quán Chiếu — Hợp Nhất Bản Ngã Vào Tự Ngã
+              </div>
+              <p class="font-serif text-sm sm:text-base text-[var(--ink-main)] leading-relaxed">${item.tangQuyet}</p>
+            </div>
+
+            <div class="flex flex-wrap gap-2 pt-1">
+              <button type="button" onclick="openLayerInHa(${item.stt})" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-[var(--accent-jade)] text-white hover:opacity-90 cursor-pointer">
+                Mở Đồ Nhân Chu Thiên Tầng ${pad}
+              </button>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function openLayerInUnity(stt) {
+      setSelectedStt(stt, true);
+      switchMode("mode-hop-nhat");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function openLayerInHa(stt) {
+      setSelectedStt(stt, true);
+      switchMode("mode-ha");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    // =========================================================================
+    // VIII. DANH MỤC 60 TẦNG & XUẤT / NHẬP JSON
+    // =========================================================================
+    function renderIndex60() {
+      const grid = document.getElementById("index-60-grid");
+      grid.innerHTML = state.layers.map(item => {
+        const pad = String(item.stt).padStart(2, "0");
+        const pair = getPairForLayer(item.stt);
+        const uan = getUanMetaForLayer(item.stt);
+        return `
+          <article class="ancient-card p-4 flex flex-col gap-2.5 ${item.stt === state.selectedStt ? "ring-2 ring-[var(--accent-gold)]" : ""}">
+            <div class="flex items-center justify-between gap-2">
+              <strong class="font-serif text-base text-[var(--ink-main)]">Tầng ${pad} · ${item.canChi}</strong>
+              <span class="gold-pill px-2 py-0.5 rounded-full text-xs font-semibold">Hành ${item.element}</span>
+            </div>
+            <div class="text-xs text-[var(--ink-muted)]">Quẻ ${item.hexagram} ${item.symbol} · ${uan.name.split(" (")[0]}</div>
+            <div class="text-xs font-semibold text-[var(--accent-jade)]">Cặp ${pair.num} (${pair.tuong}): ${pair.left} ↔ ${pair.right}</div>
+            <p class="font-serif italic text-xs text-[var(--ink-main)] line-clamp-2">“${item.poem}”</p>
+            <div class="flex items-center gap-2 pt-1 mt-auto">
+              <button type="button" onclick="openLayerInUnity(${item.stt})" class="flex-1 py-1.5 px-2.5 rounded-lg text-xs font-semibold bg-[var(--accent-red)] text-[#FAF6EE] hover:opacity-90 cursor-pointer">
+                Hợp Nhất Tâm – Khí
+              </button>
+              <button type="button" onclick="openLayerInHa(${item.stt})" class="flex-1 py-1.5 px-2.5 rounded-lg text-xs font-semibold border border-[var(--accent-jade)] text-[var(--accent-jade)] hover:bg-[var(--accent-jade)] hover:text-white cursor-pointer">
+                Đồ Nhân Chu Thiên
+              </button>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    function syncJsonEditor() {
+      const ta = document.getElementById("json-textarea");
+      if (!ta) return;
+      ta.value = JSON.stringify({
+        activeMode: state.activeMode,
+        selectedStt: state.selectedStt,
+        activePhaseIndex: state.activePhaseIndex,
+        meridianEnabled: state.meridianEnabled,
+        donePhaseKeys: state.donePhaseKeys,
+        bellEnabled: state.timer.bellEnabled
+      }, null, 2);
+    }
+
+    // =========================================================================
+    // IX. KHỞI TẠO & GẮN SỰ KIỆN
+    // =========================================================================
+    document.addEventListener("DOMContentLoaded", () => {
+      loadPersistedState();
+
+      let savedTheme = null;
+      try { savedTheme = localStorage.getItem(THEME_KEY); } catch (_) {}
+      if (savedTheme === "dark" || savedTheme === "light") {
+        applyTheme(savedTheme);
+      } else {
+        applyTheme("light");
+      }
+
+      document.getElementById("btn-theme-toggle").addEventListener("click", () => {
+        const isDark = document.documentElement.classList.contains("dark");
+        applyTheme(isDark ? "light" : "dark");
+      });
+
+      document.querySelectorAll(".nav-tab").forEach(btn => {
+        btn.addEventListener("click", () => switchMode(btn.dataset.mode, true));
+      });
+
+      // Quyển Thượng events
+      renderKhai();
+      renderTamUan();
+      render30Pairs();
+      renderXa();
+
+      document.getElementById("btn-khai-slow").addEventListener("click", startKhaiSlow);
+      document.getElementById("btn-khai-stop").addEventListener("click", stopKhaiSlow);
+
+      document.getElementById("giai-search").addEventListener("input", e => {
+        state.giaiSearch = e.target.value;
+        render30Pairs();
+      });
+
+      document.querySelectorAll(".giai-filter-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.giaiUanFilter = btn.dataset.giaiUan;
+          document.querySelectorAll(".giai-filter-btn").forEach(b => {
+            const active = b.dataset.giaiUan === state.giaiUanFilter;
+            b.className = active
+              ? "giai-filter-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium bg-[var(--ink-main)] text-[var(--bg-paper)] cursor-pointer"
+              : "giai-filter-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium border border-[var(--border-hairline)] bg-[var(--bg-silk)] text-[var(--ink-muted)] hover:text-[var(--ink-main)] cursor-pointer";
+          });
+          render30Pairs();
+        });
+      });
+
+      document.getElementById("btn-giai-transform").addEventListener("click", () => {
+        state.giaiTransformed = !state.giaiTransformed;
+        document.getElementById("btn-giai-transform").textContent = state.giaiTransformed
+          ? "Đang bật: Chân tâm nổi bật"
+          : "Chuyển hóa Vọng tâm → Chân tâm";
+        persistState();
+        render30Pairs();
+      });
+
+      const drawRandomPair = () => {
+        const idx = Math.floor(Math.random() * THUONG_30_PAIRS.length);
+        const p = THUONG_30_PAIRS[idx];
+        document.getElementById("giai-random-content").innerHTML = buildPairCardHtml(p, true);
+        document.getElementById("giai-random-box").classList.remove("hidden");
+      };
+      document.getElementById("btn-giai-random").addEventListener("click", drawRandomPair);
+      document.getElementById("btn-giai-random-again").addEventListener("click", drawRandomPair);
+      document.getElementById("btn-giai-random-close").addEventListener("click", () => {
+        document.getElementById("giai-random-box").classList.add("hidden");
+      });
+
+      // Quyển Hạ & Hợp Nhất events
+      populateLayerSelects();
+      const haRange = document.getElementById("ha-layer-range");
+      const haSel = document.getElementById("ha-layer-select");
+      haRange.value = String(state.selectedStt);
+      haSel.value = String(state.selectedStt);
+
+      haSel.addEventListener("change", e => {
+        setSelectedStt(Number(e.target.value), true);
+        renderHaMode();
+      });
+      haRange.addEventListener("input", e => {
+        setSelectedStt(Number(e.target.value), true);
+        renderHaMode();
+      });
+
+      const onHaFilterChange = () => {
+        const matches = getMatchingHaLayers();
+        if (matches.length && !matches.some(x => x.stt === state.selectedStt)) {
+          setSelectedStt(matches[0].stt, true);
+        }
+        renderHaMode();
+      };
+
+      document.getElementById("ha-quyen-filter").addEventListener("change", e => {
+        state.haFilters.quyen = e.target.value;
+        onHaFilterChange();
+      });
+      document.getElementById("ha-hanh-filter").addEventListener("change", e => {
+        state.haFilters.element = e.target.value;
+        onHaFilterChange();
+      });
+      document.getElementById("ha-keyword-input").addEventListener("input", e => {
+        state.haFilters.keyword = e.target.value;
+        onHaFilterChange();
+      });
+
+      document.getElementById("btn-cycle-toggle").addEventListener("click", () => {
+        if (state.timer.running) stopAutoCycle();
+        else startAutoCycle();
+      });
+      document.getElementById("btn-cycle-next").addEventListener("click", () => {
+        setHaPhase(state.activePhaseIndex + 1);
+        playChime(523.25, 0.35);
+      });
+      document.getElementById("btn-cycle-reset").addEventListener("click", () => {
+        stopAutoCycle();
+        state.activePhaseIndex = 0;
+        state.timer.remainingSec = 12 * 60;
+        state.timer.phaseTick = 0;
+        renderHaMode();
+        showToast("Đã đặt lại nhịp chu thiên về Nhịp 1.");
+      });
+      document.getElementById("btn-bell-toggle").addEventListener("click", () => {
+        state.timer.bellEnabled = !state.timer.bellEnabled;
+        persistState();
+        renderHaMode();
+        showToast(state.timer.bellEnabled ? "Đã bật chuông nhịp thở." : "Đã tắt chuông nhịp thở.");
+      });
+
+      const unityRange = document.getElementById("unity-layer-range");
+      const unitySel = document.getElementById("unity-layer-select");
+      unityRange.value = String(state.selectedStt);
+      unitySel.value = String(state.selectedStt);
+
+      unitySel.addEventListener("change", e => {
+        setSelectedStt(Number(e.target.value), true);
+        renderUnityMode();
+      });
+      unityRange.addEventListener("input", e => {
+        setSelectedStt(Number(e.target.value), true);
+        renderUnityMode();
+      });
+
+      // JSON actions
+      document.getElementById("btn-json-export").addEventListener("click", () => {
+        syncJsonEditor();
+        const blob = new Blob([document.getElementById("json-textarea").value], { type: "application/json;charset=utf-8" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "thoi_boi_thong_nhat_thuong_ha.json";
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        showToast("Đã xuất tệp JSON tiến độ.");
+      });
+
+      document.getElementById("btn-json-copy").addEventListener("click", () => {
+        syncJsonEditor();
+        const ta = document.getElementById("json-textarea");
+        ta.select();
+        try {
+          document.execCommand("copy");
+          showToast("Đã sao chép JSON.");
+        } catch (_) {
+          showToast("Vui lòng sao chép thủ công từ khung JSON.");
+        }
+      });
+
+      document.getElementById("btn-json-import").addEventListener("click", () => {
+        try {
+          const parsed = JSON.parse(document.getElementById("json-textarea").value);
+          if (parsed.selectedStt) setSelectedStt(Number(parsed.selectedStt), false);
+          if (typeof parsed.activePhaseIndex === "number") state.activePhaseIndex = Math.max(0, Math.min(3, parsed.activePhaseIndex));
+          if (parsed.meridianEnabled && typeof parsed.meridianEnabled === "object") {
+            state.meridianEnabled = Object.assign(defaultMeridians(), parsed.meridianEnabled);
+          }
+          if (parsed.donePhaseKeys && typeof parsed.donePhaseKeys === "object") {
+            state.donePhaseKeys = parsed.donePhaseKeys;
+          }
+          if (typeof parsed.bellEnabled === "boolean") state.timer.bellEnabled = parsed.bellEnabled;
+          persistState();
+          renderHaMode();
+          renderUnityMode();
+          renderIndex60();
+          if (parsed.activeMode) switchMode(parsed.activeMode, false);
+          showToast("Đã nạp JSON thành công.");
+        } catch (_) {
+          showToast("JSON không hợp lệ.");
+        }
+      });
+
+      document.getElementById("btn-json-reset").addEventListener("click", () => {
+        stopAutoCycle();
+        state.selectedStt = 29;
+        state.activePhaseIndex = 0;
+        state.meridianEnabled = defaultMeridians();
+        state.donePhaseKeys = {};
+        state.giaiUanFilter = "all";
+        state.giaiSearch = "";
+        state.giaiTransformed = false;
+        state.timer.remainingSec = 12 * 60;
+        state.timer.phaseTick = 0;
+        document.getElementById("giai-search").value = "";
+        document.getElementById("btn-giai-transform").textContent = "Chuyển hóa Vọng tâm → Chân tâm";
+        setSelectedStt(29, true);
+        render30Pairs();
+        renderHaMode();
+        renderUnityMode();
+        renderIndex60();
+        showToast("Đã khôi phục mặc định.");
+      });
+
+      setSelectedStt(state.selectedStt, false);
+      renderHaMode();
+      renderUnityMode();
+      renderIndex60();
+      syncJsonEditor();
+      switchMode(state.activeMode, false);
+    });
+  </script>
+</body>
+</html>

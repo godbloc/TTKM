@@ -1,0 +1,76 @@
+{
+  "format": "TTKM.ActionSourceInventory",
+  "version": "0.1.0",
+  "category": "MOVEMENT",
+  "verifiedWorldActionCountInAudit": 0,
+  "wholeProjectActionCount": null,
+  "labSelectorCount": 0,
+  "otherSourceRefs": 5,
+  "sourceRecords": [
+    {
+      "group": "02",
+      "namespace": "spirit",
+      "sourceId": "STEALTH_AND_EXPLOIT_GAP",
+      "name": "Ẩn mình / Khai thác kẽ hở",
+      "kind": "MIXED_EFFECT",
+      "function": "Selector tâm tính, ghép lén lút và lợi dụng cơ hội, không tính travel",
+      "actor": "avatar mô phỏng",
+      "target": "self/context",
+      "dependencies": "WS-05,06,08",
+      "priority": "P4",
+      "candidateMapping": "tách stealth, observe, exploit; chưa Action"
+    },
+    {
+      "group": "02",
+      "namespace": "dialogue.navigation",
+      "sourceId": "go:an",
+      "name": "Chuyển sang A Ninh",
+      "kind": "LAB_CONTROL",
+      "function": "Đổi interlocutor, không có displacement/time",
+      "actor": "người chạy Lab",
+      "target": "A Ninh",
+      "dependencies": "WS-21",
+      "priority": "P5",
+      "candidateMapping": "không tính di chuyển"
+    },
+    {
+      "group": "02",
+      "namespace": "dialogue.navigation",
+      "sourceId": "go:shop",
+      "name": "Chuyển sang chủ quầy",
+      "kind": "LAB_CONTROL",
+      "function": "Đổi interlocutor, không có displacement/time",
+      "actor": "người chạy Lab",
+      "target": "chủ quầy",
+      "dependencies": "WS-21",
+      "priority": "P5",
+      "candidateMapping": "không tính di chuyển"
+    },
+    {
+      "group": "02",
+      "namespace": "dialogue.navigation",
+      "sourceId": "go:lan",
+      "name": "Chuyển sang Thuần Tường",
+      "kind": "LAB_CONTROL",
+      "function": "Đổi interlocutor, không có displacement/time",
+      "actor": "người chạy Lab",
+      "target": "Thuần Tường",
+      "dependencies": "WS-21",
+      "priority": "P5",
+      "candidateMapping": "không tính di chuyển"
+    },
+    {
+      "group": "02",
+      "namespace": "dialogue.navigation",
+      "sourceId": "go:guest",
+      "name": "Chuyển sang khách",
+      "kind": "LAB_CONTROL",
+      "function": "Đổi interlocutor, không có displacement/time",
+      "actor": "người chạy Lab",
+      "target": "khách",
+      "dependencies": "WS-21",
+      "priority": "P5",
+      "candidateMapping": "không tính di chuyển"
+    }
+  ]
+}

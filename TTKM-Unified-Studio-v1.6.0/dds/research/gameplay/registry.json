@@ -1,0 +1,287 @@
+{
+  "format": "TTKM.dds.registry",
+  "schemaVersion": "2.0.0",
+  "id": "dds.registry.research.gameplay",
+  "title": "Gameplay Research",
+  "summary": "",
+  "children": [
+    {
+      "id": "dds.registry.research.gameplay.world-actions",
+      "title": "World Action System — Thiên Duyên Diễn Hóa",
+      "path": "world-actions/registry.json",
+      "summary": "Character Action System — inventory, schema, guards, AI, quality gates"
+    }
+  ],
+  "entries": [
+    {
+      "id": "dds.research.gd-01",
+      "title": "GD-01 — Danh Phận & Nhập Thế",
+      "kind": "research",
+      "summary": "Danh phận là cầu nối giữa Mệnh và Thế. Đề xuất dữ liệu: xuất thân, thân phận, nghề nghiệp, trách nhiệm, quyền hạn, tài sản, quan hệ, ân oán, chí hướng, chấp niệ",
+      "path": "GD-01.md",
+      "revision": 1,
+      "documentationStatus": "draft",
+      "implementationStatus": "planned",
+      "references": [
+        {
+          "id": "ttkm.journey.entry",
+          "relation": "related"
+        },
+        {
+          "id": "ttkm.character.create",
+          "relation": "related"
+        }
+      ],
+      "provenance": "TTKM Master Knowledge Base v1.0, mục 3",
+      "sha256": "a9d66772f4c4803fcf2a698d8f6a6304205df27aba79ea0c55dba19e216d661a",
+      "featureId": "GD-01"
+    },
+    {
+      "id": "dds.research.gd-02",
+      "title": "GD-02 — Thế giới & Duyên Cảnh",
+      "kind": "research",
+      "summary": "Thế giới không xoay quanh Player. Nghiên cứu năm lớp: Thiên Thời (thời gian/mùa), Địa Thế (không gian/tài nguyên), Nhân Thế (xã hội), Duyên Cảnh (điều kiện gặp ",
+      "path": "GD-02.md",
+      "revision": 1,
+      "documentationStatus": "draft",
+      "implementationStatus": "planned",
+      "references": [
+        {
+          "id": "dds.research.gd-01",
+          "relation": "related"
+        }
+      ],
+      "provenance": "TTKM Master Knowledge Base v1.0, mục 3",
+      "sha256": "2fd841a76481815f1e89af04d86110e15661df2f3d6461de1a24f957fff50916",
+      "featureId": "GD-02"
+    },
+    {
+      "id": "dds.research.gd-03",
+      "title": "GD-03 — Nhận thức & ký ức",
+      "kind": "research",
+      "summary": "Tách World Fact (thực tại), Belief (điều nhân vật biết/tin), diễn giải tâm thức. NPC không được biết toàn bộ world state; cần nguồn tin, thời điểm, độ tin cậy v",
+      "path": "GD-03.md",
+      "revision": 1,
+      "documentationStatus": "draft",
+      "implementationStatus": "planned",
+      "references": [
+        {
+          "id": "dds.research.gd-02",
+          "relation": "related"
+        }
+      ],
+      "provenance": "TTKM Master Knowledge Base v1.0, mục 3",
+      "sha256": "276892e480c2f3bb147f0009556fac1c8c99b9d553a9dc7b410bdc18d495a574",
+      "featureId": "GD-03"
+    },
+    {
+      "id": "dds.research.gd-04",
+      "title": "GD-04 — Khởi Niệm & hành vi",
+      "kind": "research",
+      "summary": "Cảm nhận → Khởi niệm → Ý định/động cơ → Xét Duyên (năng lực, quyền hạn, tài nguyên, cơ hội) → Lựa chọn → Thực thi → Phản ứng thế giới → Trải nghiệm. Không mặc đ",
+      "path": "GD-04.md",
+      "revision": 1,
+      "documentationStatus": "draft",
+      "implementationStatus": "planned",
+      "references": [
+        {
+          "id": "dds.research.gd-03",
+          "relation": "related"
+        },
+        {
+          "id": "ttkm.spirit.action",
+          "relation": "related"
+        }
+      ],
+      "provenance": "TTKM Master Knowledge Base v1.0, mục 3",
+      "sha256": "7eda39aa66999cc2ff007c590375b3e304f2aa16618d7b53d75557a85686c9b7",
+      "featureId": "GD-04"
+    },
+    {
+      "id": "dds.research.gd-05",
+      "title": "GD-05 — Vọng/Chân",
+      "kind": "research",
+      "summary": "Không đồng nhất Vọng với xấu, Chân với tốt. Cùng hành động có thể khác động cơ; khác hành động có thể cùng hướng tâm thức. Ánh xạ theo từng cặp Tam Uẩn và contr",
+      "path": "GD-05.md",
+      "revision": 1,
+      "documentationStatus": "draft",
+      "implementationStatus": "planned",
+      "references": [
+        {
+          "id": "dds.research.gd-04",
+          "relation": "related"
+        },
+        {
+          "id": "dds.domain.boundaries",
+          "relation": "related"
+        }
+      ],
+      "provenance": "TTKM Master Knowledge Base v1.0, mục 3",
+      "sha256": "36b30c3e685629aec037b814c6370b511a38e23ccffa5cecf2441b079f5c17a9",
+      "featureId": "GD-05"
+    },
+    {
+      "id": "dds.research.gd-06",
+      "title": "GD-06 — Nhân & hệ quả ngoại giới",
+      "kind": "research",
+      "summary": "Sự kiện có ID, thời gian, tác nhân, đối tượng, nguyên nhân/parent, điều kiện, hành động, động cơ, kết quả, trạng thái. Đề xuất tách command (ý định) và event đã",
+      "path": "GD-06.md",
+      "revision": 1,
+      "documentationStatus": "draft",
+      "implementationStatus": "planned",
+      "references": [
+        {
+          "id": "dds.research.gd-05",
+          "relation": "related"
+        }
+      ],
+      "provenance": "TTKM Master Knowledge Base v1.0, mục 3",
+      "sha256": "33782a581260eab3302472ad67a21a056e8d51e0b9a95c8f7bab17caa0df6f7f",
+      "featureId": "GD-06"
+    },
+    {
+      "id": "dds.research.gd-07",
+      "title": "GD-07 — Lĩnh hội Quả",
+      "kind": "research",
+      "summary": "Tâm Biến cần gắn với quá trình trải nghiệm và lĩnh hội, không tự kết Quả khi nhiệm vụ kết thúc. Thảo luận trước đề cập 30 ma trận 2x2 (Vọng Nhân, Chân Nhân, Vọn",
+      "path": "GD-07.md",
+      "revision": 1,
+      "documentationStatus": "draft",
+      "implementationStatus": "planned",
+      "references": [
+        {
+          "id": "dds.research.gd-06",
+          "relation": "related"
+        },
+        {
+          "id": "ttkm.koan.inspect",
+          "relation": "related"
+        },
+        {
+          "id": "ttkm.koan.resolve",
+          "relation": "related"
+        }
+      ],
+      "provenance": "TTKM Master Knowledge Base v1.0, mục 3",
+      "sha256": "8cf3c5ad5c79610a22db7b01384e7604ab93587f89abe27a65645c20036b657a",
+      "featureId": "GD-07"
+    },
+    {
+      "id": "dds.research.gd-08",
+      "title": "GD-08 — Nghiệp Lực",
+      "kind": "research",
+      "summary": "Đề xuất phân tích Nội nghiệp (tâm thức, chấp niệm) và Ngoại nghiệp (quan hệ, trách nhiệm, hoàn cảnh). Tâm thức → hành vi → hoàn cảnh → trải nghiệm → tâm thức. C",
+      "path": "GD-08.md",
+      "revision": 1,
+      "documentationStatus": "draft",
+      "implementationStatus": "planned",
+      "references": [
+        {
+          "id": "dds.research.gd-07",
+          "relation": "related"
+        }
+      ],
+      "provenance": "TTKM Master Knowledge Base v1.0, mục 3",
+      "sha256": "40a7802d7248b887f3e4dd95f4198d42fc6f25b52689b9c4e5b16fe1c1c1807f",
+      "featureId": "GD-08"
+    },
+    {
+      "id": "dds.research.gd-09",
+      "title": "GD-09 — Xã hội",
+      "kind": "research",
+      "summary": "Gia đình, nghề nghiệp, môn phái, tổ chức, tài nguyên và quan hệ tạo nghĩa vụ/cơ hội. NPC và tổ chức có mục tiêu riêng. Kinh tế, giao thương, sản xuất, xung đột ",
+      "path": "GD-09.md",
+      "revision": 1,
+      "documentationStatus": "draft",
+      "implementationStatus": "planned",
+      "references": [
+        {
+          "id": "dds.research.gd-02",
+          "relation": "related"
+        },
+        {
+          "id": "dds.research.gd-06",
+          "relation": "related"
+        }
+      ],
+      "provenance": "TTKM Master Knowledge Base v1.0, mục 3",
+      "sha256": "58b0c9deaf0b3e45ba81f204eed5129d9a19909efae860f8154f852899a3ff15",
+      "featureId": "GD-09"
+    },
+    {
+      "id": "dds.research.gd-10",
+      "title": "GD-10 — Chu trình sống",
+      "kind": "research",
+      "summary": "Tích hợp các đặc tả trên để mô phỏng một nhân vật qua nhiều chu kỳ. Không lấy số NPC, bản đồ, sự kiện làm tiêu chí hoàn thành. Chỉ mở rộng sau khi kiểm chứng mộ",
+      "path": "GD-10.md",
+      "revision": 1,
+      "documentationStatus": "draft",
+      "implementationStatus": "planned",
+      "references": [
+        {
+          "id": "dds.research.gd-08",
+          "relation": "related"
+        },
+        {
+          "id": "dds.research.gd-09",
+          "relation": "related"
+        }
+      ],
+      "provenance": "TTKM Master Knowledge Base v1.0, mục 3",
+      "sha256": "76810c1f2706f6716b49626e4672bf7e5ba39abb05eb00fa85cc0b736ab74bf2",
+      "featureId": "GD-10"
+    },
+    {
+      "id": "dds.research.gd-case-001",
+      "title": "Case Lâm Mộc Sinh",
+      "kind": "research",
+      "summary": "Tình huống thuốc, nghĩa vụ và động cơ; chưa là canon.",
+      "path": "GD-CASE-001.md",
+      "revision": 1,
+      "documentationStatus": "draft",
+      "implementationStatus": "planned",
+      "references": [
+        {
+          "id": "dds.research.gd-01",
+          "relation": "requires"
+        },
+        {
+          "id": "dds.research.gd-05",
+          "relation": "requires"
+        },
+        {
+          "id": "dds.research.gd-06",
+          "relation": "requires"
+        },
+        {
+          "id": "dds.research.gd-07",
+          "relation": "requires"
+        }
+      ],
+      "provenance": "Master Knowledge Base v1.0 mục 4",
+      "sha256": "1ba5122996957ce777a9054aab0e9c60ba25948fe4603b9de1ed608312b73ccb"
+    },
+    {
+      "id": "dds.research.runtime",
+      "title": "World Runtime — nghiên cứu",
+      "kind": "research",
+      "summary": "Runtime là lớp điều phối, không thay Engine.",
+      "path": "runtime.md",
+      "revision": 1,
+      "documentationStatus": "draft",
+      "implementationStatus": "planned",
+      "references": [
+        {
+          "id": "dds.arch.overview",
+          "relation": "requires"
+        },
+        {
+          "id": "dds.research.gd-10",
+          "relation": "requires"
+        }
+      ],
+      "provenance": "Master Knowledge Base v1.0 mục 5",
+      "sha256": "7eb166753eadab66718eba7d733ed30e8759c01ec2eda671b42b2fc0514e6264"
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "format": "TTKM.ActionSourceInventory",
+  "version": "0.1.0",
+  "category": "REPUTATION",
+  "verifiedWorldActionCountInAudit": 0,
+  "wholeProjectActionCount": null,
+  "labSelectorCount": 3,
+  "otherSourceRefs": 0,
+  "sourceRecords": [
+    {
+      "group": "11",
+      "namespace": "dialogue",
+      "sourceId": "share",
+      "name": "Chia sẻ",
+      "kind": "LAB_SELECTABLE",
+      "function": "Chia sẻ dấu hiệu, chưa tiết lộ tên",
+      "actor": "người chơi Lab",
+      "target": "Thuần Tường/claim",
+      "dependencies": "WS-15,13",
+      "priority": "P3",
+      "candidateMapping": "information.tell(scope)"
+    },
+    {
+      "group": "11",
+      "namespace": "dialogue",
+      "sourceId": "betray",
+      "name": "Tiết lộ",
+      "kind": "LAB_SELECTABLE",
+      "function": "Tiết lộ tên khi chưa được phép ở Lab; hậu quả quan hệ",
+      "actor": "người chơi Lab",
+      "target": "Thuần Tường/claim",
+      "dependencies": "WS-15,13,10",
+      "priority": "P3",
+      "candidateMapping": "information.tell(scope), kiểm quyền và phân biệt nghĩa vụ xã hội"
+    },
+    {
+      "group": "11",
+      "namespace": "dialogue",
+      "sourceId": "silent",
+      "name": "Giữ kín",
+      "kind": "LAB_SELECTABLE",
+      "function": "Quyết định không chia sẻ; ghi nhận lựa chọn",
+      "actor": "người chơi Lab",
+      "target": "recipient/claim",
+      "dependencies": "WS-15,13",
+      "priority": "P3",
+      "candidateMapping": "social.respond(decline-disclosure)"
+    }
+  ]
+}

@@ -1,0 +1,134 @@
+{
+  "format": "TTKM.platform.graph",
+  "graphVersion": 1,
+  "id": "elemental-damage",
+  "name": "Sát thương ngũ hành",
+  "catalogHash": "add5bf124557eca23b0b3e5ac4c1912ad3a1f0843376311fcd99185476f43940",
+  "context": {
+    "now": "0620-01-01T00:00:00.000Z",
+    "seed": 17,
+    "id": "game-character"
+  },
+  "nodes": [
+    {
+      "id": "attack",
+      "kind": "input",
+      "typeId": "json.number",
+      "x": 75,
+      "y": 65,
+      "name": "power",
+      "value": 100
+    },
+    {
+      "id": "absorb",
+      "kind": "constant",
+      "typeId": "json.number",
+      "x": 75,
+      "y": 225,
+      "value": 20
+    },
+    {
+      "id": "reflect",
+      "kind": "constant",
+      "typeId": "json.number",
+      "x": 75,
+      "y": 385,
+      "value": 10
+    },
+    {
+      "id": "damage",
+      "kind": "sdk",
+      "functionId": "ttkm.combat.resolveElementalDamage",
+      "functionVersion": 1,
+      "x": 420,
+      "y": 175,
+      "inputs": {}
+    },
+    {
+      "id": "dmg",
+      "kind": "output",
+      "typeId": "json.number",
+      "x": 785,
+      "y": 65,
+      "name": "damage"
+    },
+    {
+      "id": "refl",
+      "kind": "output",
+      "typeId": "json.number",
+      "x": 785,
+      "y": 225,
+      "name": "reflect"
+    },
+    {
+      "id": "absorbed",
+      "kind": "output",
+      "typeId": "json.number",
+      "x": 785,
+      "y": 385,
+      "name": "absorbed"
+    }
+  ],
+  "edges": [
+    {
+      "from": {
+        "node": "attack",
+        "port": "value"
+      },
+      "to": {
+        "node": "damage",
+        "port": "P"
+      }
+    },
+    {
+      "from": {
+        "node": "absorb",
+        "port": "value"
+      },
+      "to": {
+        "node": "damage",
+        "port": "A"
+      }
+    },
+    {
+      "from": {
+        "node": "reflect",
+        "port": "value"
+      },
+      "to": {
+        "node": "damage",
+        "port": "R"
+      }
+    },
+    {
+      "from": {
+        "node": "damage",
+        "port": "damage"
+      },
+      "to": {
+        "node": "dmg",
+        "port": "value"
+      }
+    },
+    {
+      "from": {
+        "node": "damage",
+        "port": "reflect"
+      },
+      "to": {
+        "node": "refl",
+        "port": "value"
+      }
+    },
+    {
+      "from": {
+        "node": "damage",
+        "port": "absorbed"
+      },
+      "to": {
+        "node": "absorbed",
+        "port": "value"
+      }
+    }
+  ]
+}

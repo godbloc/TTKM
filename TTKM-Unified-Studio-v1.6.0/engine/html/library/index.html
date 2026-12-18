@@ -1,0 +1,32 @@
+<!doctype html><html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tàng Thư</title><meta name="description" content="Tìm chủng vật, võ học, Tượng, Công Án, Công Pháp và danh nhân đã duyệt.">
+<link rel="stylesheet" href="../sdk/ui.css"><nav><a href="../">← TTKM / HTML</a><a href="../lab/">Thử API</a></nav><h1>Tàng Thư</h1>
+<form class="row"><select aria-label="Nguồn dữ liệu" id="kind"><option value="assets">Chủng vật</option><option value="skills">Võ học</option><option value="tuong">Tượng</option><option value="cultivation">Công Pháp</option><option value="koan">Công Án</option><option value="npcs">Danh nhân đã duyệt</option></select>
+<input id="query" maxlength="100" placeholder="Từ khóa hoặc ID" aria-label="Tìm kiếm"><button class="primary">Tra cứu</button>
+<button type="button" id="prev">← Trước</button><button type="button" id="next">Tiếp →</button></form>
+<p id="notice" role="status"></p><main id="items" class="cards"></main>
+<script src="../sdk/ttkm.js"></script><script>
+const $=id=>document.getElementById(id)
+let offset=0,seq=0
+async function search(at=0){
+ const n=++seq,kind=$('kind').value
+ $('items').replaceChildren();$('notice').textContent='Đang đọc…';$('prev').disabled=$('next').disabled=true
+ try{
+  const data=await TTKM[kind]({q:$('query').value,limit:12,offset:at})
+  if(n!==seq)return
+  offset=at;$('prev').disabled=!offset;$('next').disabled=offset+12>=data.total
+  $('notice').textContent=data.total?(offset+1)+'–'+(offset+data.items.length)+' / '+data.total:'Chưa có dữ liệu phù hợp.'
+  for(const x of data.items){
+   const item=document.createElement('article');item.className='panel'
+   const title=document.createElement('h2'),short=document.createElement('small'),more=document.createElement('details'),pre=document.createElement('pre'),sum=document.createElement('summary')
+   title.textContent=x.suffix||x.name||x.tenTuong||x.art||x.code
+   short.textContent=[x.id??x.stt??x.so,x.category,x.element,x.canChi,x.hexagram,x.role].filter(Boolean).join(' · ')
+   pre.textContent=JSON.stringify(x,null,2);sum.textContent='Dữ liệu chi tiết'
+   more.append(sum,pre);item.append(short,title,x.kinhVan||x.focus||x.description||x.slot||x.uan||'',more);$('items').append(item)
+  }
+ }catch(e){if(n===seq)$('notice').textContent=e.message}
+}
+document.querySelector('form').onsubmit=e=>{e.preventDefault();search()}
+$('kind').onchange=()=>{$('query').value='';search()};$('prev').onclick=()=>search(offset-12);$('next').onclick=()=>search(offset+12)
+search()
+</script></html>

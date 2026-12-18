@@ -1,0 +1,13 @@
+{
+  "format": "TTKM.TBHX",
+  "schemaVersion": 1,
+  "extensionApi": "1.0",
+  "manifest": {"id": "ttkm.example.huyendung", "version": "1.0.0", "name": "Huyền Dụng Lab — mẫu thử"},
+  "effects": [
+    {"id":"HUYEN_SINH","name":"Huyền Sinh","targets":["WEAPON"],"operations":[{"type":"STAT_HP","ratio":0.06},{"type":"STAT_MP","ratio":0.04}]},
+    {"id":"KIEM_TAM","name":"Kiếm Tâm","targets":["WEAPON"],"operations":[{"type":"STAT_ATK","ratio":0.05},{"type":"STAT_CRIT","ratio":0.02}]},
+    {"id":"QUY_NGUYEN","name":"Quy Nguyên","targets":["SKILL","WEAPON"],"operations":[{"type":"SKILL_MP_COST","ratio":0.08},{"type":"SKILL_SP_COST","ratio":0.05}]},
+    {"id":"MINH_KINH","name":"Minh Kình","targets":["SKILL","WEAPON"],"operations":[{"type":"SKILL_POWER","ratio":0.05},{"type":"SKILL_ACCURACY","ratio":0.03}]},
+    {"id":"HUYET_KHI","name":"Huyết Khí","targets":["SKILL","WEAPON"],"operations":[{"type":"RESTORE_HP","ratio":0.04}],"probability":0.4,"cooldown":2,"hpBelow":0.8}
+  ]
+}

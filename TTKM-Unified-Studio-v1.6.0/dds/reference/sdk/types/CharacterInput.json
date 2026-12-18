@@ -1,0 +1,36 @@
+{
+  "type": "object",
+  "properties": {
+    "name": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 160
+    },
+    "birthDate": {
+      "type": "string",
+      "format": "date",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+    },
+    "gender": {
+      "type": "string",
+      "enum": [
+        "nam",
+        "nu"
+      ]
+    },
+    "birthTime": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "pattern": "^([01]\\d|2[0-3]):[0-5]\\d$",
+      "maxLength": 5
+    }
+  },
+  "required": [
+    "name",
+    "birthDate",
+    "gender"
+  ],
+  "additionalProperties": false
+}

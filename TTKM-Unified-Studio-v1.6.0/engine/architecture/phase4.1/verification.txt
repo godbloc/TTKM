@@ -1,0 +1,9 @@
+TTKM Phase 4.1 - verification
+Environment: Linux, Node.js (no external npm dependencies).
+PASS Phase 3 SDK registry: 30 descriptors, 30 successful functions, 3 domain rejections.
+PASS Phase 4 compiler/runtime/project regression.
+PASS Phase 4 HTTP/port/project regression.
+PASS Phase 4.1 game content: 9 typed nodes, 6 templates, avatar/icon/inventory links, stacking, capacity, removal, ownership, version/type/MIME guards, nonmutation.
+PASS Phase 4.1 HTTP/media: upload, deduplication, listing, byte identity, Range, SVG/path/cross-origin/cross-project rejection, template persistence, graph media reference and runtime output, isolated storage.
+PASS JavaScript syntax and HTML ID checks.
+Not verified: graphical browser/Windows launch, full media codec decoding, production multiplayer persistence.

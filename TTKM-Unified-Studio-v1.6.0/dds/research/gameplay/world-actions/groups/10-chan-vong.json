@@ -1,0 +1,24 @@
+{
+  "format": "TTKM.ActionSourceInventory",
+  "version": "0.1.0",
+  "category": "CHAN_VONG",
+  "verifiedWorldActionCountInAudit": 0,
+  "wholeProjectActionCount": null,
+  "labSelectorCount": 1,
+  "otherSourceRefs": 0,
+  "sourceRecords": [
+    {
+      "group": "10",
+      "namespace": "dialogue",
+      "sourceId": "reflect",
+      "name": "Chiêm nghiệm",
+      "kind": "LAB_SELECTABLE",
+      "function": "Hiện câu hỏi phản tư dựa trên lựa chọn; không tự khai ngộ",
+      "actor": "người chơi Lab",
+      "target": "self/kinh lịch",
+      "dependencies": "WS-05,08",
+      "priority": "P3",
+      "candidateMapping": "mind.reflect; không action TransformKarma"
+    }
+  ]
+}

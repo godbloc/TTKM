@@ -1,0 +1,6 @@
+(function(g){
+'use strict';
+function equal(a,b){if(a===b)return true;if(typeof a==='number'&&typeof b==='number')return Math.abs(a-b)<=1e-9*Math.max(1,Math.abs(a),Math.abs(b));if(!a||!b||typeof a!=='object'||typeof b!=='object'||Array.isArray(a)!==Array.isArray(b))return false;const ak=Object.keys(a).filter(k=>a[k]!==undefined),bk=Object.keys(b).filter(k=>b[k]!==undefined);return ak.length===bk.length&&ak.every(k=>Object.prototype.hasOwnProperty.call(b,k)&&equal(a[k],b[k]));}
+function useSnapshot(state,previewLevel=null,previewTier=null,balanceMode=null){const key=JSON.stringify({state,previewLevel,previewTier,balanceMode});const [res,setRes]=React.useState(null);React.useEffect(()=>{const ctrl=new AbortController();let live=true;const timer=setTimeout(async()=>{try{const r=await fetch('/api/snapshot',{method:'POST',headers:{'Content-Type':'application/json'},body:key,signal:ctrl.signal});const data=await r.json();if(!r.ok)throw Error(data.error||'HTTP '+r.status);if(live)setRes({key,data});}catch(e){if(live&&!ctrl.signal.aborted)setRes({key,error:e.message});}},100);return()=>{live=false;clearTimeout(timer);ctrl.abort();};},[key]);return res?.key===key?res:{pending:true};}
+g.TTKMBridge={equal,useSnapshot};
+})(window);

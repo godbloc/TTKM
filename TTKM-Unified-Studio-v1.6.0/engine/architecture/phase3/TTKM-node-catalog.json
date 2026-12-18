@@ -1,0 +1,4335 @@
+{
+  "format": "TTKM.sdk.registry",
+  "contractVersion": "1.0.0",
+  "sdkVersion": "2.0.0-alpha.3",
+  "engineVersion": "7.0.0-alpha.2.2",
+  "engineHash": "076ba2ae9cc328908ee9c3a8fe60f3f0140e89a4088613d72733bcebad93713f",
+  "functionCount": 30,
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$defs": {
+    "CharacterState": {
+      "type": "object",
+      "properties": {
+        "identity": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 100
+            },
+            "name": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 160
+            },
+            "birthDate": {
+              "type": "string",
+              "format": "date",
+              "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+            },
+            "gender": {
+              "type": "string",
+              "enum": [
+                "nam",
+                "nu"
+              ]
+            }
+          },
+          "required": [
+            "id",
+            "name",
+            "birthDate",
+            "gender"
+          ],
+          "additionalProperties": true
+        },
+        "mind": {
+          "type": "object",
+          "properties": {},
+          "required": [],
+          "additionalProperties": true
+        },
+        "spirit": {
+          "type": "object",
+          "properties": {},
+          "required": [],
+          "additionalProperties": true
+        },
+        "cultivationLevel": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 60
+        }
+      },
+      "required": [
+        "identity",
+        "mind",
+        "spirit",
+        "cultivationLevel"
+      ],
+      "additionalProperties": true
+    },
+    "CharacterInput": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "birthDate": {
+          "type": "string",
+          "format": "date",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        },
+        "gender": {
+          "type": "string",
+          "enum": [
+            "nam",
+            "nu"
+          ]
+        },
+        "birthTime": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^([01]\\d|2[0-3]):[0-5]\\d$",
+          "maxLength": 5
+        }
+      },
+      "required": [
+        "name",
+        "birthDate",
+        "gender"
+      ],
+      "additionalProperties": false
+    },
+    "BaseStats": {
+      "type": "object",
+      "properties": {
+        "HP": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "MP": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "STR": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "VIT": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "DEF": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "INT": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "DEX": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "SP": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        }
+      },
+      "required": [
+        "HP",
+        "MP",
+        "STR",
+        "VIT",
+        "DEF",
+        "INT",
+        "DEX",
+        "SP"
+      ],
+      "additionalProperties": true
+    },
+    "RuntimeStats": {
+      "type": "object",
+      "properties": {
+        "HP": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "MP": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "ATK": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "DMG": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "AVD": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "CRT": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "Stamina": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "SPRecovery": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "SustainedAPS": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "EATK": {
+          "type": "object",
+          "properties": {
+            "Kim": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 9007199254740991
+            },
+            "Mộc": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 9007199254740991
+            },
+            "Thủy": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 9007199254740991
+            },
+            "Hỏa": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 9007199254740991
+            },
+            "Thổ": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 9007199254740991
+            }
+          },
+          "required": [
+            "Kim",
+            "Mộc",
+            "Thủy",
+            "Hỏa",
+            "Thổ"
+          ],
+          "additionalProperties": false
+        },
+        "ERES": {
+          "type": "object",
+          "properties": {
+            "Kim": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 9007199254740991
+            },
+            "Mộc": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 9007199254740991
+            },
+            "Thủy": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 9007199254740991
+            },
+            "Hỏa": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 9007199254740991
+            },
+            "Thổ": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 9007199254740991
+            }
+          },
+          "required": [
+            "Kim",
+            "Mộc",
+            "Thủy",
+            "Hỏa",
+            "Thổ"
+          ],
+          "additionalProperties": false
+        },
+        "effectiveResistance": {
+          "type": "object",
+          "properties": {
+            "Kim": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 9007199254740991
+            },
+            "Mộc": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 9007199254740991
+            },
+            "Thủy": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 9007199254740991
+            },
+            "Hỏa": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 9007199254740991
+            },
+            "Thổ": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 9007199254740991
+            }
+          },
+          "required": [
+            "Kim",
+            "Mộc",
+            "Thủy",
+            "Hỏa",
+            "Thổ"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "HP",
+        "MP",
+        "ATK",
+        "DMG",
+        "AVD",
+        "CRT",
+        "Stamina",
+        "SPRecovery",
+        "SustainedAPS",
+        "EATK",
+        "ERES",
+        "effectiveResistance"
+      ],
+      "additionalProperties": true
+    },
+    "CombatStats": {
+      "type": "object",
+      "properties": {},
+      "required": [],
+      "additionalProperties": true
+    },
+    "Astro": {
+      "type": "object",
+      "properties": {},
+      "required": [],
+      "additionalProperties": true
+    },
+    "Elements": {
+      "type": "object",
+      "properties": {},
+      "required": [],
+      "additionalProperties": true
+    },
+    "SkillProfile": {
+      "type": "object",
+      "properties": {},
+      "required": [],
+      "additionalProperties": true
+    },
+    "SkillList": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": true
+      },
+      "minItems": 0,
+      "maxItems": 10000
+    },
+    "EffectSet": {
+      "type": "object",
+      "properties": {},
+      "required": [],
+      "additionalProperties": true
+    },
+    "CharacterList": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/CharacterState"
+      },
+      "minItems": 0,
+      "maxItems": 10000
+    },
+    "TrialFighter": {
+      "type": "object",
+      "properties": {},
+      "required": [],
+      "additionalProperties": true
+    },
+    "TrialPool": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/TrialFighter"
+      },
+      "minItems": 0,
+      "maxItems": 500
+    },
+    "KoanRequirements": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "koanId": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 30
+          },
+          "outcome": {
+            "type": "string",
+            "enum": [
+              "C",
+              "V"
+            ]
+          }
+        },
+        "required": [
+          "koanId"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 4,
+      "maxItems": 4
+    },
+    "BalanceMode": {
+      "type": "string",
+      "enum": [
+        "natural",
+        "balanced"
+      ]
+    },
+    "Context": {
+      "type": "object",
+      "properties": {
+        "now": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}\\.\\d{3}Z$"
+        },
+        "seed": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 4294967295
+        },
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        }
+      },
+      "required": [
+        "now",
+        "seed"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "nodes": [
+    {
+      "id": "ttkm.character.calculate",
+      "version": 1,
+      "category": "character",
+      "title": "Tính chỉ số",
+      "description": "Tính thiên mệnh, Bát Đồ và tăng trưởng theo thông số mô phỏng.",
+      "engineFunction": "calculate",
+      "effect": "read-only",
+      "domainGuard": false,
+      "context": {
+        "required": [
+          "now",
+          "seed"
+        ],
+        "schema": {
+          "$ref": "#/$defs/Context"
+        }
+      },
+      "inputs": [
+        {
+          "id": "birthDate",
+          "direction": "input",
+          "required": false,
+          "schema": {
+            "type": "string",
+            "format": "date",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+            "default": "2006-08-15"
+          },
+          "label": "Ngày sinh",
+          "typeId": "json.string"
+        },
+        {
+          "id": "gender",
+          "direction": "input",
+          "required": false,
+          "schema": {
+            "type": "string",
+            "enum": [
+              "nam",
+              "nu"
+            ],
+            "default": "nu"
+          },
+          "label": "Giới tính",
+          "typeId": "json.string"
+        },
+        {
+          "id": "layer",
+          "direction": "input",
+          "required": false,
+          "schema": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 60,
+            "default": 0
+          },
+          "label": "Tầng",
+          "typeId": "json.integer"
+        },
+        {
+          "id": "level",
+          "direction": "input",
+          "required": false,
+          "schema": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 120,
+            "default": 1
+          },
+          "label": "Level",
+          "typeId": "json.integer"
+        },
+        {
+          "id": "points",
+          "direction": "input",
+          "required": false,
+          "schema": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 30
+            },
+            "minItems": 8,
+            "maxItems": 8,
+            "default": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "label": "8 điểm Hoán Mạch",
+          "typeId": "json.array[json.integer]"
+        },
+        {
+          "id": "minute",
+          "direction": "input",
+          "required": false,
+          "schema": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 1439,
+            "default": 720
+          },
+          "label": "Phút trong ngày",
+          "typeId": "json.integer"
+        }
+      ],
+      "outputs": [
+        {
+          "id": "result",
+          "direction": "output",
+          "required": true,
+          "schema": {
+            "type": "object",
+            "properties": {},
+            "required": [],
+            "additionalProperties": true
+          },
+          "label": "Kết quả",
+          "pointer": "",
+          "typeId": "json.object"
+        },
+        {
+          "id": "stats",
+          "direction": "output",
+          "required": true,
+          "schema": {
+            "$ref": "#/$defs/BaseStats"
+          },
+          "label": "Bát Đồ",
+          "pointer": "/growth/stats",
+          "typeId": "ttkm.type.BaseStats"
+        },
+        {
+          "id": "astro",
+          "direction": "output",
+          "required": true,
+          "schema": {
+            "$ref": "#/$defs/Astro"
+          },
+          "label": "Thiên mệnh",
+          "pointer": "/astro",
+          "typeId": "ttkm.type.Astro"
+        },
+        {
+          "id": "elements",
+          "direction": "output",
+          "required": true,
+          "schema": {
+            "$ref": "#/$defs/Elements"
+          },
+          "label": "Ngũ hành",
+          "pointer": "/elements",
+          "typeId": "ttkm.type.Elements"
+        },
+        {
+          "id": "tuViRequirement",
+          "direction": "output",
+          "required": true,
+          "schema": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "label": "Tu vi cần",
+          "pointer": "/tuViRequirement",
+          "typeId": "json.number"
+        }
+      ],
+      "example": {
+        "birthDate": "2000-01-01",
+        "gender": "nam",
+        "level": 24,
+        "layer": 10
+      },
+      "kind": "function",
+      "execution": {
+        "transport": "ttkm-sdk-registry",
+        "method": "POST",
+        "path": "/api/v1/execute",
+        "stateWrites": false,
+        "deterministic": true
+      },
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "birthDate": {
+            "type": "string",
+            "format": "date",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+            "default": "2006-08-15"
+          },
+          "gender": {
+            "type": "string",
+            "enum": [
+              "nam",
+              "nu"
+            ],
+            "default": "nu"
+          },
+          "layer": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 60,
+            "default": 0
+          },
+          "level": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 120,
+            "default": 1
+          },
+          "points": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 30
+            },
+            "minItems": 8,
+            "maxItems": 8,
+            "default": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "minute": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 1439,
+            "default": 720
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "result": {
+            "type": "object",
+            "properties": {},
+            "required": [],
+            "additionalProperties": true
+          },
+          "stats": {
+            "$ref": "#/$defs/BaseStats"
+          },
+          "astro": {
+            "$ref": "#/$defs/Astro"
+          },
+          "elements": {
+            "$ref": "#/$defs/Elements"
+          },
+          "tuViRequirement": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          }
+        },
+        "required": [
+          "result",
+          "stats",
+          "astro",
+          "elements",
+          "tuViRequirement"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "ttkm.catalog.masters",
+      "version": 1,
+      "category": "catalog",
+      "title": "Dữ liệu gốc",
+      "description": "Danh mục kỹ thuật của Engine.",
+      "engineFunction": "masters",
+      "effect": "read-only",
+      "domainGuard": false,
+      "context": {
+        "required": [
+          "now",
+          "seed"
+        ],
+        "schema": {
+          "$ref": "#/$defs/Context"
+        }
+      },
+      "inputs": [],
+      "outputs": [
+        {
+          "id": "result",
+          "direction": "output",
+          "required": true,
+          "schema": {
+            "type": "object",
+            "properties": {},
+            "required": [],
+            "additionalProperties": true
+          },
+          "label": "Kết quả",
+          "pointer": "",
+          "typeId": "json.object"
+        }
+      ],
+      "example": {},
+      "kind": "function",
+      "execution": {
+        "transport": "ttkm-sdk-registry",
+        "method": "POST",
+        "path": "/api/v1/execute",
+        "stateWrites": false,
+        "deterministic": true
+      },
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "result": {
+            "type": "object",
+            "properties": {},
+            "required": [],
+            "additionalProperties": true
+          }
+        },
+        "required": [
+          "result"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "ttkm.character.snapshot",
+      "version": 1,
+      "category": "character",
+      "title": "Chỉ số hiện tại",
+      "description": "Tính trạng thái và chỉ số hiện hành mà không thay đổi dữ liệu.",
+      "engineFunction": "snapshot",
+      "effect": "read-only",
+      "domainGuard": false,
+      "context": {
+        "required": [
+          "now",
+          "seed"
+        ],
+        "schema": {
+          "$ref": "#/$defs/Context"
+        }
+      },
+      "inputs": [
+        {
+          "id": "state",
+          "direction": "input",
+          "required": true,
+          "schema": {
+            "$ref": "#/$defs/CharacterState"
+          },
+          "label": "Trạng thái nhân vật",
+          "typeId": "ttkm.type.CharacterState"
+        },
+        {
+          "id": "previewLevel",
+          "direction": "input",
+          "required": false,
+          "schema": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 0,
+            "maximum": 60,
+            "default": null
+          },
+          "label": "Tầng mô phỏng",
+          "typeId": "json.integer|null"
+        },
+        {
+          "id": "previewTier",
+          "direction": "input",
+          "required": false,
+          "schema": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 1,
+            "maximum": 10,
+            "default": null
+          },
+          "label": "Cấp bàn mô phỏng",
+          "typeId": "json.integer|null"
+        },
+        {
+          "id": "balanceMode",
+          "direction": "input",
+          "required": false,
+          "schema": {
+            "$ref": "#/$defs/BalanceMode",
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "natural",
+              "balanced",
+              null
+            ],
+            "default": null
+          },
+          "label": "Chế độ cân bằng",
+          "typeId": "ttkm.type.BalanceMode"
+        }
+      ],
+      "outputs": [
+        {
+          "id": "result",
+          "direction": "output",
+          "required": true,
+          "schema": {
+            "type": "object",
+            "properties": {},
+            "required": [],
+            "additionalProperties": true
+          },
+          "label": "Kết quả",
+          "pointer": "",
+          "typeId": "json.object"
+        },
+        {
+          "id": "stats",
+          "direction": "output",
+          "required": true,
+          "schema": {
+            "$ref": "#/$defs/BaseStats"
+          },
+          "label": "Bát Đồ",
+          "pointer": "/growth/stats",
+          "typeId": "ttkm.type.BaseStats"
+        },
+        {
+          "id": "astro",
+          "direction": "output",
+          "required": true,
+          "schema": {
+            "$ref": "#/$defs/Astro"
+          },
+          "label": "Thiên mệnh",
+          "pointer": "/astro",
+          "typeId": "ttkm.type.Astro"
+        },
+        {
+          "id": "elements",
+          "direction": "output",
+          "required": true,
+          "schema": {
+            "$ref": "#/$defs/Elements"
+          },
+          "label": "Ngũ hành",
+          "pointer": "/elements",
+          "typeId": "ttkm.type.Elements"
+        }
+      ],
+      "example": null,
+      "kind": "function",
+      "execution": {
+        "transport": "ttkm-sdk-registry",
+        "method": "POST",
+        "path": "/api/v1/execute",
+        "stateWrites": false,
+        "deterministic": true
+      },
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "state": {
+            "$ref": "#/$defs/CharacterState"
+          },
+          "previewLevel": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 0,
+            "maximum": 60,
+            "default": null
+          },
+          "previewTier": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 1,
+            "maximum": 10,
+            "default": null
+          },
+          "balanceMode": {
+            "$ref": "#/$defs/BalanceMode",
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "natural",
+              "balanced",
+              null
+            ],
+            "default": null
+          }
+        },
+        "required": [
+          "state"
+        ],
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "result": {
+            "type": "object",
+            "properties": {},
+            "required": [],
+            "additionalProperties": true
+          },
+          "stats": {
+            "$ref": "#/$defs/BaseStats"
+          },
+          "astro": {
+            "$ref": "#/$defs/Astro"
+          },
+          "elements": {
+            "$ref": "#/$defs/Elements"
+          }
+        },
+        "required": [
+          "result",
+          "stats",
+          "astro",
+          "elements"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "ttkm.character.destinyPreview",
+      "version": 1,
+      "category": "character",
+      "title": "Xem trước Tam Nguyên",
+      "description": "Tính trước thiên mệnh theo thời gian trong context.",
+      "engineFunction": "destinyPreview",
+      "effect": "read-only",
+      "domainGuard": false,
+      "context": {
+        "required": [
+          "now",
+          "seed"
+        ],
+        "schema": {
+          "$ref": "#/$defs/Context"
+        }
+      },
+      "inputs": [
+        {
+          "id": "input",
+          "direction": "input",
+          "required": true,
+          "schema": {
+            "$ref": "#/$defs/CharacterInput"
+          },
+          "label": "Thông tin nhân vật",
+          "typeId": "ttkm.type.CharacterInput"
+        },
+        {
+          "id": "balanceMode",
+          "direction": "input",
+          "required": false,
+          "schema": {
+            "$ref": "#/$defs/BalanceMode",
+            "default": "balanced"
+          },
+          "label": "Cân bằng",
+          "typeId": "ttkm.type.BalanceMode"
+        }
+      ],
+      "outputs": [
+        {
+          "id": "result",
+          "direction": "output",
+          "required": true,
+          "schema": {
+            "type": "object",
+            "properties": {},
+            "required": [],
+            "additionalProperties": true
+          },
+          "label": "Kết quả",
+          "pointer": "",
+          "typeId": "json.object"
+        },
+        {
+          "id": "astro",
+          "direction": "output",
+          "required": true,
+          "schema": {
+            "$ref": "#/$defs/Astro"
+          },
+          "label": "Thiên mệnh",
+          "pointer": "/astro",
+          "typeId": "ttkm.type.Astro"
+        },
+        {
+          "id": "destiny",
+          "direction": "output",
+          "required": true,
+          "schema": {
+            "type": "object",
+            "properties": {},
+            "required": [],
+            "additionalProperties": true
+          },
+          "label": "Tam Nguyên",
+          "pointer": "/destiny",
+          "typeId": "json.object"
+        }
+      ],
+      "example": {
+        "input": {
+          "name": "Lý An",
+          "birthDate": "0600-01-01",
+          "gender": "nu"
+        }
+      },
+      "kind": "function",
+      "execution": {
+        "transport": "ttkm-sdk-registry",
+        "method": "POST",
+        "path": "/api/v1/execute",
+        "stateWrites": false,
+        "deterministic": true
+      },
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "input": {
+            "$ref": "#/$defs/CharacterInput"
+          },
+          "balanceMode": {
+            "$ref": "#/$defs/BalanceMode",
+            "default": "balanced"
+          }
+        },
+        "required": [
+          "input"
+        ],
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "result": {
+            "type": "object",
+            "properties": {},
+            "required": [],
+            "additionalProperties": true
+          },
+          "astro": {
+            "$ref": "#/$defs/Astro"
+          },
+          "destiny": {
+            "type": "object",
+            "properties": {},
+            "required": [],
+            "additionalProperties": true
+          }
+        },
+        "required": [
+          "result",
+          "astro",
+          "destiny"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "ttkm.character.create",
+      "version": 1,
+      "category": "character",
+      "title": "Khởi tạo nhân vật",
+      "description": "Trả về hồ sơ ứng viên; không lưu và không cấp ID tự động.",
+      "engineFunction": "createCharacter",
+      "effect": "candidate-state",
+      "domainGuard": false,
+      "context": {
+        "required": [
+          "now",
+          "seed",
+          "id"
+        ],
+        "schema": {
+          "$ref": "#/$defs/Context"
+        }
+      },
+      "inputs": [
+        {
+          "id": "input",
+          "direction": "input",
+          "required": true,
+          "schema": {
+            "$ref": "#/$defs/CharacterInput"
+          },
+          "label": "Thông tin nhân vật",
+          "typeId": "ttkm.type.CharacterInput"
+        },
+        {
+          "id": "mode",
+          "direction": "input",
+          "required": false,
+          "schema": {
+            "type": "string",
+            "enum": [
+              "player",
+              "draft"
+            ],
+            "default": "player"
+          },
+          "label": "Chế độ",
+          "typeId": "json.string"
+        }
+      ],
+      "outputs": [
+        {
+          "id": "state",
+          "direction": "output",
+          "required": true,
+          "schema": {
+            "$ref": "#/$defs/CharacterState"
+          },
+          "label": "Trạng thái nhân vật",
+          "pointer": "/state",
+          "typeId": "ttkm.type.CharacterState"
+        },
+        {
+          "id": "profile",
+          "direction": "output",
+          "required": true,
+          "schema": {
+            "type": "object",
+            "properties": {},
+            "required": [],
+            "additionalProperties": true
+          },
+          "label": "Hồ sơ bao bọc",
+          "pointer": "",
+          "typeId": "json.object"
+        }
+      ],
+      "example": {
+        "input": {
+          "name": "Lý An",
+          "birthDate": "0600-01-01",
+          "gender": "nu"
+        }
+      },
+      "kind": "function",
+      "execution": {
+        "transport": "ttkm-sdk-registry",
+        "method": "POST",
+        "path": "/api/v1/execute",
+        "stateWrites": false,
+        "deterministic": true
+      },
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "input": {
+            "$ref": "#/$defs/CharacterInput"
+          },
+          "mode": {
+            "type": "string",
+            "enum": [
+              "player",
+              "draft"
+            ],
+            "default": "player"
+          }
+        },
+        "required": [
+          "input"
+        ],
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "state": {
+            "$ref": "#/$defs/CharacterState"
+          },
+          "profile": {
+            "type": "object",
+            "properties": {},
+            "required": [],
+            "additionalProperties": true
+          }
+        },
+        "required": [
+          "state",
+          "profile"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "ttkm.character.validate",
+      "version": 1,
+      "category": "character",
+      "title": "Kiểm tra hồ sơ",
+      "description": "Xác thực và chuẩn hóa trạng thái theo Engine.",
+      "engineFunction": "validateProfile",
+      "effect": "candidate-state",
+      "domainGuard": false,
+      "context": {
+        "required": [
+          "now",
+          "seed"
+        ],
+        "schema": {
+          "$ref": "#/$defs/Context"
+        }
+      },
+      "inputs": [
+        {
+          "id": "state",
+          "direction": "input",
+          "required": true,
+          "schema": {
+            "$ref": "#/$defs/CharacterState"
+          },
+          "label": "Trạng thái nhân vật",
+          "typeId": "ttkm.type.CharacterState"
+        }
+      ],
+      "outputs": [
+        {
+          "id": "state",
+          "direction": "output",
+          "required": true,
+          "schema": {
+            "$ref": "#/$defs/CharacterState"
+          },
+          "label": "Trạng thái mới",
+          "pointer": "",
+          "typeId": "ttkm.type.CharacterState"
+        }
+      ],
+      "example": null,
+      "kind": "function",
+      "execution": {
+        "transport": "ttkm-sdk-registry",
+        "method": "POST",
+        "path": "/api/v1/execute",
+        "stateWrites": false,
+        "deterministic": true
+      },
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "state": {
+            "$ref": "#/$defs/CharacterState"
+          }
+        },
+        "required": [
+          "state"
+        ],
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "state": {
+            "$ref": "#/$defs/CharacterState"
+          }
+        },
+        "required": [
+          "state"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "ttkm.spirit.action",
+      "version": 1,
+      "category": "spirit",
+      "title": "Hành động tâm tính",
+      "description": "Mô phỏng hành động và trả trạng thái ứng viên.",
+      "engineFunction": "spiritAction",
+      "effect": "candidate-state",
+      "domainGuard": false,
+      "context": {
+        "required": [
+          "now",
+          "seed"
+        ],
+        "schema": {
+          "$ref": "#/$defs/Context"
+        }
+      },
+      "inputs": [
+        {
+          "id": "state",
+          "direction": "input",
+          "required": true,
+          "schema": {
+            "$ref": "#/$defs/CharacterState"
+          },
+          "label": "Trạng thái nhân vật",
+          "typeId": "ttkm.type.CharacterState"
+        },
+        {
+          "id": "actionId",
+          "direction": "input",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "enum": [
+              "KILL_TARGET",
+              "BREAK_GUARD",
+              "ACTIVATE_SAT_YI",
+              "ENDURE_PRESSURE",
+              "AID_AND_KEEP_WORD",
+              "STEALTH_AND_EXPLOIT_GAP",
+              "FLIP_DEAL_OR_DECOY",
+              "DECODE_RULE_OR_CLARIFY",
+              "OUTBURST_UNDER_SURROUND",
+              "SETTLE_GRUDGE_TARGET"
+            ]
+          },
+          "label": "Hành động",
+          "typeId": "json.string"
+        },
+        {
+          "id": "balanceMode",
+          "direction": "input",
+          "required": false,
+          "schema": {
+            "$ref": "#/$defs/BalanceMode",
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "natural",
+              "balanced",
+              null
+            ],
+            "default": null
+          },
+          "label": "Cân bằng",
+          "typeId": "ttkm.type.BalanceMode"
+        }
+      ],
+      "outputs": [
+        {
+          "id": "state",
+          "direction": "output",
+          "required": true,
+          "schema": {
+            "$ref": "#/$defs/CharacterState"
+          },
+          "label": "Trạng thái mới",
+          "pointer": "/state",
+          "typeId": "ttkm.type.CharacterState"
+        },
+        {
+          "id": "impact",
+          "direction": "output",
+          "required": true,
+          "schema": {
+            "type": "object",
+            "properties": {},
+            "required": [],
+            "additionalProperties": true
+          },
+          "label": "Ảnh hưởng",
+          "pointer": "/impact",
+          "typeId": "json.object"
+        }
+      ],
+      "example": null,
+      "kind": "function",
+      "execution": {
+        "transport": "ttkm-sdk-registry",
+        "method": "POST",
+        "path": "/api/v1/execute",
+        "stateWrites": false,
+        "deterministic": true
+      },
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "state": {
+            "$ref": "#/$defs/CharacterState"
+          },
+          "actionId": {
+            "type": "string",
+            "enum": [
+              "KILL_TARGET",
+              "BREAK_GUARD",
+              "ACTIVATE_SAT_YI",
+              "ENDURE_PRESSURE",
+              "AID_AND_KEEP_WORD",
+              "STEALTH_AND_EXPLOIT_GAP",
+              "FLIP_DEAL_OR_DECOY",
+              "DECODE_RULE_OR_CLARIFY",
+              "OUTBURST_UNDER_SURROUND",
+              "SETTLE_GRUDGE_TARGET"
+            ]
+          },
+          "balanceMode": {
+            "$ref": "#/$defs/BalanceMode",
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "natural",
+              "balanced",
+              null
+            ],
+            "default": null
+          }
+        },
+        "required": [
+          "state",
+          "actionId"
+        ],
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "state": {
+            "$ref": "#/$defs/CharacterState"
+          },
+          "impact": {
+            "type": "object",
+            "properties": {},
+            "required": [],
+            "additionalProperties": true
+          }
+        },
+        "required": [
+          "state",
+          "impact"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "ttkm.journey.entry",
+      "version": 1,
+      "category": "journey",
+      "title": "Bối cảnh nhập thế",
+      "description": "Tính bối cảnh nhập thế của nhân vật.",
+      "engineFunction": "entryContext",
+      "effect": "read-only",
+      "domainGuard": false,
+      "context": {
+        "required": [
+          "now",
+          "seed"
+        ],
+        "schema": {
+          "$ref": "#/$defs/Context"
+        }
+      },
+      "inputs": [
+        {
+          "id": "state",
+          "direction": "input",
+          "required": true,
+          "schema": {
+            "$ref": "#/$defs/CharacterState"
+          },
+          "label": "Trạng thái nhân vật",
+          "typeId": "ttkm.type.CharacterState"
+        }
+      ],
+      "outputs": [
+        {
+          "id": "result",
+          "direction": "output",
+          "required": true,
+          "schema": {
+            "type": "object",
+            "properties": {},
+            "required": [],
+            "additionalProperties": true
+          },
+          "label": "Kết quả",
+          "pointer": "",
+          "typeId": "json.object"
+        }
+      ],
+      "example": null,
+      "kind": "function",
+      "execution": {
+        "transport": "ttkm-sdk-registry",
+        "method": "POST",
+        "path": "/api/v1/execute",
+        "stateWrites": false,
+        "deterministic": true
+      },
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "state": {
+            "$ref": "#/$defs/CharacterState"
+          }
+        },
+        "required": [
+          "state"
+        ],
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "result": {
+            "type": "object",
+            "properties": {},
+            "required": [],
+            "additionalProperties": true
+          }
+        },
+        "required": [
+          "result"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "ttkm.journey.calculate",
+      "version": 1,
+      "category": "journey",
+      "title": "Hành trình",
+      "description": "Tính vận trình, chỉ số runtime, chiến đấu và kỹ năng.",
+      "engineFunction": "journey",
+      "effect": "read-only",
+      "domainGuard": false,
+      "context": {
+        "required": [
+          "now",
+          "seed"
+        ],
+        "schema": {
+          "$ref": "#/$defs/Context"
+        }
+      },
+      "inputs": [
+        {
+          "id": "state",
+          "direction": "input",
+          "required": true,
+          "schema": {
+            "$ref": "#/$defs/CharacterState"
+          },
+          "label": "Trạng thái nhân vật",
+          "typeId": "ttkm.type.CharacterState"
+        },
+        {
+          "id": "links",
+          "direction": "input",
+          "required": false,
+          "schema": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "status": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 40
+                },
+                "causeId": {
+                  "type": [
+                    "string",
+                    "integer"
+                  ]
+                },
+                "pairId": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 30
+                },
+                "side": {
+                  "type": "string",
+                  "enum": [
+                    "VONG",
+                    "CHAN"
+                  ]
+                },
+                "strength": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 9007199254740991
+                }
+              },
+              "required": [
+                "status",
+                "causeId",
+                "pairId",
+                "side",
+                "strength"
+              ],
+              "additionalProperties": true
+            },
+            "minItems": 0,
+            "maxItems": 1000,
+            "default": []
+          },
+          "label": "Liên kết nhân quả",
+          "typeId": "json.array[json.object]"
+        },
+        {
+          "id": "worldMinute",
+          "direction": "input",
+          "required": false,
+          "schema": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "label": "Phút thế giới",
+          "optional": true,
+          "typeId": "json.integer"
+        },
+        {
+          "id": "transitionMatrix",
+          "direction": "input",
+          "required": false,
+          "schema": {
+            "type": "array",
+            "items": {
+              "type": "array",
+              "items": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              },
+              "minItems": 30,
+              "maxItems": 30
+            },
+            "minItems": 30,
+            "maxItems": 30
+          },
+          "label": "Ma trận chuyển tiếp",
+          "optional": true,
+          "typeId": "json.array[json.array[json.number]]"
+        }
+      ],
+      "outputs": [
+        {
+          "id": "result",
+          "direction": "output",
+          "required": true,
+          "schema": {
+            "type": "object",
+            "properties": {},
+            "required": [],
+            "additionalProperties": true
+          },
+          "label": "Kết quả",
+          "pointer": "",
+          "typeId": "json.object"
+        },
+        {
+          "id": "runtimeStats",
+          "direction": "output",
+          "required": true,
+          "schema": {
+            "$ref": "#/$defs/RuntimeStats"
+          },
+          "label": "Chỉ số game",
+          "pointer": "/runtimeStats",
+          "typeId": "ttkm.type.RuntimeStats"
+        },
+        {
+          "id": "combatStats",
+          "direction": "output",
+          "required": true,
+          "schema": {
+            "$ref": "#/$defs/CombatStats"
+          },
+          "label": "Chỉ số chiến đấu",
+          "pointer": "/combatStats",
+          "typeId": "ttkm.type.CombatStats"
+        },
+        {
+          "id": "skills",
+          "direction": "output",
+          "required": true,
+          "schema": {
+            "$ref": "#/$defs/SkillList"
+          },
+          "label": "Kỹ năng sử dụng",
+          "pointer": "/skills",
+          "typeId": "ttkm.type.SkillList"
+        },
+        {
+          "id": "effects",
+          "direction": "output",
+          "required": true,
+          "schema": {
+            "$ref": "#/$defs/EffectSet"
+          },
+          "label": "Hiệu ứng",
+          "pointer": "/cultivationEffects",
+          "typeId": "ttkm.type.EffectSet"
+        }
+      ],
+      "example": null,
+      "kind": "function",
+      "execution": {
+        "transport": "ttkm-sdk-registry",
+        "method": "POST",
+        "path": "/api/v1/execute",
+        "stateWrites": false,
+        "deterministic": true
+      },
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "state": {
+            "$ref": "#/$defs/CharacterState"
+          },
+          "links": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "status": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 40
+                },
+                "causeId": {
+                  "type": [
+                    "string",
+                    "integer"
+                  ]
+                },
+                "pairId": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 30
+                },
+                "side": {
+                  "type": "string",
+                  "enum": [
+                    "VONG",
+                    "CHAN"
+                  ]
+                },
+                "strength": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 9007199254740991
+                }
+              },
+              "required": [
+                "status",
+                "causeId",
+                "pairId",
+                "side",
+                "strength"
+              ],
+              "additionalProperties": true
+            },
+            "minItems": 0,
+            "maxItems": 1000,
+            "default": []
+          },
+          "worldMinute": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "transitionMatrix": {
+            "type": "array",
+            "items": {
+              "type": "array",
+              "items": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              },
+              "minItems": 30,
+              "maxItems": 30
+            },
+            "minItems": 30,
+            "maxItems": 30
+          }
+        },
+        "required": [
+          "state"
+        ],
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "result": {
+            "type": "object",
+            "properties": {},
+            "required": [],
+            "additionalProperties": true
+          },
+          "runtimeStats": {
+            "$ref": "#/$defs/RuntimeStats"
+          },
+          "combatStats": {
+            "$ref": "#/$defs/CombatStats"
+          },
+          "skills": {
+            "$ref": "#/$defs/SkillList"
+          },
+          "effects": {
+            "$ref": "#/$defs/EffectSet"
+          }
+        },
+        "required": [
+          "result",
+          "runtimeStats",
+          "combatStats",
+          "skills",
+          "effects"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "ttkm.journey.responses",
+      "version": 1,
+      "category": "journey",
+      "title": "Danh sách nhập thế",
+      "description": "60 đáp ứng của tượng.",
+      "engineFunction": "entryResponses",
+      "effect": "read-only",
+      "domainGuard": false,
+      "context": {
+        "required": [
+          "now",
+          "seed"
+        ],
+        "schema": {
+          "$ref": "#/$defs/Context"
+        }
+      },
+      "inputs": [],
+      "outputs": [
+        {
+          "id": "result",
+          "direction": "output",
+          "required": true,
+          "schema": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {},
+              "required": [],
+              "additionalProperties": true
+            },
+            "minItems": 60,
+            "maxItems": 60
+          },
+          "label": "Kết quả",
+          "pointer": "",
+          "typeId": "json.array[json.object]"
+        }
+      ],
+      "example": {},
+      "kind": "function",
+      "execution": {
+        "transport": "ttkm-sdk-registry",
+        "method": "POST",
+        "path": "/api/v1/execute",
+        "stateWrites": false,
+        "deterministic": true
+      },
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "result": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {},
+              "required": [],
+              "additionalProperties": true
+            },
+            "minItems": 60,
+            "maxItems": 60
+          }
+        },
+        "required": [
+          "result"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "ttkm.koan.resolve",
+      "version": 1,
+      "category": "koan",
+      "title": "Giải công án",
+      "description": "Đắc quả một công án; Engine kiểm tra điều kiện.",
+      "engineFunction": "koanResolve",
+      "effect": "candidate-state",
+      "domainGuard": true,
+      "context": {
+        "required": [
+          "now",
+          "seed"
+        ],
+        "schema": {
+          "$ref": "#/$defs/Context"
+        }
+      },
+      "inputs": [
+        {
+          "id": "state",
+          "direction": "input",
+          "required": true,
+          "schema": {
+            "$ref": "#/$defs/CharacterState"
+          },
+          "label": "Trạng thái nhân vật",
+          "typeId": "ttkm.type.CharacterState"
+        },
+        {
+          "id": "koanId",
+          "direction": "input",
+          "required": true,
+          "schema": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 30
+          },
+          "label": "ID công án",
+          "typeId": "json.integer"
+        },
+        {
+          "id": "side",
+          "direction": "input",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "enum": [
+              "VONG",
+              "CHAN"
+            ]
+          },
+          "label": "Ngã",
+          "typeId": "json.string"
+        }
+      ],
+      "outputs": [
+        {
+          "id": "state",
+          "direction": "output",
+          "required": true,
+          "schema": {
+            "$ref": "#/$defs/CharacterState"
+          },
+          "label": "Trạng thái mới",
+          "pointer": "",
+          "typeId": "ttkm.type.CharacterState"
+        }
+      ],
+      "example": null,
+      "kind": "function",
+      "execution": {
+        "transport": "ttkm-sdk-registry",
+        "method": "POST",
+        "path": "/api/v1/execute",
+        "stateWrites": false,
+        "deterministic": true
+      },
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "state": {
+            "$ref": "#/$defs/CharacterState"
+          },
+          "koanId": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 30
+          },
+          "side": {
+            "type": "string",
+            "enum": [
+              "VONG",
+              "CHAN"
+            ]
+          }
+        },
+        "required": [
+          "state",
+          "koanId",
+          "side"
+        ],
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "state": {
+            "$ref": "#/$defs/CharacterState"
+          }
+        },
+        "required": [
+          "state"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "ttkm.huyen.forms",
+      "version": 1,
+      "category": "huyen",
+      "title": "28 thức",
+      "description": "Tính danh sách thức và các đường lĩnh hội.",
+      "engineFunction": "hiddenForms",
+      "effect": "read-only",
+      "domainGuard": false,
+      "context": {
+        "required": [
+          "now",
+          "seed"
+        ],
+        "schema": {
+          "$ref": "#/$defs/Context"
+        }
+      },
+      "inputs": [
+        {
+          "id": "state",
+          "direction": "input",
+          "required": true,
+          "schema": {
+            "$ref": "#/$defs/CharacterState"
+          },
+          "label": "Trạng thái nhân vật",
+          "typeId": "ttkm.type.CharacterState"
+        }
+      ],
+      "outputs": [
+        {
+          "id": "result",
+          "direction": "output",
+          "required": true,
+          "schema": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {},
+              "required": [],
+              "additionalProperties": true
+            },
+            "minItems": 28,
+            "maxItems": 28
+          },
+          "label": "Kết quả",
+          "pointer": "",
+          "typeId": "json.array[json.object]"
+        }
+      ],
+      "example": null,
+      "kind": "function",
+      "execution": {
+        "transport": "ttkm-sdk-registry",
+        "method": "POST",
+        "path": "/api/v1/execute",
+        "stateWrites": false,
+        "deterministic": true
+      },
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "state": {
+            "$ref": "#/$defs/CharacterState"
+          }
+        },
+        "required": [
+          "state"
+        ],
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "result": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {},
+              "required": [],
+              "additionalProperties": true
+            },
+            "minItems": 28,
+            "maxItems": 28
+          }
+        },
+        "required": [
+          "result"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "ttkm.koan.inspect",
+      "version": 1,
+      "category": "koan",
+      "title": "Kiểm tra công án",
+      "description": "Tính tiến độ công án và huyền công.",
+      "engineFunction": "koanInspect",
+      "effect": "read-only",
+      "domainGuard": false,
+      "context": {
+        "required": [
+          "now",
+          "seed"
+        ],
+        "schema": {
+          "$ref": "#/$defs/Context"
+        }
+      },
+      "inputs": [
+        {
+          "id": "state",
+          "direction": "input",
+          "required": true,
+          "schema": {
+            "$ref": "#/$defs/CharacterState"
+          },
+          "label": "Trạng thái nhân vật",
+          "typeId": "ttkm.type.CharacterState"
+        }
+      ],
+      "outputs": [
+        {
+          "id": "result",
+          "direction": "output",
+          "required": true,
+          "schema": {
+            "type": "object",
+            "properties": {},
+            "required": [],
+            "additionalProperties": true
+          },
+          "label": "Kết quả",
+          "pointer": "",
+          "typeId": "json.object"
+        },
+        {
+          "id": "koan",
+          "direction": "output",
+          "required": true,
+          "schema": {
+            "type": "object",
+            "properties": {},
+            "required": [],
+            "additionalProperties": true
+          },
+          "label": "Công án",
+          "pointer": "/koan",
+          "typeId": "json.object"
+        },
+        {
+          "id": "forms",
+          "direction": "output",
+          "required": true,
+          "schema": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {},
+              "required": [],
+              "additionalProperties": true
+            },
+            "minItems": 0,
+            "maxItems": 10000
+          },
+          "label": "Huyền công",
+          "pointer": "/forms",
+          "typeId": "json.array[json.object]"
+        }
+      ],
+      "example": null,
+      "kind": "function",
+      "execution": {
+        "transport": "ttkm-sdk-registry",
+        "method": "POST",
+        "path": "/api/v1/execute",
+        "stateWrites": false,
+        "deterministic": true
+      },
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "state": {
+            "$ref": "#/$defs/CharacterState"
+          }
+        },
+        "required": [
+          "state"
+        ],
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "result": {
+            "type": "object",
+            "properties": {},
+            "required": [],
+            "additionalProperties": true
+          },
+          "koan": {
+            "type": "object",
+            "properties": {},
+            "required": [],
+            "additionalProperties": true
+          },
+          "forms": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {},
+              "required": [],
+              "additionalProperties": true
+            },
+            "minItems": 0,
+            "maxItems": 10000
+          }
+        },
+        "required": [
+          "result",
+          "koan",
+          "forms"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "ttkm.cultivation.effects",
+      "version": 1,
+      "category": "cultivation",
+      "title": "Diệu dụng công pháp",
+      "description": "Tổng hợp hiệu ứng tầng công pháp.",
+      "engineFunction": "cultivationEffects",
+      "effect": "read-only",
+      "domainGuard": false,
+      "context": {
+        "required": [
+          "now",
+          "seed"
+        ],
+        "schema": {
+          "$ref": "#/$defs/Context"
+        }
+      },
+      "inputs": [
+        {
+          "id": "state",
+          "direction": "input",
+          "required": true,
+          "schema": {
+            "$ref": "#/$defs/CharacterState"
+          },
+          "label": "Trạng thái nhân vật",
+          "typeId": "ttkm.type.CharacterState"
+        }
+      ],
+      "outputs": [
+        {
+          "id": "result",
+          "direction": "output",
+          "required": true,
+          "schema": {
+            "$ref": "#/$defs/EffectSet"
+          },
+          "label": "Kết quả",
+          "pointer": "",
+          "typeId": "ttkm.type.EffectSet"
+        }
+      ],
+      "example": null,
+      "kind": "function",
+      "execution": {
+        "transport": "ttkm-sdk-registry",
+        "method": "POST",
+        "path": "/api/v1/execute",
+        "stateWrites": false,
+        "deterministic": true
+      },
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "state": {
+            "$ref": "#/$defs/CharacterState"
+          }
+        },
+        "required": [
+          "state"
+        ],
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "result": {
+            "$ref": "#/$defs/EffectSet"
+          }
+        },
+        "required": [
+          "result"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "ttkm.cultivation.effectRegistry",
+      "version": 1,
+      "category": "cultivation",
+      "title": "Danh mục diệu dụng",
+      "description": "Danh mục hiệu ứng công pháp.",
+      "engineFunction": "cultivationEffectRegistry",
+      "effect": "read-only",
+      "domainGuard": false,
+      "context": {
+        "required": [
+          "now",
+          "seed"
+        ],
+        "schema": {
+          "$ref": "#/$defs/Context"
+        }
+      },
+      "inputs": [],
+      "outputs": [
+        {
+          "id": "result",
+          "direction": "output",
+          "required": true,
+          "schema": {
+            "type": "object",
+            "properties": {},
+            "required": [],
+            "additionalProperties": true
+          },
+          "label": "Kết quả",
+          "pointer": "",
+          "typeId": "json.object"
+        }
+      ],
+      "example": {},
+      "kind": "function",
+      "execution": {
+        "transport": "ttkm-sdk-registry",
+        "method": "POST",
+        "path": "/api/v1/execute",
+        "stateWrites": false,
+        "deterministic": true
+      },
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "result": {
+            "type": "object",
+            "properties": {},
+            "required": [],
+            "additionalProperties": true
+          }
+        },
+        "required": [
+          "result"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "ttkm.celestial.registry",
+      "version": 1,
+      "category": "celestial",
+      "title": "Danh mục thiên cơ",
+      "description": "Danh mục nhiệm vụ thiên cơ.",
+      "engineFunction": "celestialRegistry",
+      "effect": "read-only",
+      "domainGuard": false,
+      "context": {
+        "required": [
+          "now",
+          "seed"
+        ],
+        "schema": {
+          "$ref": "#/$defs/Context"
+        }
+      },
+      "inputs": [],
+      "outputs": [
+        {
+          "id": "result",
+          "direction": "output",
+          "required": true,
+          "schema": {
+            "type": "object",
+            "properties": {},
+            "required": [],
+            "additionalProperties": true
+          },
+          "label": "Kết quả",
+          "pointer": "",
+          "typeId": "json.object"
+        }
+      ],
+      "example": {},
+      "kind": "function",
+      "execution": {
+        "transport": "ttkm-sdk-registry",
+        "method": "POST",
+        "path": "/api/v1/execute",
+        "stateWrites": false,
+        "deterministic": true
+      },
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "result": {
+            "type": "object",
+            "properties": {},
+            "required": [],
+            "additionalProperties": true
+          }
+        },
+        "required": [
+          "result"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "ttkm.celestial.inspect",
+      "version": 1,
+      "category": "celestial",
+      "title": "Tiến độ thiên cơ",
+      "description": "Kiểm tra điều kiện và tiến độ thiên cơ.",
+      "engineFunction": "celestialInspect",
+      "effect": "read-only",
+      "domainGuard": false,
+      "context": {
+        "required": [
+          "now",
+          "seed"
+        ],
+        "schema": {
+          "$ref": "#/$defs/Context"
+        }
+      },
+      "inputs": [
+        {
+          "id": "state",
+          "direction": "input",
+          "required": true,
+          "schema": {
+            "$ref": "#/$defs/CharacterState"
+          },
+          "label": "Trạng thái nhân vật",
+          "typeId": "ttkm.type.CharacterState"
+        }
+      ],
+      "outputs": [
+        {
+          "id": "result",
+          "direction": "output",
+          "required": true,
+          "schema": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {},
+              "required": [],
+              "additionalProperties": true
+            },
+            "minItems": 0,
+            "maxItems": 10000
+          },
+          "label": "Kết quả",
+          "pointer": "",
+          "typeId": "json.array[json.object]"
+        }
+      ],
+      "example": null,
+      "kind": "function",
+      "execution": {
+        "transport": "ttkm-sdk-registry",
+        "method": "POST",
+        "path": "/api/v1/execute",
+        "stateWrites": false,
+        "deterministic": true
+      },
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "state": {
+            "$ref": "#/$defs/CharacterState"
+          }
+        },
+        "required": [
+          "state"
+        ],
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "result": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {},
+              "required": [],
+              "additionalProperties": true
+            },
+            "minItems": 0,
+            "maxItems": 10000
+          }
+        },
+        "required": [
+          "result"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "ttkm.cultivation.recover",
+      "version": 1,
+      "category": "cultivation",
+      "title": "Mô phỏng hồi phục",
+      "description": "Đầy tu vi trong trạng thái mô phỏng, không phải hành động live.",
+      "engineFunction": "recoverSimulator",
+      "effect": "candidate-state",
+      "domainGuard": false,
+      "context": {
+        "required": [
+          "now",
+          "seed"
+        ],
+        "schema": {
+          "$ref": "#/$defs/Context"
+        }
+      },
+      "inputs": [
+        {
+          "id": "state",
+          "direction": "input",
+          "required": true,
+          "schema": {
+            "$ref": "#/$defs/CharacterState"
+          },
+          "label": "Trạng thái nhân vật",
+          "typeId": "ttkm.type.CharacterState"
+        }
+      ],
+      "outputs": [
+        {
+          "id": "state",
+          "direction": "output",
+          "required": true,
+          "schema": {
+            "$ref": "#/$defs/CharacterState"
+          },
+          "label": "Trạng thái mới",
+          "pointer": "",
+          "typeId": "ttkm.type.CharacterState"
+        }
+      ],
+      "example": null,
+      "kind": "function",
+      "execution": {
+        "transport": "ttkm-sdk-registry",
+        "method": "POST",
+        "path": "/api/v1/execute",
+        "stateWrites": false,
+        "deterministic": true
+      },
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "state": {
+            "$ref": "#/$defs/CharacterState"
+          }
+        },
+        "required": [
+          "state"
+        ],
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "state": {
+            "$ref": "#/$defs/CharacterState"
+          }
+        },
+        "required": [
+          "state"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "ttkm.cultivation.sudden",
+      "version": 1,
+      "category": "cultivation",
+      "title": "Đốn ngộ",
+      "description": "Ứng viên đốn ngộ tầng kế tiếp, cần đủ điều kiện.",
+      "engineFunction": "sudden",
+      "effect": "candidate-state",
+      "domainGuard": true,
+      "context": {
+        "required": [
+          "now",
+          "seed"
+        ],
+        "schema": {
+          "$ref": "#/$defs/Context"
+        }
+      },
+      "inputs": [
+        {
+          "id": "state",
+          "direction": "input",
+          "required": true,
+          "schema": {
+            "$ref": "#/$defs/CharacterState"
+          },
+          "label": "Trạng thái nhân vật",
+          "typeId": "ttkm.type.CharacterState"
+        },
+        {
+          "id": "layer",
+          "direction": "input",
+          "required": true,
+          "schema": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 60
+          },
+          "label": "Tầng đích",
+          "typeId": "json.integer"
+        }
+      ],
+      "outputs": [
+        {
+          "id": "state",
+          "direction": "output",
+          "required": true,
+          "schema": {
+            "$ref": "#/$defs/CharacterState"
+          },
+          "label": "Trạng thái mới",
+          "pointer": "",
+          "typeId": "ttkm.type.CharacterState"
+        }
+      ],
+      "example": null,
+      "kind": "function",
+      "execution": {
+        "transport": "ttkm-sdk-registry",
+        "method": "POST",
+        "path": "/api/v1/execute",
+        "stateWrites": false,
+        "deterministic": true
+      },
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "state": {
+            "$ref": "#/$defs/CharacterState"
+          },
+          "layer": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 60
+          }
+        },
+        "required": [
+          "state",
+          "layer"
+        ],
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "state": {
+            "$ref": "#/$defs/CharacterState"
+          }
+        },
+        "required": [
+          "state"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "ttkm.skill.validateProfile",
+      "version": 1,
+      "category": "skill",
+      "title": "Kiểm tra profile kỹ năng",
+      "description": "Kiểm tra tham số cân bằng kỹ năng theo Engine.",
+      "engineFunction": "validateSkillProfile",
+      "effect": "read-only",
+      "domainGuard": false,
+      "context": {
+        "required": [
+          "now",
+          "seed"
+        ],
+        "schema": {
+          "$ref": "#/$defs/Context"
+        }
+      },
+      "inputs": [
+        {
+          "id": "overrides",
+          "direction": "input",
+          "required": true,
+          "schema": {
+            "$ref": "#/$defs/SkillProfile"
+          },
+          "label": "Profile",
+          "typeId": "ttkm.type.SkillProfile"
+        }
+      ],
+      "outputs": [
+        {
+          "id": "result",
+          "direction": "output",
+          "required": true,
+          "schema": {
+            "$ref": "#/$defs/SkillProfile"
+          },
+          "label": "Kết quả",
+          "pointer": "",
+          "typeId": "ttkm.type.SkillProfile"
+        }
+      ],
+      "example": {
+        "overrides": {}
+      },
+      "kind": "function",
+      "execution": {
+        "transport": "ttkm-sdk-registry",
+        "method": "POST",
+        "path": "/api/v1/execute",
+        "stateWrites": false,
+        "deterministic": true
+      },
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "overrides": {
+            "$ref": "#/$defs/SkillProfile"
+          }
+        },
+        "required": [
+          "overrides"
+        ],
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "result": {
+            "$ref": "#/$defs/SkillProfile"
+          }
+        },
+        "required": [
+          "result"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "ttkm.skill.registry",
+      "version": 1,
+      "category": "skill",
+      "title": "Danh sách kỹ năng",
+      "description": "Tính roster kỹ năng với profile tùy chọn.",
+      "engineFunction": "skillRegistry",
+      "effect": "read-only",
+      "domainGuard": false,
+      "context": {
+        "required": [
+          "now",
+          "seed"
+        ],
+        "schema": {
+          "$ref": "#/$defs/Context"
+        }
+      },
+      "inputs": [
+        {
+          "id": "overrides",
+          "direction": "input",
+          "required": false,
+          "schema": {
+            "$ref": "#/$defs/SkillProfile",
+            "default": {}
+          },
+          "label": "Profile",
+          "typeId": "ttkm.type.SkillProfile"
+        }
+      ],
+      "outputs": [
+        {
+          "id": "result",
+          "direction": "output",
+          "required": true,
+          "schema": {
+            "$ref": "#/$defs/SkillList"
+          },
+          "label": "Kết quả",
+          "pointer": "",
+          "typeId": "ttkm.type.SkillList"
+        }
+      ],
+      "example": {},
+      "kind": "function",
+      "execution": {
+        "transport": "ttkm-sdk-registry",
+        "method": "POST",
+        "path": "/api/v1/execute",
+        "stateWrites": false,
+        "deterministic": true
+      },
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "overrides": {
+            "$ref": "#/$defs/SkillProfile",
+            "default": {}
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "result": {
+            "$ref": "#/$defs/SkillList"
+          }
+        },
+        "required": [
+          "result"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "ttkm.combat.trialPool",
+      "version": 1,
+      "category": "combat",
+      "title": "Tạo đấu thủ mô phỏng",
+      "description": "Sinh tập đấu thủ thử nghiệm. SDK giới hạn mỗi lần 30 đấu thủ.",
+      "engineFunction": "trialPool",
+      "effect": "read-only",
+      "domainGuard": false,
+      "context": {
+        "required": [
+          "now",
+          "seed"
+        ],
+        "schema": {
+          "$ref": "#/$defs/Context"
+        }
+      },
+      "inputs": [
+        {
+          "id": "count",
+          "direction": "input",
+          "required": false,
+          "schema": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 30,
+            "default": 2
+          },
+          "label": "Số lượng",
+          "typeId": "json.integer"
+        },
+        {
+          "id": "minLevel",
+          "direction": "input",
+          "required": false,
+          "schema": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 120,
+            "default": 1
+          },
+          "label": "Level tối thiểu",
+          "typeId": "json.integer"
+        },
+        {
+          "id": "maxLevel",
+          "direction": "input",
+          "required": false,
+          "schema": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 120,
+            "default": 120
+          },
+          "label": "Level tối đa",
+          "typeId": "json.integer"
+        },
+        {
+          "id": "mode",
+          "direction": "input",
+          "required": false,
+          "schema": {
+            "type": "string",
+            "enum": [
+              "random",
+              "specialist"
+            ],
+            "default": "random"
+          },
+          "label": "Chế độ",
+          "typeId": "json.string"
+        },
+        {
+          "id": "school",
+          "direction": "input",
+          "required": false,
+          "schema": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 80,
+            "default": ""
+          },
+          "label": "Môn phái",
+          "typeId": "json.string"
+        }
+      ],
+      "outputs": [
+        {
+          "id": "result",
+          "direction": "output",
+          "required": true,
+          "schema": {
+            "$ref": "#/$defs/TrialPool"
+          },
+          "label": "Kết quả",
+          "pointer": "",
+          "typeId": "ttkm.type.TrialPool"
+        }
+      ],
+      "example": {
+        "count": 2,
+        "minLevel": 10,
+        "maxLevel": 15
+      },
+      "kind": "function",
+      "execution": {
+        "transport": "ttkm-sdk-registry",
+        "method": "POST",
+        "path": "/api/v1/execute",
+        "stateWrites": false,
+        "deterministic": true
+      },
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "count": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 30,
+            "default": 2
+          },
+          "minLevel": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 120,
+            "default": 1
+          },
+          "maxLevel": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 120,
+            "default": 120
+          },
+          "mode": {
+            "type": "string",
+            "enum": [
+              "random",
+              "specialist"
+            ],
+            "default": "random"
+          },
+          "school": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 80,
+            "default": ""
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "result": {
+            "$ref": "#/$defs/TrialPool"
+          }
+        },
+        "required": [
+          "result"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "ttkm.skill.transition",
+      "version": 1,
+      "category": "skill",
+      "title": "Chuyển trạng thái kỹ năng",
+      "description": "Kiểm tra thay đổi kỹ năng giữa hai hồ sơ; Engine kiểm tra điều kiện.",
+      "engineFunction": "skillTransition",
+      "effect": "candidate-state",
+      "domainGuard": true,
+      "context": {
+        "required": [
+          "now",
+          "seed"
+        ],
+        "schema": {
+          "$ref": "#/$defs/Context"
+        }
+      },
+      "inputs": [
+        {
+          "id": "previous",
+          "direction": "input",
+          "required": true,
+          "schema": {
+            "$ref": "#/$defs/CharacterState"
+          },
+          "label": "Trạng thái trước",
+          "typeId": "ttkm.type.CharacterState"
+        },
+        {
+          "id": "next",
+          "direction": "input",
+          "required": true,
+          "schema": {
+            "$ref": "#/$defs/CharacterState"
+          },
+          "label": "Trạng thái đề xuất",
+          "typeId": "ttkm.type.CharacterState"
+        }
+      ],
+      "outputs": [
+        {
+          "id": "state",
+          "direction": "output",
+          "required": true,
+          "schema": {
+            "$ref": "#/$defs/CharacterState"
+          },
+          "label": "Trạng thái mới",
+          "pointer": "",
+          "typeId": "ttkm.type.CharacterState"
+        }
+      ],
+      "example": null,
+      "kind": "function",
+      "execution": {
+        "transport": "ttkm-sdk-registry",
+        "method": "POST",
+        "path": "/api/v1/execute",
+        "stateWrites": false,
+        "deterministic": true
+      },
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "previous": {
+            "$ref": "#/$defs/CharacterState"
+          },
+          "next": {
+            "$ref": "#/$defs/CharacterState"
+          }
+        },
+        "required": [
+          "previous",
+          "next"
+        ],
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "state": {
+            "$ref": "#/$defs/CharacterState"
+          }
+        },
+        "required": [
+          "state"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "ttkm.skill.inspect",
+      "version": 1,
+      "category": "skill",
+      "title": "Kiểm tra kỹ năng",
+      "description": "Danh sách và điều kiện sử dụng kỹ năng.",
+      "engineFunction": "skillInspect",
+      "effect": "read-only",
+      "domainGuard": false,
+      "context": {
+        "required": [
+          "now",
+          "seed"
+        ],
+        "schema": {
+          "$ref": "#/$defs/Context"
+        }
+      },
+      "inputs": [
+        {
+          "id": "state",
+          "direction": "input",
+          "required": true,
+          "schema": {
+            "$ref": "#/$defs/CharacterState"
+          },
+          "label": "Trạng thái nhân vật",
+          "typeId": "ttkm.type.CharacterState"
+        }
+      ],
+      "outputs": [
+        {
+          "id": "result",
+          "direction": "output",
+          "required": true,
+          "schema": {
+            "$ref": "#/$defs/SkillList"
+          },
+          "label": "Kết quả",
+          "pointer": "",
+          "typeId": "ttkm.type.SkillList"
+        }
+      ],
+      "example": null,
+      "kind": "function",
+      "execution": {
+        "transport": "ttkm-sdk-registry",
+        "method": "POST",
+        "path": "/api/v1/execute",
+        "stateWrites": false,
+        "deterministic": true
+      },
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "state": {
+            "$ref": "#/$defs/CharacterState"
+          }
+        },
+        "required": [
+          "state"
+        ],
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "result": {
+            "$ref": "#/$defs/SkillList"
+          }
+        },
+        "required": [
+          "result"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "ttkm.combat.trial",
+      "version": 1,
+      "category": "combat",
+      "title": "Thí luyện",
+      "description": "Mô phỏng hai nhân vật, tối đa 30 vòng. Không gọi addon.",
+      "engineFunction": "trial",
+      "effect": "read-only",
+      "domainGuard": true,
+      "context": {
+        "required": [
+          "now",
+          "seed"
+        ],
+        "schema": {
+          "$ref": "#/$defs/Context"
+        }
+      },
+      "inputs": [
+        {
+          "id": "left",
+          "direction": "input",
+          "required": true,
+          "schema": {
+            "$ref": "#/$defs/CharacterState"
+          },
+          "label": "Nhân vật trái",
+          "typeId": "ttkm.type.CharacterState"
+        },
+        {
+          "id": "right",
+          "direction": "input",
+          "required": true,
+          "schema": {
+            "$ref": "#/$defs/CharacterState"
+          },
+          "label": "Nhân vật phải",
+          "typeId": "ttkm.type.CharacterState"
+        },
+        {
+          "id": "maxRounds",
+          "direction": "input",
+          "required": false,
+          "schema": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 30,
+            "default": 10
+          },
+          "label": "Số vòng",
+          "typeId": "json.integer"
+        },
+        {
+          "id": "skillProfile",
+          "direction": "input",
+          "required": false,
+          "schema": {
+            "$ref": "#/$defs/SkillProfile"
+          },
+          "label": "Profile kỹ năng",
+          "optional": true,
+          "typeId": "ttkm.type.SkillProfile"
+        }
+      ],
+      "outputs": [
+        {
+          "id": "result",
+          "direction": "output",
+          "required": true,
+          "schema": {
+            "type": "object",
+            "properties": {},
+            "required": [],
+            "additionalProperties": true
+          },
+          "label": "Kết quả",
+          "pointer": "",
+          "typeId": "json.object"
+        },
+        {
+          "id": "rounds",
+          "direction": "output",
+          "required": true,
+          "schema": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 30
+          },
+          "label": "Số vòng",
+          "pointer": "/rounds",
+          "typeId": "json.integer"
+        },
+        {
+          "id": "winner",
+          "direction": "output",
+          "required": true,
+          "schema": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "enum": [
+              0,
+              1,
+              null
+            ]
+          },
+          "label": "Bên thắng (0 trái, 1 phải)",
+          "pointer": "/winner",
+          "typeId": "json.integer|null"
+        },
+        {
+          "id": "logs",
+          "direction": "output",
+          "required": true,
+          "schema": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {},
+              "required": [],
+              "additionalProperties": true
+            },
+            "minItems": 0,
+            "maxItems": 10000
+          },
+          "label": "Nhật ký",
+          "pointer": "/logs",
+          "typeId": "json.array[json.object]"
+        }
+      ],
+      "example": null,
+      "kind": "function",
+      "execution": {
+        "transport": "ttkm-sdk-registry",
+        "method": "POST",
+        "path": "/api/v1/execute",
+        "stateWrites": false,
+        "deterministic": true
+      },
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "left": {
+            "$ref": "#/$defs/CharacterState"
+          },
+          "right": {
+            "$ref": "#/$defs/CharacterState"
+          },
+          "maxRounds": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 30,
+            "default": 10
+          },
+          "skillProfile": {
+            "$ref": "#/$defs/SkillProfile"
+          }
+        },
+        "required": [
+          "left",
+          "right"
+        ],
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "result": {
+            "type": "object",
+            "properties": {},
+            "required": [],
+            "additionalProperties": true
+          },
+          "rounds": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 30
+          },
+          "winner": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "enum": [
+              0,
+              1,
+              null
+            ]
+          },
+          "logs": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {},
+              "required": [],
+              "additionalProperties": true
+            },
+            "minItems": 0,
+            "maxItems": 10000
+          }
+        },
+        "required": [
+          "result",
+          "rounds",
+          "winner",
+          "logs"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "ttkm.combat.resolveElementalDamage",
+      "version": 1,
+      "category": "combat",
+      "title": "Sát thương ngũ hành",
+      "description": "Tách sát thương, phản lại và hấp thụ.",
+      "engineFunction": "resolveElementalDamage",
+      "effect": "read-only",
+      "domainGuard": false,
+      "context": {
+        "required": [
+          "now",
+          "seed"
+        ],
+        "schema": {
+          "$ref": "#/$defs/Context"
+        }
+      },
+      "inputs": [
+        {
+          "id": "P",
+          "direction": "input",
+          "required": true,
+          "schema": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "label": "Công",
+          "typeId": "json.number"
+        },
+        {
+          "id": "A",
+          "direction": "input",
+          "required": true,
+          "schema": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "label": "Hấp thụ",
+          "typeId": "json.number"
+        },
+        {
+          "id": "R",
+          "direction": "input",
+          "required": true,
+          "schema": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "label": "Phản xạ",
+          "typeId": "json.number"
+        }
+      ],
+      "outputs": [
+        {
+          "id": "damage",
+          "direction": "output",
+          "required": true,
+          "schema": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "label": "Sát thương",
+          "pointer": "/damage",
+          "typeId": "json.number"
+        },
+        {
+          "id": "reflect",
+          "direction": "output",
+          "required": true,
+          "schema": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "label": "Phản xạ",
+          "pointer": "/reflect",
+          "typeId": "json.number"
+        },
+        {
+          "id": "absorbed",
+          "direction": "output",
+          "required": true,
+          "schema": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "label": "Hấp thụ",
+          "pointer": "/absorbed",
+          "typeId": "json.number"
+        }
+      ],
+      "example": {
+        "P": 100,
+        "A": 20,
+        "R": 10
+      },
+      "kind": "function",
+      "execution": {
+        "transport": "ttkm-sdk-registry",
+        "method": "POST",
+        "path": "/api/v1/execute",
+        "stateWrites": false,
+        "deterministic": true
+      },
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "P": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "A": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "R": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          }
+        },
+        "required": [
+          "P",
+          "A",
+          "R"
+        ],
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "damage": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "reflect": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "absorbed": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          }
+        },
+        "required": [
+          "damage",
+          "reflect",
+          "absorbed"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "ttkm.combat.resolveElementalHit",
+      "version": 1,
+      "category": "combat",
+      "title": "Đòn đánh ngũ hành",
+      "description": "Tính đòn đánh và tiêu hao nội lực.",
+      "engineFunction": "resolveElementalHit",
+      "effect": "read-only",
+      "domainGuard": false,
+      "context": {
+        "required": [
+          "now",
+          "seed"
+        ],
+        "schema": {
+          "$ref": "#/$defs/Context"
+        }
+      },
+      "inputs": [
+        {
+          "id": "P",
+          "direction": "input",
+          "required": true,
+          "schema": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "label": "Công",
+          "typeId": "json.number"
+        },
+        {
+          "id": "A",
+          "direction": "input",
+          "required": true,
+          "schema": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "label": "Hấp thụ",
+          "typeId": "json.number"
+        },
+        {
+          "id": "R",
+          "direction": "input",
+          "required": true,
+          "schema": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "label": "Phản xạ",
+          "typeId": "json.number"
+        },
+        {
+          "id": "defenderMP",
+          "direction": "input",
+          "required": true,
+          "schema": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "label": "MP phòng thủ",
+          "typeId": "json.number"
+        },
+        {
+          "id": "attackerMP",
+          "direction": "input",
+          "required": true,
+          "schema": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "label": "MP công",
+          "typeId": "json.number"
+        },
+        {
+          "id": "castCost",
+          "direction": "input",
+          "required": false,
+          "schema": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 9007199254740991,
+            "default": 0
+          },
+          "label": "MP cần",
+          "typeId": "json.number"
+        }
+      ],
+      "outputs": [
+        {
+          "id": "cast",
+          "direction": "output",
+          "required": true,
+          "schema": {
+            "type": "boolean"
+          },
+          "label": "Thi triển",
+          "pointer": "/cast",
+          "typeId": "json.boolean"
+        },
+        {
+          "id": "damage",
+          "direction": "output",
+          "required": true,
+          "schema": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "label": "Sát thương",
+          "pointer": "/damage",
+          "typeId": "json.number"
+        },
+        {
+          "id": "reflect",
+          "direction": "output",
+          "required": true,
+          "schema": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "label": "Phản xạ",
+          "pointer": "/reflect",
+          "typeId": "json.number"
+        },
+        {
+          "id": "absorbed",
+          "direction": "output",
+          "required": true,
+          "schema": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "label": "Hấp thụ",
+          "pointer": "/absorbed",
+          "typeId": "json.number"
+        },
+        {
+          "id": "attackerMPCost",
+          "direction": "output",
+          "required": true,
+          "schema": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "label": "MP công mất",
+          "pointer": "/attackerMPCost",
+          "typeId": "json.number"
+        },
+        {
+          "id": "defenderMPCost",
+          "direction": "output",
+          "required": true,
+          "schema": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "label": "MP thủ mất",
+          "pointer": "/defenderMPCost",
+          "typeId": "json.number"
+        },
+        {
+          "id": "effectiveR",
+          "direction": "output",
+          "required": false,
+          "schema": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "label": "Phản xạ hiệu dụng",
+          "pointer": "/effectiveR",
+          "optional": true,
+          "typeId": "json.number"
+        }
+      ],
+      "example": {
+        "P": 100,
+        "A": 20,
+        "R": 10,
+        "defenderMP": 60,
+        "attackerMP": 50,
+        "castCost": 5
+      },
+      "kind": "function",
+      "execution": {
+        "transport": "ttkm-sdk-registry",
+        "method": "POST",
+        "path": "/api/v1/execute",
+        "stateWrites": false,
+        "deterministic": true
+      },
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "P": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "A": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "R": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "defenderMP": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "attackerMP": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "castCost": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 9007199254740991,
+            "default": 0
+          }
+        },
+        "required": [
+          "P",
+          "A",
+          "R",
+          "defenderMP",
+          "attackerMP"
+        ],
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "cast": {
+            "type": "boolean"
+          },
+          "damage": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "reflect": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "absorbed": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "attackerMPCost": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "defenderMPCost": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "effectiveR": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          }
+        },
+        "required": [
+          "cast",
+          "damage",
+          "reflect",
+          "absorbed",
+          "attackerMPCost",
+          "defenderMPCost"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "ttkm.huyen.resonance",
+      "version": 1,
+      "category": "huyen",
+      "title": "Cộng hưởng huyền công",
+      "description": "Tính cộng hưởng bốn công án phân biệt theo thức.",
+      "engineFunction": "huyenResonance",
+      "effect": "read-only",
+      "domainGuard": true,
+      "context": {
+        "required": [
+          "now",
+          "seed"
+        ],
+        "schema": {
+          "$ref": "#/$defs/Context"
+        }
+      },
+      "inputs": [
+        {
+          "id": "requirements",
+          "direction": "input",
+          "required": true,
+          "schema": {
+            "$ref": "#/$defs/KoanRequirements"
+          },
+          "label": "Bốn công án",
+          "typeId": "ttkm.type.KoanRequirements"
+        },
+        {
+          "id": "formId",
+          "direction": "input",
+          "required": true,
+          "schema": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 28
+          },
+          "label": "ID thức",
+          "typeId": "json.integer"
+        }
+      ],
+      "outputs": [
+        {
+          "id": "result",
+          "direction": "output",
+          "required": true,
+          "schema": {
+            "type": "object",
+            "properties": {},
+            "required": [],
+            "additionalProperties": true
+          },
+          "label": "Kết quả",
+          "pointer": "",
+          "typeId": "json.object"
+        },
+        {
+          "id": "valid",
+          "direction": "output",
+          "required": true,
+          "schema": {
+            "type": "boolean"
+          },
+          "label": "Hợp lệ",
+          "pointer": "/valid",
+          "typeId": "json.boolean"
+        }
+      ],
+      "example": {
+        "requirements": [
+          {
+            "koanId": 1
+          },
+          {
+            "koanId": 2
+          },
+          {
+            "koanId": 3
+          },
+          {
+            "koanId": 4
+          }
+        ],
+        "formId": 1
+      },
+      "kind": "function",
+      "execution": {
+        "transport": "ttkm-sdk-registry",
+        "method": "POST",
+        "path": "/api/v1/execute",
+        "stateWrites": false,
+        "deterministic": true
+      },
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "requirements": {
+            "$ref": "#/$defs/KoanRequirements"
+          },
+          "formId": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 28
+          }
+        },
+        "required": [
+          "requirements",
+          "formId"
+        ],
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "result": {
+            "type": "object",
+            "properties": {},
+            "required": [],
+            "additionalProperties": true
+          },
+          "valid": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "result",
+          "valid"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "ttkm.huyen.cancel",
+      "version": 1,
+      "category": "huyen",
+      "title": "Hủy lĩnh hội",
+      "description": "Tính trạng thái ứng viên; điều kiện và chữ ký do Engine xác thực.",
+      "engineFunction": "cancelHuyen",
+      "effect": "candidate-state",
+      "domainGuard": true,
+      "context": {
+        "required": [
+          "now",
+          "seed"
+        ],
+        "schema": {
+          "$ref": "#/$defs/Context"
+        }
+      },
+      "inputs": [
+        {
+          "id": "state",
+          "direction": "input",
+          "required": true,
+          "schema": {
+            "$ref": "#/$defs/CharacterState"
+          },
+          "label": "Trạng thái nhân vật",
+          "typeId": "ttkm.type.CharacterState"
+        },
+        {
+          "id": "formId",
+          "direction": "input",
+          "required": true,
+          "schema": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 28
+          },
+          "label": "ID thức",
+          "typeId": "json.integer"
+        },
+        {
+          "id": "signature",
+          "direction": "input",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256
+          },
+          "label": "Chữ ký cục",
+          "typeId": "json.string"
+        }
+      ],
+      "outputs": [
+        {
+          "id": "state",
+          "direction": "output",
+          "required": true,
+          "schema": {
+            "$ref": "#/$defs/CharacterState"
+          },
+          "label": "Trạng thái mới",
+          "pointer": "",
+          "typeId": "ttkm.type.CharacterState"
+        }
+      ],
+      "example": null,
+      "kind": "function",
+      "execution": {
+        "transport": "ttkm-sdk-registry",
+        "method": "POST",
+        "path": "/api/v1/execute",
+        "stateWrites": false,
+        "deterministic": true
+      },
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "state": {
+            "$ref": "#/$defs/CharacterState"
+          },
+          "formId": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 28
+          },
+          "signature": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256
+          }
+        },
+        "required": [
+          "state",
+          "formId",
+          "signature"
+        ],
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "state": {
+            "$ref": "#/$defs/CharacterState"
+          }
+        },
+        "required": [
+          "state"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "ttkm.huyen.claim",
+      "version": 1,
+      "category": "huyen",
+      "title": "Lĩnh hội",
+      "description": "Tính trạng thái ứng viên; điều kiện và chữ ký do Engine xác thực.",
+      "engineFunction": "claimHuyen",
+      "effect": "candidate-state",
+      "domainGuard": true,
+      "context": {
+        "required": [
+          "now",
+          "seed"
+        ],
+        "schema": {
+          "$ref": "#/$defs/Context"
+        }
+      },
+      "inputs": [
+        {
+          "id": "state",
+          "direction": "input",
+          "required": true,
+          "schema": {
+            "$ref": "#/$defs/CharacterState"
+          },
+          "label": "Trạng thái nhân vật",
+          "typeId": "ttkm.type.CharacterState"
+        },
+        {
+          "id": "formId",
+          "direction": "input",
+          "required": true,
+          "schema": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 28
+          },
+          "label": "ID thức",
+          "typeId": "json.integer"
+        },
+        {
+          "id": "signature",
+          "direction": "input",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256
+          },
+          "label": "Chữ ký cục",
+          "typeId": "json.string"
+        }
+      ],
+      "outputs": [
+        {
+          "id": "state",
+          "direction": "output",
+          "required": true,
+          "schema": {
+            "$ref": "#/$defs/CharacterState"
+          },
+          "label": "Trạng thái mới",
+          "pointer": "",
+          "typeId": "ttkm.type.CharacterState"
+        }
+      ],
+      "example": null,
+      "kind": "function",
+      "execution": {
+        "transport": "ttkm-sdk-registry",
+        "method": "POST",
+        "path": "/api/v1/execute",
+        "stateWrites": false,
+        "deterministic": true
+      },
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "state": {
+            "$ref": "#/$defs/CharacterState"
+          },
+          "formId": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 28
+          },
+          "signature": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256
+          }
+        },
+        "required": [
+          "state",
+          "formId",
+          "signature"
+        ],
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "state": {
+            "$ref": "#/$defs/CharacterState"
+          }
+        },
+        "required": [
+          "state"
+        ],
+        "additionalProperties": false
+      }
+    }
+  ],
+  "catalogHash": "add5bf124557eca23b0b3e5ac4c1912ad3a1f0843376311fcd99185476f43940"
+}

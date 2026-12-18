@@ -1,0 +1,89 @@
+{
+  "format": "TTKM.ActionSourceInventory",
+  "version": "0.1.0",
+  "category": "PRODUCTION",
+  "verifiedWorldActionCountInAudit": 0,
+  "wholeProjectActionCount": null,
+  "labSelectorCount": 1,
+  "otherSourceRefs": 5,
+  "sourceRecords": [
+    {
+      "group": "07",
+      "namespace": "equipment",
+      "sourceId": "FORGE",
+      "name": "Rèn Chất",
+      "kind": "LAB_SELECTABLE",
+      "function": "Tăng chất/độ bền ở Builder Lab, chưa recipe và chi phí World",
+      "actor": "nhân vật đại diện Lab",
+      "target": "binh khí active",
+      "dependencies": "WS-05,18",
+      "priority": "P2",
+      "candidateMapping": "production.craft-or-repair; cần recipe"
+    },
+    {
+      "group": "07",
+      "namespace": "asset",
+      "sourceId": "PRODUCE",
+      "name": "Sản xuất stock",
+      "kind": "DOMAIN_OP",
+      "function": "Tăng số lượng vào SYSTEM theo MaxSupply, chưa nguyên liệu/nghề",
+      "actor": "quản trị kho",
+      "target": "Genesis stock",
+      "dependencies": "WS-17,18",
+      "priority": "P2",
+      "candidateMapping": "không actor craft nếu chưa recipe/cost"
+    },
+    {
+      "group": "07",
+      "namespace": "asset",
+      "sourceId": "DESTROY",
+      "name": "Tiêu hủy stack",
+      "kind": "DOMAIN_OP",
+      "function": "Giảm stock/counter",
+      "actor": "quản trị kho",
+      "target": "lot",
+      "dependencies": "WS-18",
+      "priority": "P2",
+      "candidateMapping": "authorized disposal; actor permission chưa có"
+    },
+    {
+      "group": "07",
+      "namespace": "asset",
+      "sourceId": "IDENTITY_DESTROY",
+      "name": "Tiêu hủy Identity",
+      "kind": "DOMAIN_OP",
+      "function": "Xóa instance và giảm counter",
+      "actor": "quản trị kho",
+      "target": "item",
+      "dependencies": "WS-18",
+      "priority": "P2",
+      "candidateMapping": "disposal(mode=identity), lý do/log"
+    },
+    {
+      "group": "07",
+      "namespace": "equipment",
+      "sourceId": "CREATE",
+      "name": "Tạo binh khí Lab",
+      "kind": "ADMIN_OR_SYSTEM",
+      "function": "Sinh item trong phiên mẫu",
+      "actor": "quản trị Lab",
+      "target": "item",
+      "dependencies": "WS-18",
+      "priority": "P2",
+      "candidateMapping": "không craft live"
+    },
+    {
+      "group": "07",
+      "namespace": "equipment",
+      "sourceId": "ASSET",
+      "name": "Tạo tài sản Lab",
+      "kind": "ADMIN_OR_SYSTEM",
+      "function": "Thêm đối tượng tên và UUID thủ công",
+      "actor": "quản trị Lab",
+      "target": "asset",
+      "dependencies": "WS-01,18",
+      "priority": "P2",
+      "candidateMapping": "không spawn live"
+    }
+  ]
+}

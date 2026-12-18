@@ -1,0 +1,15 @@
+# TTKM Publisher Contract 1 · Developer Kit pilot
+
+## Operator
+Start-TTKM.bat at bundle root; Hub (6990) > Module Manager. Import .ttkm-module.zip (trusted local author only), choose a compatible release, Activate; Open uses active version through Platform (6980). Previous versions remain immutable; Rollback uses last selection. Disable editor/viewer falls back to the original bundled frontend; disabling Lab removes its default alias. Already-open pinned URLs remain usable; reload via the Hub/alias to switch. No process restart, no world deployment or graph migration. Export the exact package to move it elsewhere. Package repository is beside storage.json, in publisher/packages; active.json records selection/history. Gameplay backups do not capture program packages; back up publisher directory separately with Hub stopped.
+
+## Development
+Copy a folder from publisher/sources. module.json declares ID, release, title, description, entry ui/*.html, and supported API names. Add flat or nested UI assets under ui/. HTML can reference relative pinned package assets and absolute /api/... Platform APIs. Increment release each time content changes. Build:
+    node publisher/build-module.cjs publisher/sources/node-editor-ux my-update.ttkm-module.zip
+Builder reads current public native SDK catalog, exact SDK, Platform and World versions. Contract mismatch rejects installation. Standard ZIP codec (no ZIP64/comments/encryption/descriptors/links), manifest SHA-256 per asset, 16 MiB total, up to 79 assets, max 100 installed releases. Use builder, not arbitrary external ZIP tool. No server code, NPM hooks, SQL or filesystem write capability. Only compatible frontend types supported. API declarations are descriptions and compatibility checks, not per-module access enforcement: installed trusted browser code can call existing Platform API as a normal UI, so never install untrusted code. Hub/admin origin separate from Platform; user confirmation + session token required.
+
+## Game data/event pilot
+World Node Editor is authoring; Viewer observes a deployed Runtime. Simulation Lab runs WorldGraph on isolated initial state using same logic, explicit seed/time, 1–24 ticks and max 16 injected events. A/B can use different edited graphs/inputs; digest verifies deterministic results, includes full scenario and reported state/ledger. It never opens the live WorldStore. Worker max 12 s, 128 MiB V8 heap; one concurrent run; not load testing or replaying live state. Existing Plugin/Addon DSL remains separately managed by Engine.
+
+## Future work
+Server modules (NPC/economy/narrative/karma), permission enforcement and independent service lifecycle, migrations, component dependency resolver, signatures, module repo backup bundle, data entity schema, durable event journal and throughput metrics all require own design/test gates. No arbitrary backend execution admitted by this frontend pilot. DDS module declarations generated on Hub startup/import/activation/rollback via Bridge without implementation source.

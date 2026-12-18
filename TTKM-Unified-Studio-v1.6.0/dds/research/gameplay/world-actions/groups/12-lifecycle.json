@@ -1,0 +1,50 @@
+{
+  "format": "TTKM.ActionSourceInventory",
+  "version": "0.1.0",
+  "category": "LIFECYCLE",
+  "verifiedWorldActionCountInAudit": 0,
+  "wholeProjectActionCount": null,
+  "labSelectorCount": 0,
+  "otherSourceRefs": 3,
+  "sourceRecords": [
+    {
+      "group": "12",
+      "namespace": "equipment.transfer",
+      "sourceId": "inheritance",
+      "name": "Truyền thừa tài sản",
+      "kind": "DOMAIN_VARIANT",
+      "function": "Kiểu chuyển giao item legacy, không xác thực thủ tục di sản",
+      "actor": "quản trị",
+      "target": "item, người nhận",
+      "dependencies": "WS-18, lifecycle bổ sung",
+      "priority": "P7",
+      "candidateMapping": "estate distribution transition sau quyền/hợp đồng"
+    },
+    {
+      "group": "12",
+      "namespace": "world.client",
+      "sourceId": "join",
+      "name": "Nhập thế",
+      "kind": "SYSTEM_ENTRY",
+      "function": "API player khởi tạo nhân vật mới, actor trước genesis là account/session",
+      "actor": "phiên người chơi",
+      "target": "nhân vật mới",
+      "dependencies": "WS-04,02",
+      "priority": "P1",
+      "candidateMapping": "genesis entry không Character Action của người chưa tồn tại"
+    },
+    {
+      "group": "12",
+      "namespace": "dialogue.navigation",
+      "sourceId": "day",
+      "name": "Sang ngày",
+      "kind": "LAB_CONTROL",
+      "function": "Tick kịch bản, xử lý việc NPC tự bán và hết hạn",
+      "actor": "người chạy Lab",
+      "target": "clock",
+      "dependencies": "WS-03",
+      "priority": "P0",
+      "candidateMapping": "world transition"
+    }
+  ]
+}

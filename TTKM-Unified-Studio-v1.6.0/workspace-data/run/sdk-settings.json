@@ -1,0 +1,11 @@
+{
+  "schema": 2,
+  "server": {
+    "host": "127.0.0.1",
+    "port": 6970
+  },
+  "storage": {
+    "mode": "existing",
+    "root": "C:\\ProgramData\\TTKM"
+  }
+}

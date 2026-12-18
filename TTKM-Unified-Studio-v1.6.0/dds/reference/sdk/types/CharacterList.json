@@ -1,0 +1,8 @@
+{
+  "type": "array",
+  "items": {
+    "$ref": "CharacterState.json"
+  },
+  "minItems": 0,
+  "maxItems": 10000
+}

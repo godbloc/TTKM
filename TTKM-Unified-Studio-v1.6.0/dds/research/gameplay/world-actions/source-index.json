@@ -1,0 +1,195 @@
+{
+  "format": "TTKM.ActionAudit",
+  "version": "0.1.0",
+  "wholeProjectActionCount": null,
+  "verifiedWorldActionRegistryCountInAudit": 0,
+  "sourceReferences": 83,
+  "countsByClassification": {
+    "LAB_SELECTABLE": 38,
+    "DOMAIN_OP": 8,
+    "MIXED_EFFECT": 8,
+    "LAB_CONTROL": 9,
+    "INTERACTION_LABEL": 8,
+    "DOMAIN_VARIANT": 3,
+    "ADMIN_OR_SYSTEM": 5,
+    "EVENT_STIMULUS": 1,
+    "OUTCOME_EFFECT": 2,
+    "SYSTEM_ENTRY": 1
+  },
+  "sources": {
+    "dialogue": {
+      "file": "engine/data/dialogue/intents.json",
+      "sha256": "1f3c54eb25fd908436411b49bee728ebf0d59d2989ff45d203b554b3caf096cf",
+      "selector": "root keys",
+      "count": 24,
+      "ids": [
+        "ung",
+        "tri",
+        "hanh",
+        "dich",
+        "van",
+        "cong",
+        "uy",
+        "xa",
+        "origin",
+        "status",
+        "why",
+        "meet",
+        "past",
+        "next",
+        "pay",
+        "credit",
+        "repay",
+        "share",
+        "ask",
+        "intro",
+        "betray",
+        "silent",
+        "reflect",
+        "recall"
+      ],
+      "notes": "Nhãn/ID dữ liệu gốc, hành vi chỉ ở Lab."
+    },
+    "karma": {
+      "file": "engine/data/karma/rules.json",
+      "sha256": "b652993771b16576aaeb4d389505bd48706fd7b3911b006edfd8366f848c60c4",
+      "selector": "actions",
+      "count": 8,
+      "ids": [
+        "Gặp gỡ",
+        "Kết giao",
+        "Giao dịch",
+        "Báo ân",
+        "Giữ lời",
+        "Đoàn tụ",
+        "Truyền thừa",
+        "Chung vận mệnh"
+      ],
+      "notes": "Nhãn/ID dữ liệu gốc, hành vi chỉ ở Lab."
+    },
+    "spirit": {
+      "file": "engine/packages/engine/algorithms/spirit-shift-module.js",
+      "sha256": "e33cb1d74c136beaefd37c01809179a28727eb5890b5cc7fd5b272da82845283",
+      "selector": "ACTION_COEFFICIENTS[].actionId + đối chiếu SDK enum",
+      "count": 10,
+      "ids": [
+        "KILL_TARGET",
+        "BREAK_GUARD",
+        "ACTIVATE_SAT_YI",
+        "ENDURE_PRESSURE",
+        "AID_AND_KEEP_WORD",
+        "STEALTH_AND_EXPLOIT_GAP",
+        "FLIP_DEAL_OR_DECOY",
+        "DECODE_RULE_OR_CLARIFY",
+        "OUTBURST_UNDER_SURROUND",
+        "SETTLE_GRUDGE_TARGET"
+      ],
+      "notes": "Pure candidate effects; SDK state input, không target live."
+    },
+    "asset": {
+      "file": "engine/app/core/assets/population.cjs",
+      "sha256": "941fdf2ac5d1d1e78696f4153fd23430938e45691d53213bfd62a5b5cb2bef42",
+      "selector": "operation/case literals, đối chiếu app/features.md",
+      "count": 8,
+      "ids": [
+        "CONSUME",
+        "DESTROY",
+        "DROP",
+        "IDENTITY_DESTROY",
+        "IDENTITY_MOVE",
+        "MOVE",
+        "PRODUCE",
+        "UNSEAL"
+      ],
+      "notes": "Legacy operations; không phải World Action Registry."
+    },
+    "economy": {
+      "file": "engine/app/core/assets/economy.cjs",
+      "sha256": "608b9d9f7169021f9615556f1caba1997666849ce13993fa010ee1aff09f9225",
+      "selector": "operation/case literals, đối chiếu app/features.md",
+      "count": 6,
+      "ids": [
+        "APPRAISE",
+        "BUY",
+        "OPEN",
+        "REWARD",
+        "SELL",
+        "SERVICE"
+      ],
+      "notes": "Legacy operations; không phải World Action Registry."
+    },
+    "equipment": {
+      "file": "engine/app/core/equipment.cjs",
+      "sha256": "a3f91ccfe2aef15e1741c83117b020b3bf0a24638b8a485cc50218feeae9c10a",
+      "selector": "operation/case literals, đối chiếu app/features.md",
+      "count": 13,
+      "ids": [
+        "ADD_STOCK",
+        "ASSET",
+        "CANCEL_STOCK",
+        "CARRY",
+        "CREATE",
+        "EQUIP",
+        "FORGE",
+        "REFINE",
+        "RESET_BATTLE",
+        "STEP",
+        "STORE",
+        "UNEQUIP",
+        "WALLET"
+      ],
+      "notes": "Legacy operations; không phải World Action Registry."
+    },
+    "equipment.step": {
+      "file": "engine/app/core/equipment.cjs",
+      "sha256": "a3f91ccfe2aef15e1741c83117b020b3bf0a24638b8a485cc50218feeae9c10a",
+      "selector": "tick(s,action) selectors",
+      "count": 5,
+      "ids": [
+        "HURT",
+        "INTERNAL",
+        "PHYSICAL",
+        "RECOVER",
+        "TRAIN"
+      ],
+      "notes": "HURT là stimulus; STEP wrapper không đếm."
+    },
+    "equipment.transfer": {
+      "file": "engine/app/core/equipment.cjs",
+      "sha256": "a3f91ccfe2aef15e1741c83117b020b3bf0a24638b8a485cc50218feeae9c10a",
+      "selector": "transfer kind",
+      "count": 3,
+      "ids": [
+        "gift",
+        "sale",
+        "inheritance"
+      ],
+      "notes": "Operation variants only."
+    },
+    "dialogue.navigation": {
+      "file": "engine/app/features.md",
+      "sha256": "3df763971a206cb0b1dd413be2596e0c51b2f15749edf1574310ded7db90106b",
+      "selector": "documented navigation/clock controls",
+      "count": 5,
+      "ids": [
+        "go:an",
+        "go:shop",
+        "go:lan",
+        "go:guest",
+        "day"
+      ],
+      "notes": "Controls only."
+    },
+    "world.client": {
+      "file": "engine/../world-runtime/server.cjs",
+      "sha256": "b7d9a6185b654d38d4317f7036791f49d98d7fb3ebe857123915a0174863dac8",
+      "selector": "POST /api/client/join",
+      "count": 1,
+      "ids": [
+        "join"
+      ],
+      "notes": "System ingress, not actor action."
+    }
+  },
+  "sdkCatalogHash": "add5bf124557eca23b0b3e5ac4c1912ad3a1f0843376311fcd99185476f43940"
+}

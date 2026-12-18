@@ -1,0 +1,127 @@
+{
+  "format": "TTKM.dds.registry",
+  "schemaVersion": "2.0.0",
+  "id": "dds.registry.research",
+  "title": "Pre-design Research",
+  "summary": "Nghiên cứu trước khi thiết kế và viết code.",
+  "children": [
+    {
+      "id": "dds.registry.research.gameplay",
+      "title": "Gameplay Research",
+      "path": "gameplay/registry.json",
+      "summary": ""
+    }
+  ],
+  "entries": [
+    {
+      "id": "dds.research.build-bridge",
+      "title": "DDS Build Bridge — Pre-design Research",
+      "kind": "research",
+      "summary": "Vấn đề: SDK thay đổi làm tài liệu dễ lỗi thời; không nên tái đọc thân hàm hoặc ghi đè tri thức nghiên cứu.",
+      "path": "dds-build-bridge.md",
+      "revision": 1,
+      "documentationStatus": "draft",
+      "implementationStatus": "experimental",
+      "references": [
+        {
+          "id": "dds.standard.lifecycle",
+          "relation": "requires"
+        },
+        {
+          "id": "dds.arch.overview",
+          "relation": "requires"
+        }
+      ],
+      "provenance": "DDS Build Bridge 1.0 — design and implementation; no engine runtime verification",
+      "sha256": "03d779a65a663c820d1d2a1734d55dd85f16aad3d75b69697d14259f92cc91d9"
+    },
+    {
+      "id": "dds.research.extensions",
+      "title": "Pre-design Research — Engine/SDK extensions",
+      "kind": "research",
+      "summary": "Pre-design Research — Engine/SDK extensions",
+      "path": "extension-architecture.md",
+      "revision": 1,
+      "documentationStatus": "draft",
+      "implementationStatus": "experimental",
+      "references": [
+        {
+          "id": "dds.standard.lifecycle",
+          "relation": "requires"
+        },
+        {
+          "id": "dds.arch.overview",
+          "relation": "requires"
+        }
+      ],
+      "provenance": "Unified Studio 1.1 extension technical pilot; pending user review",
+      "sha256": "033088ce7300f302e17ee6c81bc9738bb032970631fed5dca7106d43936f85d8"
+    },
+    {
+      "id": "dds.research.world-event",
+      "title": "Pre-design Research — World Event Engine",
+      "kind": "research",
+      "summary": "Pre-design Research — World Event Engine",
+      "path": "world-event-engine.md",
+      "revision": 1,
+      "documentationStatus": "draft",
+      "implementationStatus": "experimental",
+      "references": [
+        {
+          "id": "dds.research.extensions",
+          "relation": "requires"
+        },
+        {
+          "id": "dds.standard.lifecycle",
+          "relation": "requires"
+        }
+      ],
+      "provenance": "Unified Studio 1.2 world event prototype; user direction and technical design; review pending",
+      "sha256": "b88946cd85d8b34666adbce46a181db77d18f0c107ac04cf026ef908bd9b1bed"
+    },
+    {
+      "id": "dds.research.admin-storage",
+      "title": "Admin & Data Portability — Pre-design Research",
+      "kind": "research",
+      "summary": "Server data path and portable snapshots; tradeoffs and recovery",
+      "path": "admin-data-portability.md",
+      "revision": 2,
+      "documentationStatus": "review",
+      "implementationStatus": "experimental",
+      "references": [
+        {
+          "id": "dds.standard.lifecycle",
+          "relation": "requires"
+        }
+      ],
+      "provenance": "Unified Studio 1.4.1 — OS-managed lifetime writer leases; local Linux verification; review pending",
+      "sha256": "c30d7480119c0efbb228e587240db344217997007546240d18e08b554930a0d5"
+    },
+    {
+      "id": "dds.research.publisher",
+      "title": "Publisher & Event-driven Platform — Research",
+      "kind": "research",
+      "summary": "Versioned modules, deterministic scenario lab and runtime data ownership.",
+      "path": "module-publisher.md",
+      "revision": 1,
+      "documentationStatus": "review",
+      "implementationStatus": "experimental",
+      "references": [],
+      "provenance": "TTKM 1.5.0 pilot; user-directed modular Publisher; review pending",
+      "sha256": "204ed319ee972a67e1f27cf07bd0856d3f2b269f1147fde89c867360bef188d3"
+    },
+    {
+      "id": "dds.research.world-runtime-service",
+      "title": "World Runtime Service — Pre-design Research",
+      "kind": "research",
+      "summary": "Independent World service, world design commits, durable runtime and entry.",
+      "path": "world-runtime-service.md",
+      "revision": 1,
+      "documentationStatus": "review",
+      "implementationStatus": "experimental",
+      "references": [],
+      "provenance": "Unified Studio 1.6.0; local implementation/test; review pending",
+      "sha256": "7e852d29d2f9ddb21fe2b7d161d48ae87545c2b72d03e767cd978b4d131a4706"
+    }
+  ]
+}

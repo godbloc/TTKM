@@ -1,0 +1,192 @@
+{
+  "format": "TTKM.dds.registry",
+  "schemaVersion": "2.0.0",
+  "id": "dds.registry.research.gameplay.world-actions",
+  "title": "World Action System — Thiên Duyên Diễn Hóa",
+  "summary": "Pre-design research, phân tách tài liệu và dữ liệu khai báo",
+  "children": [
+    {
+      "id": "dds.registry.research.gameplay.world-actions.groups",
+      "title": "12 nhóm — kiểm kê thực tế",
+      "path": "groups/registry.json",
+      "summary": "Pre-design research, phân tách tài liệu và dữ liệu khai báo"
+    },
+    {
+      "id": "dds.registry.research.gameplay.world-actions.schemas",
+      "title": "Action Node — Schemas & Examples",
+      "path": "schemas/registry.json",
+      "summary": "Pre-design research, phân tách tài liệu và dữ liệu khai báo"
+    }
+  ],
+  "entries": [
+    {
+      "id": "dds.research.world-actions.ability-index-md",
+      "title": "Ability Index — dữ liệu đã kiểm tra, không phải Action",
+      "kind": "research",
+      "summary": "Character Action System — pre-design, không phải runtime đã triển khai",
+      "path": "ability-index.md",
+      "revision": 1,
+      "documentationStatus": "draft",
+      "implementationStatus": "planned",
+      "references": [
+        {
+          "id": "dds.research.world-actions.architecture-md",
+          "relation": "related"
+        }
+      ],
+      "provenance": "TTKM World Action Research v0.1.0; xem audit-sources.md",
+      "sha256": "93467e2ce838b9651e2d1fd45d21568f4a68af19d687d6f37923689ac0d8460a"
+    },
+    {
+      "id": "dds.research.world-actions.ai-decision-md",
+      "title": "ACTION & AI DECISION — bộ quyết định giới hạn trong thế giới",
+      "kind": "research",
+      "summary": "Character Action System — pre-design, không phải runtime đã triển khai",
+      "path": "ai-decision.md",
+      "revision": 1,
+      "documentationStatus": "draft",
+      "implementationStatus": "planned",
+      "references": [
+        {
+          "id": "dds.research.world-actions.architecture-md",
+          "relation": "related"
+        }
+      ],
+      "provenance": "TTKM World Action Research v0.1.0; xem audit-sources.md",
+      "sha256": "cbc20a9bf8cebc42059f0593666e7ddc2c3295c50968c9cfedfaa1027dc83640"
+    },
+    {
+      "id": "dds.research.world-actions.architecture-md",
+      "title": "CHARACTER ACTION SYSTEM — kiến trúc và bản chất",
+      "kind": "research",
+      "summary": "Character Action System — pre-design, không phải runtime đã triển khai",
+      "path": "architecture.md",
+      "revision": 1,
+      "documentationStatus": "draft",
+      "implementationStatus": "planned",
+      "references": [],
+      "provenance": "TTKM World Action Research v0.1.0; xem audit-sources.md",
+      "sha256": "4e3580bd340cf5b47a818ab466555bb78b504031bc498dfc434d249cb7b43af5"
+    },
+    {
+      "id": "dds.research.world-actions.audit-sources-md",
+      "title": "Nguồn kiểm kê và quy tắc đếm",
+      "kind": "research",
+      "summary": "Character Action System — pre-design, không phải runtime đã triển khai",
+      "path": "audit-sources.md",
+      "revision": 1,
+      "documentationStatus": "draft",
+      "implementationStatus": "planned",
+      "references": [],
+      "provenance": "TTKM World Action Research v0.1.0; xem audit-sources.md",
+      "sha256": "0e65943d048972256ffab5ddadfd8e0911bf3a0e742a40806e87b1e5e5be2dce"
+    },
+    {
+      "id": "dds.research.world-actions.data-contract-md",
+      "title": "Hợp đồng khai báo Action Node — v0.1.0 (research)",
+      "kind": "research",
+      "summary": "Character Action System — pre-design, không phải runtime đã triển khai",
+      "path": "data-contract.md",
+      "revision": 1,
+      "documentationStatus": "draft",
+      "implementationStatus": "planned",
+      "references": [
+        {
+          "id": "dds.research.world-actions.architecture-md",
+          "relation": "related"
+        }
+      ],
+      "provenance": "TTKM World Action Research v0.1.0; xem audit-sources.md",
+      "sha256": "794a998f5e0d4a9b255565f2b0c47d617ea4a6d57f12f4c3d5eebe1ac201b2a3"
+    },
+    {
+      "id": "dds.research.world-actions.implementation-roadmap-md",
+      "title": "Trình tự phát triển theo cổng chất lượng — Action Kernel",
+      "kind": "research",
+      "summary": "Character Action System — pre-design, không phải runtime đã triển khai",
+      "path": "implementation-roadmap.md",
+      "revision": 1,
+      "documentationStatus": "draft",
+      "implementationStatus": "planned",
+      "references": [
+        {
+          "id": "dds.research.world-actions.architecture-md",
+          "relation": "related"
+        }
+      ],
+      "provenance": "TTKM World Action Research v0.1.0; xem audit-sources.md",
+      "sha256": "edcb0f211c0d3abce35fcb137bd555b5412fccf09de00413e6603f81cff197ec"
+    },
+    {
+      "id": "dds.research.world-actions.inventory-summary-md",
+      "title": "Kết quả kiểm kê Character Action — phạm vi có bằng chứng",
+      "kind": "research",
+      "summary": "Character Action System — pre-design, không phải runtime đã triển khai",
+      "path": "inventory-summary.md",
+      "revision": 1,
+      "documentationStatus": "draft",
+      "implementationStatus": "planned",
+      "references": [
+        {
+          "id": "dds.research.world-actions.architecture-md",
+          "relation": "related"
+        },
+        {
+          "id": "dds.research.world-actions.audit-sources-md",
+          "relation": "related"
+        }
+      ],
+      "provenance": "TTKM World Action Research v0.1.0; xem audit-sources.md",
+      "sha256": "3d3fcbd429f95c3e416e521f3a59cf19cd3468c0f4e90f9320854a17c6e317d0"
+    },
+    {
+      "id": "dds.research.world-actions.preconditions-md",
+      "title": "ACTION PRECONDITION SYSTEM — gates và quyền thực thi",
+      "kind": "research",
+      "summary": "Character Action System — pre-design, không phải runtime đã triển khai",
+      "path": "preconditions.md",
+      "revision": 1,
+      "documentationStatus": "draft",
+      "implementationStatus": "planned",
+      "references": [
+        {
+          "id": "dds.research.world-actions.architecture-md",
+          "relation": "related"
+        }
+      ],
+      "provenance": "TTKM World Action Research v0.1.0; xem audit-sources.md",
+      "sha256": "e436c89099f2373028984a8115880ebbbd70899b7492f1284a452e9b723d354d"
+    },
+    {
+      "id": "dds.research.world-actions.schema-validation-md",
+      "title": "Kiểm tra JSON Schema minh họa",
+      "kind": "research",
+      "summary": "Character Action System — pre-design, không phải runtime đã triển khai",
+      "path": "schema-validation.md",
+      "revision": 1,
+      "documentationStatus": "draft",
+      "implementationStatus": "planned",
+      "references": [
+        {
+          "id": "dds.research.world-actions.architecture-md",
+          "relation": "related"
+        }
+      ],
+      "provenance": "TTKM World Action Research v0.1.0; xem audit-sources.md",
+      "sha256": "c01596384e68269b2b58495675f9278bbd61389ba86a78fea955aa7d74c7166e"
+    },
+    {
+      "id": "dds.research.world-actions.source-index-json",
+      "title": "source-index.json",
+      "kind": "research",
+      "summary": "Character Action System — pre-design, không phải runtime đã triển khai",
+      "path": "source-index.json",
+      "revision": 1,
+      "documentationStatus": "draft",
+      "implementationStatus": "planned",
+      "references": [],
+      "provenance": "TTKM World Action Research v0.1.0; xem audit-sources.md",
+      "sha256": "39c3256381d4374fd2080788251ceb68f7c7a26ce42a255e6b5d434b8a92326e"
+    }
+  ]
+}

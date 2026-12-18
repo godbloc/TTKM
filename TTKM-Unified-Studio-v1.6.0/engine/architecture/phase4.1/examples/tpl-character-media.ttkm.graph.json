@@ -1,0 +1,122 @@
+{
+  "format": "TTKM.platform.graph",
+  "graphVersion": 1,
+  "id": "tpl-character-media",
+  "name": "Nhân vật + media",
+  "catalogHash": "add5bf124557eca23b0b3e5ac4c1912ad3a1f0843376311fcd99185476f43940",
+  "context": {
+    "now": "0620-01-01T00:00:00.000Z",
+    "seed": 17,
+    "id": "game-character"
+  },
+  "nodes": [
+    {
+      "id": "create",
+      "kind": "sdk",
+      "functionId": "ttkm.character.create",
+      "functionVersion": 1,
+      "x": 40,
+      "y": 220,
+      "inputs": {
+        "input": {
+          "name": "Lý An",
+          "birthDate": "0600-01-01",
+          "gender": "nu"
+        }
+      }
+    },
+    {
+      "id": "profile",
+      "kind": "game",
+      "templateId": "game.character.profile",
+      "templateVersion": 1,
+      "x": 375,
+      "y": 220,
+      "inputs": {
+        "biography": "",
+        "displayName": ""
+      }
+    },
+    {
+      "id": "asset",
+      "kind": "game",
+      "templateId": "game.media.asset",
+      "templateVersion": 1,
+      "x": 40,
+      "y": -110,
+      "inputs": {}
+    },
+    {
+      "id": "link",
+      "kind": "game",
+      "templateId": "game.media.link",
+      "templateVersion": 1,
+      "x": 375,
+      "y": -110,
+      "inputs": {
+        "role": "portrait",
+        "label": "Ảnh nhân vật"
+      }
+    },
+    {
+      "id": "output",
+      "kind": "output",
+      "name": "character",
+      "typeId": "ttkm.type.GameCharacter",
+      "x": 715,
+      "y": 220
+    }
+  ],
+  "edges": [
+    {
+      "from": {
+        "node": "create",
+        "port": "state"
+      },
+      "to": {
+        "node": "profile",
+        "port": "state"
+      }
+    },
+    {
+      "from": {
+        "node": "asset",
+        "port": "asset"
+      },
+      "to": {
+        "node": "profile",
+        "port": "avatar"
+      }
+    },
+    {
+      "from": {
+        "node": "asset",
+        "port": "asset"
+      },
+      "to": {
+        "node": "link",
+        "port": "asset"
+      }
+    },
+    {
+      "from": {
+        "node": "link",
+        "port": "media"
+      },
+      "to": {
+        "node": "profile",
+        "port": "media"
+      }
+    },
+    {
+      "from": {
+        "node": "profile",
+        "port": "character"
+      },
+      "to": {
+        "node": "output",
+        "port": "value"
+      }
+    }
+  ]
+}

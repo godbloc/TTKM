@@ -1,0 +1,67 @@
+{
+  "format": "TTKM.ExtensionPackage",
+  "manifest": {
+    "id": "ext.world.market",
+    "kind": "plugin",
+    "title": "Market Pressure (Demo)",
+    "description": "Prototype economic pressure calculation; not approved gameplay.",
+    "dependencies": [],
+    "extensionApi": "1.0.0",
+    "engineVersion": "7.0.0-alpha.2.2",
+    "sdkVersion": "2.0.0-alpha.3",
+    "version": "1.0.0"
+  },
+  "functions": [
+    {
+      "id": "pressure",
+      "title": "Market pressure",
+      "description": "Normalized demand relative to supply; bounded 0\u20132. Prototype only.",
+      "inputs": {
+        "supply": {
+          "type": "number",
+          "min": 0,
+          "max": 1000000
+        },
+        "demand": {
+          "type": "number",
+          "min": 0,
+          "max": 1000000
+        }
+      },
+      "outputs": {
+        "pressure": {
+          "type": "number",
+          "min": 0,
+          "max": 2
+        }
+      },
+      "expressions": {
+        "pressure": {
+          "op": "clamp",
+          "args": [
+            {
+              "op": "div",
+              "args": [
+                {
+                  "input": "demand"
+                },
+                {
+                  "op": "max",
+                  "args": [
+                    {
+                      "input": "supply"
+                    },
+                    1
+                  ]
+                }
+              ]
+            },
+            0,
+            2
+          ]
+        }
+      }
+    }
+  ],
+  "rules": []
+}

@@ -1,0 +1,812 @@
+{
+  "format": "TTKM.TBHX",
+  "schemaVersion": 2,
+  "extensionApi": "1.1",
+  "manifest": {
+    "id": "ttkm.example.library",
+    "version": "1.0.0",
+    "name": "Diệu Dụng Registry — mẫu đa Event"
+  },
+  "effects": [
+    {
+      "id": "HD_AMPLIFY_DAMAGE",
+      "name": "Bộc Kình",
+      "description": "Mẫu công năng nguyên tử, chưa Định Ấn.",
+      "targets": [
+        "WEAPON",
+        "SKILL"
+      ],
+      "lines": [
+        {
+          "id": "L1",
+          "event": "PRE_DAMAGE",
+          "operation": {
+            "type": "AMPLIFY_DAMAGE",
+            "ratio": 0.05
+          },
+          "probability": 0.25,
+          "cooldown": 0,
+          "hpBelow": 1
+        }
+      ],
+      "operations": [
+        {
+          "type": "AMPLIFY_DAMAGE",
+          "ratio": 0.05
+        }
+      ]
+    },
+    {
+      "id": "HD_REDUCE_DAMAGE",
+      "name": "Hóa Kình",
+      "description": "Mẫu công năng nguyên tử, chưa Định Ấn.",
+      "targets": [
+        "WEAPON"
+      ],
+      "lines": [
+        {
+          "id": "L1",
+          "event": "PRE_DAMAGE",
+          "operation": {
+            "type": "REDUCE_DAMAGE",
+            "ratio": 0.05
+          },
+          "probability": 0.25,
+          "cooldown": 0,
+          "hpBelow": 1
+        }
+      ],
+      "operations": [
+        {
+          "type": "REDUCE_DAMAGE",
+          "ratio": 0.05
+        }
+      ]
+    },
+    {
+      "id": "HD_RESTORE_HP",
+      "name": "Huyết Khí",
+      "description": "Mẫu công năng nguyên tử, chưa Định Ấn.",
+      "targets": [
+        "WEAPON",
+        "SKILL"
+      ],
+      "lines": [
+        {
+          "id": "L1",
+          "event": "POST_DAMAGE",
+          "operation": {
+            "type": "RESTORE_HP",
+            "ratio": 0.05
+          },
+          "probability": 0.25,
+          "cooldown": 0,
+          "hpBelow": 1
+        }
+      ],
+      "operations": [
+        {
+          "type": "RESTORE_HP",
+          "ratio": 0.05
+        }
+      ]
+    },
+    {
+      "id": "HD_RESTORE_MP",
+      "name": "Quy Nguyên",
+      "description": "Mẫu công năng nguyên tử, chưa Định Ấn.",
+      "targets": [
+        "WEAPON",
+        "SKILL"
+      ],
+      "lines": [
+        {
+          "id": "L1",
+          "event": "POST_DAMAGE",
+          "operation": {
+            "type": "RESTORE_MP",
+            "ratio": 0.05
+          },
+          "probability": 0.25,
+          "cooldown": 0,
+          "hpBelow": 1
+        }
+      ],
+      "operations": [
+        {
+          "type": "RESTORE_MP",
+          "ratio": 0.05
+        }
+      ]
+    },
+    {
+      "id": "HD_RESTORE_SP",
+      "name": "Hồi Tức",
+      "description": "Mẫu công năng nguyên tử, chưa Định Ấn.",
+      "targets": [
+        "WEAPON",
+        "SKILL"
+      ],
+      "lines": [
+        {
+          "id": "L1",
+          "event": "POST_DAMAGE",
+          "operation": {
+            "type": "RESTORE_SP",
+            "ratio": 0.05
+          },
+          "probability": 0.25,
+          "cooldown": 0,
+          "hpBelow": 1
+        }
+      ],
+      "operations": [
+        {
+          "type": "RESTORE_SP",
+          "ratio": 0.05
+        }
+      ]
+    },
+    {
+      "id": "HD_STAT_HP",
+      "name": "Sinh Lực",
+      "description": "Mẫu công năng nguyên tử, chưa Định Ấn.",
+      "targets": [
+        "WEAPON"
+      ],
+      "lines": [
+        {
+          "id": "L1",
+          "event": "CONFIGURE",
+          "operation": {
+            "type": "STAT_HP",
+            "ratio": 0.05
+          },
+          "probability": 1,
+          "cooldown": 0,
+          "hpBelow": 1
+        }
+      ],
+      "operations": [
+        {
+          "type": "STAT_HP",
+          "ratio": 0.05
+        }
+      ]
+    },
+    {
+      "id": "HD_STAT_MP",
+      "name": "Nội Lực",
+      "description": "Mẫu công năng nguyên tử, chưa Định Ấn.",
+      "targets": [
+        "WEAPON"
+      ],
+      "lines": [
+        {
+          "id": "L1",
+          "event": "CONFIGURE",
+          "operation": {
+            "type": "STAT_MP",
+            "ratio": 0.05
+          },
+          "probability": 1,
+          "cooldown": 0,
+          "hpBelow": 1
+        }
+      ],
+      "operations": [
+        {
+          "type": "STAT_MP",
+          "ratio": 0.05
+        }
+      ]
+    },
+    {
+      "id": "HD_STAT_STAMINA",
+      "name": "Thể Lực",
+      "description": "Mẫu công năng nguyên tử, chưa Định Ấn.",
+      "targets": [
+        "WEAPON"
+      ],
+      "lines": [
+        {
+          "id": "L1",
+          "event": "CONFIGURE",
+          "operation": {
+            "type": "STAT_STAMINA",
+            "ratio": 0.05
+          },
+          "probability": 1,
+          "cooldown": 0,
+          "hpBelow": 1
+        }
+      ],
+      "operations": [
+        {
+          "type": "STAT_STAMINA",
+          "ratio": 0.05
+        }
+      ]
+    },
+    {
+      "id": "HD_STAT_ATK",
+      "name": "Trọng Kình",
+      "description": "Mẫu công năng nguyên tử, chưa Định Ấn.",
+      "targets": [
+        "WEAPON"
+      ],
+      "lines": [
+        {
+          "id": "L1",
+          "event": "CONFIGURE",
+          "operation": {
+            "type": "STAT_ATK",
+            "ratio": 0.05
+          },
+          "probability": 1,
+          "cooldown": 0,
+          "hpBelow": 1
+        }
+      ],
+      "operations": [
+        {
+          "type": "STAT_ATK",
+          "ratio": 0.05
+        }
+      ]
+    },
+    {
+      "id": "HD_STAT_CRIT",
+      "name": "Kiếm Tâm",
+      "description": "Mẫu công năng nguyên tử, chưa Định Ấn.",
+      "targets": [
+        "WEAPON"
+      ],
+      "lines": [
+        {
+          "id": "L1",
+          "event": "CONFIGURE",
+          "operation": {
+            "type": "STAT_CRIT",
+            "ratio": 0.05
+          },
+          "probability": 1,
+          "cooldown": 0,
+          "hpBelow": 1
+        }
+      ],
+      "operations": [
+        {
+          "type": "STAT_CRIT",
+          "ratio": 0.05
+        }
+      ]
+    },
+    {
+      "id": "HD_STAT_AVOID",
+      "name": "Khinh Thân",
+      "description": "Mẫu công năng nguyên tử, chưa Định Ấn.",
+      "targets": [
+        "WEAPON"
+      ],
+      "lines": [
+        {
+          "id": "L1",
+          "event": "CONFIGURE",
+          "operation": {
+            "type": "STAT_AVOID",
+            "ratio": 0.05
+          },
+          "probability": 1,
+          "cooldown": 0,
+          "hpBelow": 1
+        }
+      ],
+      "operations": [
+        {
+          "type": "STAT_AVOID",
+          "ratio": 0.05
+        }
+      ]
+    },
+    {
+      "id": "HD_STAT_BLOCK",
+      "name": "Hộ Thể",
+      "description": "Mẫu công năng nguyên tử, chưa Định Ấn.",
+      "targets": [
+        "WEAPON"
+      ],
+      "lines": [
+        {
+          "id": "L1",
+          "event": "CONFIGURE",
+          "operation": {
+            "type": "STAT_BLOCK",
+            "ratio": 0.05
+          },
+          "probability": 1,
+          "cooldown": 0,
+          "hpBelow": 1
+        }
+      ],
+      "operations": [
+        {
+          "type": "STAT_BLOCK",
+          "ratio": 0.05
+        }
+      ]
+    },
+    {
+      "id": "HD_SKILL_POWER",
+      "name": "Minh Kình",
+      "description": "Mẫu công năng nguyên tử, chưa Định Ấn.",
+      "targets": [
+        "WEAPON",
+        "SKILL"
+      ],
+      "lines": [
+        {
+          "id": "L1",
+          "event": "CONFIGURE",
+          "operation": {
+            "type": "SKILL_POWER",
+            "ratio": 0.05
+          },
+          "probability": 1,
+          "cooldown": 0,
+          "hpBelow": 1
+        }
+      ],
+      "operations": [
+        {
+          "type": "SKILL_POWER",
+          "ratio": 0.05
+        }
+      ]
+    },
+    {
+      "id": "HD_SKILL_ACCURACY",
+      "name": "Chính Xác",
+      "description": "Mẫu công năng nguyên tử, chưa Định Ấn.",
+      "targets": [
+        "WEAPON",
+        "SKILL"
+      ],
+      "lines": [
+        {
+          "id": "L1",
+          "event": "CONFIGURE",
+          "operation": {
+            "type": "SKILL_ACCURACY",
+            "ratio": 0.05
+          },
+          "probability": 1,
+          "cooldown": 0,
+          "hpBelow": 1
+        }
+      ],
+      "operations": [
+        {
+          "type": "SKILL_ACCURACY",
+          "ratio": 0.05
+        }
+      ]
+    },
+    {
+      "id": "HD_SKILL_CRITICAL",
+      "name": "Bạo Kích",
+      "description": "Mẫu công năng nguyên tử, chưa Định Ấn.",
+      "targets": [
+        "WEAPON",
+        "SKILL"
+      ],
+      "lines": [
+        {
+          "id": "L1",
+          "event": "CONFIGURE",
+          "operation": {
+            "type": "SKILL_CRITICAL",
+            "ratio": 0.05
+          },
+          "probability": 1,
+          "cooldown": 0,
+          "hpBelow": 1
+        }
+      ],
+      "operations": [
+        {
+          "type": "SKILL_CRITICAL",
+          "ratio": 0.05
+        }
+      ]
+    },
+    {
+      "id": "HD_SKILL_MP_COST",
+      "name": "Tiết Khí",
+      "description": "Mẫu công năng nguyên tử, chưa Định Ấn.",
+      "targets": [
+        "WEAPON",
+        "SKILL"
+      ],
+      "lines": [
+        {
+          "id": "L1",
+          "event": "CONFIGURE",
+          "operation": {
+            "type": "SKILL_MP_COST",
+            "ratio": 0.05
+          },
+          "probability": 1,
+          "cooldown": 0,
+          "hpBelow": 1
+        }
+      ],
+      "operations": [
+        {
+          "type": "SKILL_MP_COST",
+          "ratio": 0.05
+        }
+      ]
+    },
+    {
+      "id": "HD_SKILL_SP_COST",
+      "name": "Tiết Lực",
+      "description": "Mẫu công năng nguyên tử, chưa Định Ấn.",
+      "targets": [
+        "WEAPON",
+        "SKILL"
+      ],
+      "lines": [
+        {
+          "id": "L1",
+          "event": "CONFIGURE",
+          "operation": {
+            "type": "SKILL_SP_COST",
+            "ratio": 0.05
+          },
+          "probability": 1,
+          "cooldown": 0,
+          "hpBelow": 1
+        }
+      ],
+      "operations": [
+        {
+          "type": "SKILL_SP_COST",
+          "ratio": 0.05
+        }
+      ]
+    },
+    {
+      "id": "HD_STATUS_STUN",
+      "name": "Choáng",
+      "description": "Mẫu công năng nguyên tử, chưa Định Ấn.",
+      "targets": [
+        "WEAPON",
+        "SKILL"
+      ],
+      "lines": [
+        {
+          "id": "L1",
+          "event": "ON_HIT",
+          "operation": {
+            "type": "APPLY_STATUS",
+            "status": "STUN",
+            "duration": 2,
+            "ratio": 0
+          },
+          "probability": 0.25,
+          "cooldown": 0,
+          "hpBelow": 1
+        }
+      ],
+      "operations": [
+        {
+          "type": "APPLY_STATUS",
+          "status": "STUN",
+          "duration": 2,
+          "ratio": 0
+        }
+      ]
+    },
+    {
+      "id": "HD_STATUS_ROOT",
+      "name": "Định thân",
+      "description": "Mẫu công năng nguyên tử, chưa Định Ấn.",
+      "targets": [
+        "WEAPON",
+        "SKILL"
+      ],
+      "lines": [
+        {
+          "id": "L1",
+          "event": "ON_HIT",
+          "operation": {
+            "type": "APPLY_STATUS",
+            "status": "ROOT",
+            "duration": 2,
+            "ratio": 0
+          },
+          "probability": 0.25,
+          "cooldown": 0,
+          "hpBelow": 1
+        }
+      ],
+      "operations": [
+        {
+          "type": "APPLY_STATUS",
+          "status": "ROOT",
+          "duration": 2,
+          "ratio": 0
+        }
+      ]
+    },
+    {
+      "id": "HD_STATUS_QI_SEAL",
+      "name": "Phong mạch",
+      "description": "Mẫu công năng nguyên tử, chưa Định Ấn.",
+      "targets": [
+        "WEAPON",
+        "SKILL"
+      ],
+      "lines": [
+        {
+          "id": "L1",
+          "event": "ON_HIT",
+          "operation": {
+            "type": "APPLY_STATUS",
+            "status": "QI_SEAL",
+            "duration": 2,
+            "ratio": 0
+          },
+          "probability": 0.25,
+          "cooldown": 0,
+          "hpBelow": 1
+        }
+      ],
+      "operations": [
+        {
+          "type": "APPLY_STATUS",
+          "status": "QI_SEAL",
+          "duration": 2,
+          "ratio": 0
+        }
+      ]
+    },
+    {
+      "id": "HD_STATUS_SILENCE",
+      "name": "Phong chiêu",
+      "description": "Mẫu công năng nguyên tử, chưa Định Ấn.",
+      "targets": [
+        "WEAPON",
+        "SKILL"
+      ],
+      "lines": [
+        {
+          "id": "L1",
+          "event": "ON_HIT",
+          "operation": {
+            "type": "APPLY_STATUS",
+            "status": "SILENCE",
+            "duration": 2,
+            "ratio": 0
+          },
+          "probability": 0.25,
+          "cooldown": 0,
+          "hpBelow": 1
+        }
+      ],
+      "operations": [
+        {
+          "type": "APPLY_STATUS",
+          "status": "SILENCE",
+          "duration": 2,
+          "ratio": 0
+        }
+      ]
+    },
+    {
+      "id": "HD_STATUS_WEAKNESS",
+      "name": "Suy yếu",
+      "description": "Mẫu công năng nguyên tử, chưa Định Ấn.",
+      "targets": [
+        "WEAPON",
+        "SKILL"
+      ],
+      "lines": [
+        {
+          "id": "L1",
+          "event": "ON_HIT",
+          "operation": {
+            "type": "APPLY_STATUS",
+            "status": "WEAKNESS",
+            "duration": 2,
+            "ratio": 0.05
+          },
+          "probability": 0.25,
+          "cooldown": 0,
+          "hpBelow": 1
+        }
+      ],
+      "operations": [
+        {
+          "type": "APPLY_STATUS",
+          "status": "WEAKNESS",
+          "duration": 2,
+          "ratio": 0.05
+        }
+      ]
+    },
+    {
+      "id": "HD_STATUS_POISON",
+      "name": "Trúng độc",
+      "description": "Mẫu công năng nguyên tử, chưa Định Ấn.",
+      "targets": [
+        "WEAPON",
+        "SKILL"
+      ],
+      "lines": [
+        {
+          "id": "L1",
+          "event": "ON_HIT",
+          "operation": {
+            "type": "APPLY_STATUS",
+            "status": "POISON",
+            "duration": 2,
+            "ratio": 0.01
+          },
+          "probability": 0.25,
+          "cooldown": 0,
+          "hpBelow": 1
+        }
+      ],
+      "operations": [
+        {
+          "type": "APPLY_STATUS",
+          "status": "POISON",
+          "duration": 2,
+          "ratio": 0.01
+        }
+      ]
+    },
+    {
+      "id": "HD_STATUS_BLEED",
+      "name": "Xuất huyết",
+      "description": "Mẫu công năng nguyên tử, chưa Định Ấn.",
+      "targets": [
+        "WEAPON",
+        "SKILL"
+      ],
+      "lines": [
+        {
+          "id": "L1",
+          "event": "ON_HIT",
+          "operation": {
+            "type": "APPLY_STATUS",
+            "status": "BLEED",
+            "duration": 2,
+            "ratio": 0.01
+          },
+          "probability": 0.25,
+          "cooldown": 0,
+          "hpBelow": 1
+        }
+      ],
+      "operations": [
+        {
+          "type": "APPLY_STATUS",
+          "status": "BLEED",
+          "duration": 2,
+          "ratio": 0.01
+        }
+      ]
+    },
+    {
+      "id": "HD_STATUS_BURN",
+      "name": "Thiêu đốt",
+      "description": "Mẫu công năng nguyên tử, chưa Định Ấn.",
+      "targets": [
+        "WEAPON",
+        "SKILL"
+      ],
+      "lines": [
+        {
+          "id": "L1",
+          "event": "ON_HIT",
+          "operation": {
+            "type": "APPLY_STATUS",
+            "status": "BURN",
+            "duration": 2,
+            "ratio": 0.01
+          },
+          "probability": 0.25,
+          "cooldown": 0,
+          "hpBelow": 1
+        }
+      ],
+      "operations": [
+        {
+          "type": "APPLY_STATUS",
+          "status": "BURN",
+          "duration": 2,
+          "ratio": 0.01
+        }
+      ]
+    },
+    {
+      "id": "HD_HUYET_KINH",
+      "name": "Huyết Kình",
+      "description": "Mẫu đa Event: tăng ATK, bộc phát, hấp thu HP và xuất huyết.",
+      "targets": [
+        "WEAPON"
+      ],
+      "lines": [
+        {
+          "id": "L1",
+          "event": "CONFIGURE",
+          "operation": {
+            "type": "STAT_ATK",
+            "ratio": 0.05
+          },
+          "probability": 1,
+          "cooldown": 0,
+          "hpBelow": 1
+        },
+        {
+          "id": "L2",
+          "event": "PRE_DAMAGE",
+          "operation": {
+            "type": "AMPLIFY_DAMAGE",
+            "ratio": 0.05
+          },
+          "probability": 0.25,
+          "cooldown": 0,
+          "hpBelow": 1
+        },
+        {
+          "id": "L3",
+          "event": "POST_DAMAGE",
+          "operation": {
+            "type": "RESTORE_HP",
+            "ratio": 0.05
+          },
+          "probability": 0.25,
+          "cooldown": 0,
+          "hpBelow": 1
+        },
+        {
+          "id": "L4",
+          "event": "ON_HIT",
+          "operation": {
+            "type": "APPLY_STATUS",
+            "status": "BLEED",
+            "duration": 2,
+            "ratio": 0.01
+          },
+          "probability": 0.25,
+          "cooldown": 0,
+          "hpBelow": 1
+        }
+      ],
+      "operations": [
+        {
+          "type": "STAT_ATK",
+          "ratio": 0.05
+        },
+        {
+          "type": "AMPLIFY_DAMAGE",
+          "ratio": 0.05
+        },
+        {
+          "type": "RESTORE_HP",
+          "ratio": 0.05
+        },
+        {
+          "type": "APPLY_STATUS",
+          "status": "BLEED",
+          "duration": 2,
+          "ratio": 0.01
+        }
+      ]
+    }
+  ]
+}

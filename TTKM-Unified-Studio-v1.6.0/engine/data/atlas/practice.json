@@ -1,0 +1,82 @@
+{
+  "BINH": {
+    "Thiên Các": {
+      "task": "Hai người cùng giữ sổ trong khi đài không có người trực. Phân công thế nào?",
+      "good": "Đổi một người sang trực đài và hẹn giờ đối chiếu",
+      "bad": "Giữ cả hai trong kho để hoàn tất sổ sớm",
+      "lesson": "Phiên quan sát bị bỏ trống, sổ không còn đối chứng.",
+      "proof": "Lịch trực và biên bản đối chiếu"
+    },
+    "Địa Khố": {
+      "task": "Sổ báo còn bốn suất, hai nhóm mỗi nhóm xin ba. Làm thế nào để phiên sau vẫn hoạt động?",
+      "good": "Hỏi mức tối thiểu của từng nhóm, cân đối phần dự phòng",
+      "bad": "Phát ba suất cho người đến trước và đóng sổ",
+      "lesson": "Nhóm thứ hai không đủ phần cho phiên sau.",
+      "proof": "Bảng phân bổ có dự phòng"
+    }
+  },
+  "THƯƠNG": {
+    "Tàn Cổ Động": {
+      "task": "Đoàn tìm thấy vật có dấu sở hữu cũ. Người dẫn đường và chủ đất đều đòi quyền định giá.",
+      "good": "Tách công tìm kiếm khỏi quyền sở hữu, kiểm lại dấu cũ",
+      "bad": "Bán ngay cho người trả cao nhất rồi chia đôi",
+      "lesson": "Giá bán không giải quyết được quyền của chủ cũ.",
+      "proof": "Biên bản định giá và quyền lưu giữ"
+    },
+    "Địa Khố": {
+      "task": "Phiếu nhập và phiếu gửi cùng ghi một kiện. Có nên cộng cả hai vào tài sản của kho?",
+      "good": "Tách hàng nhận giữ và hàng thuộc kho trước khi tính giá",
+      "bad": "Tính cả hai phiếu để đủ giá trị dự kiến",
+      "lesson": "Một kiện đã bị tính hai lần.",
+      "proof": "Sổ kiểm kê có phân quyền"
+    }
+  },
+  "VĂN": {
+    "Tàn Cổ Động": {
+      "task": "Chữ trên vách mờ đi một nửa. Một người thuộc lòng phần bị mất.",
+      "good": "Để trống chữ mờ, ghi riêng phần phục dựng và nguồn kể",
+      "bad": "Chép lời người kể vào chính văn như chữ trên đá",
+      "lesson": "Lời truyền đã lẫn vào dấu tích gốc.",
+      "proof": "Bản dập có chú thích"
+    },
+    "Địa Khố": {
+      "task": "Hai phiếu có cùng triện nhưng chênh nhau một niên hiệu.",
+      "good": "So thớ giấy, lịch dùng triện và ghi phần còn nghi vấn",
+      "bad": "Chọn phiếu có triện rõ hơn",
+      "lesson": "Độ đậm của mực không chứng minh niên đại.",
+      "proof": "Hồ sơ giám định niên đại"
+    }
+  },
+  "VÕ": {
+    "Thiên Các": {
+      "task": "Tiếng chuông trên đài vọng lại hai lần. Bạn đồng hành lạc nhịp khi luyện tâm.",
+      "good": "Phân biệt âm chính và âm vọng rồi cùng lấy lại nhịp",
+      "bad": "Cố theo cả hai tiếng để khỏi bỏ sót",
+      "lesson": "Hai người càng lúc càng lệch nhịp.",
+      "proof": "Ghi chép về định tâm"
+    },
+    "Tàn Cổ Động": {
+      "task": "Tiếng vọng trong hang khiến người đi cuối không bắt được hiệu lệnh.",
+      "good": "Đổi sang dấu tay, dừng từng chặng để cả nhóm theo kịp",
+      "bad": "Tiếp tục đi theo nhịp nhanh của người dẫn đầu",
+      "lesson": "Người đi cuối mất dấu đoàn.",
+      "proof": "Nhật trình phối hợp thân pháp"
+    }
+  },
+  "HÀNH": {
+    "Thiên Các": {
+      "task": "Vật mốc gần đài bị che lúc trời tối. Làm sao còn xác định được lối về?",
+      "good": "Đối chiếu hai mốc độc lập và thử lại khi đổi ánh sáng",
+      "bad": "Ghi một hướng duy nhất khi còn đủ sáng",
+      "lesson": "Đến chiều đã mất điểm đối chiếu.",
+      "proof": "Bản đồ mốc ngày và đêm"
+    },
+    "Địa Khố": {
+      "task": "Lối ra của kho cũ đã đổi sau khi dựng thêm vách ngăn.",
+      "good": "Khảo sát từng ngã và kiểm lại từ chiều trở về",
+      "bad": "Dùng nguyên bản vẽ trước lần sửa kho",
+      "lesson": "Bản vẽ dẫn vào ngõ cụt.",
+      "proof": "Sơ đồ kiểm chứng hai chiều"
+    }
+  }
+}

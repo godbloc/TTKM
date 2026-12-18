@@ -1,0 +1,50 @@
+{
+  "format": "TTKM.dds.registry",
+  "schemaVersion": "2.0.0",
+  "id": "dds.registry.reference.sdk.functions.celestial",
+  "title": "Celestial Functions",
+  "summary": "",
+  "children": [],
+  "entries": [
+    {
+      "id": "ttkm.celestial.registry",
+      "title": "Danh mục thiên cơ",
+      "kind": "sdk.function",
+      "summary": "Danh mục nhiệm vụ thiên cơ.",
+      "path": "fn-registry.json",
+      "revision": 1,
+      "documentationStatus": "declared",
+      "implementationStatus": "implemented",
+      "references": [
+        {
+          "id": "ttkm.type.Context",
+          "relation": "schema-ref"
+        }
+      ],
+      "provenance": "TTKM-Declarative-Docs-v1.0.zip/sdk-catalog.json; byte-identical với TTKM-Architecture-2.0-Phase4.1.zip/architecture/phase3/TTKM-node-catalog.json.",
+      "sha256": "6e9d0510339922bb614a3cebfdf1db85cfbdd0a5fd244b3c949fb50a1b1178fc"
+    },
+    {
+      "id": "ttkm.celestial.inspect",
+      "title": "Tiến độ thiên cơ",
+      "kind": "sdk.function",
+      "summary": "Kiểm tra điều kiện và tiến độ thiên cơ.",
+      "path": "fn-inspect.json",
+      "revision": 1,
+      "documentationStatus": "declared",
+      "implementationStatus": "implemented",
+      "references": [
+        {
+          "id": "ttkm.type.CharacterState",
+          "relation": "schema-ref"
+        },
+        {
+          "id": "ttkm.type.Context",
+          "relation": "schema-ref"
+        }
+      ],
+      "provenance": "TTKM-Declarative-Docs-v1.0.zip/sdk-catalog.json; byte-identical với TTKM-Architecture-2.0-Phase4.1.zip/architecture/phase3/TTKM-node-catalog.json.",
+      "sha256": "a1e7b03dfa91fc1a40ff40716de1e7f85d2ca5a94e0059d3d5c74399d818b10b"
+    }
+  ]
+}

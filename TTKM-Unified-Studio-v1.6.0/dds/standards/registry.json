@@ -1,0 +1,112 @@
+{
+  "format": "TTKM.dds.registry",
+  "schemaVersion": "2.0.0",
+  "id": "dds.registry.standards",
+  "title": "DDS Standards",
+  "summary": "Chuẩn dữ liệu và truy xuất.",
+  "children": [],
+  "entries": [
+    {
+      "id": "dds.standard.lifecycle",
+      "title": "Research-first Development Lifecycle",
+      "kind": "standard",
+      "summary": "Gate nghiên cứu, duyệt, test, tái định nghĩa và release.",
+      "path": "lifecycle.md",
+      "revision": 1,
+      "documentationStatus": "review",
+      "implementationStatus": "unknown",
+      "references": [
+        {
+          "id": "dds.decision.direction",
+          "relation": "requires"
+        }
+      ],
+      "provenance": "Quy trình RDL đã thảo luận; nguyên tắc research-first do chủ dự án xác lập.",
+      "sha256": "1562068d11f702952516c333138ffc21945b1ac4e6abf16bda46fec890e3c767"
+    },
+    {
+      "id": "dds.standard.registry",
+      "title": "Modular Registry & Reference Contract",
+      "kind": "standard",
+      "summary": "ID, file path, refs, incremental update, versioning.",
+      "path": "registry.md",
+      "revision": 1,
+      "documentationStatus": "review",
+      "implementationStatus": "unknown",
+      "references": [
+        {
+          "id": "dds.standard.lifecycle",
+          "relation": "requires"
+        }
+      ],
+      "provenance": "TTKM DDS v1.0; Phase 4.1 README",
+      "sha256": "5a9dca611136b8729a664b3c3865335f23f413e86e64a54a8cd1bec05947146b"
+    },
+    {
+      "id": "dds.schema.registry",
+      "title": "Registry JSON Schema",
+      "kind": "schema",
+      "summary": "Schema máy đọc của Registry.",
+      "path": "registry.schema.json",
+      "revision": 1,
+      "documentationStatus": "review",
+      "implementationStatus": "unknown",
+      "references": [],
+      "provenance": "DDS 2.0 design",
+      "sha256": "1ef2c73313e512ce4bb9f6860ca82516babf17d30815785e2bef8c6891b55387"
+    },
+    {
+      "id": "dds.schema.lifecycle",
+      "title": "Feature Lifecycle JSON Schema",
+      "kind": "schema",
+      "summary": "Cấu trúc record theo dõi các giai đoạn.",
+      "path": "lifecycle.schema.json",
+      "revision": 1,
+      "documentationStatus": "review",
+      "implementationStatus": "unknown",
+      "references": [
+        {
+          "id": "dds.standard.lifecycle",
+          "relation": "requires"
+        }
+      ],
+      "provenance": "DDS 2.0 design",
+      "sha256": "cb1939e9096aa1ec95aa31f22025199053cf5455b0d524a03ff40870760c2b57"
+    },
+    {
+      "id": "dds.standard.storage-binding",
+      "title": "Storage Binding & Backup Repository",
+      "kind": "standard",
+      "summary": "Portable backup repository, stable storage binding and OS-managed runtime writer leases",
+      "path": "storage-binding.md",
+      "revision": 5,
+      "documentationStatus": "review",
+      "implementationStatus": "implemented",
+      "references": [
+        {
+          "id": "dds.standard.lifecycle",
+          "relation": "requires"
+        },
+        {
+          "id": "dds.research.admin-storage",
+          "relation": "requires"
+        }
+      ],
+      "provenance": "Unified Studio 1.4.1 — OS-managed lifetime writer leases; local Linux verification; review pending",
+      "sha256": "fa50738598850716399c7f7ec10848b09c790a867b5450f391b1418620297f17"
+    },
+    {
+      "id": "dds.standard.publisher",
+      "title": "Publisher Module Contract v1",
+      "kind": "standard",
+      "summary": "Trusted frontend packages; SDK compatibility and activation.",
+      "path": "module-publisher.md",
+      "revision": 1,
+      "documentationStatus": "review",
+      "implementationStatus": "experimental",
+      "references": [],
+      "provenance": "TTKM 1.5.0 pilot; user-directed modular Publisher; review pending",
+      "sha256": "d6df687dc6619c26e94b0e093539a12a7e974b96f8490a0fc1455bba388d2087"
+    }
+  ]
+}

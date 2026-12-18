@@ -1,0 +1,62 @@
+{
+  "format": "TTKM.dds.registry",
+  "schemaVersion": "2.0.0",
+  "id": "dds.registry.publisher.modules",
+  "title": "Publisher Module Registry",
+  "summary": "Installed frontend module declarations; no implementation code.",
+  "children": [],
+  "entries": [
+    {
+      "id": "dds.publisher.module.ttkm.world.building-editor",
+      "title": "World Building Editor",
+      "kind": "module.declaration",
+      "summary": "Installed frontend releases and active selection; API declarations only.",
+      "path": "ttkm.world.building-editor.json",
+      "revision": 1,
+      "documentationStatus": "declared",
+      "implementationStatus": "implemented",
+      "references": [],
+      "provenance": "TTKM Hub Publisher live registry; trusted frontend packages; not gameplay approval.",
+      "sha256": "dc208a50d0272cd398913aca626123517987a605103cd1d913f0983f5ca0cb50"
+    },
+    {
+      "id": "dds.publisher.module.ttkm.world.node-editor",
+      "title": "World Node Editor",
+      "kind": "module.declaration",
+      "summary": "Installed frontend releases and active selection; API declarations only.",
+      "path": "ttkm.world.node-editor.json",
+      "revision": 1,
+      "documentationStatus": "declared",
+      "implementationStatus": "implemented",
+      "references": [],
+      "provenance": "TTKM Hub Publisher live registry; trusted frontend packages; not gameplay approval.",
+      "sha256": "9d90a950965dca214c438430f7178dac7b784ab883a055f1484f5fb9c66f4526"
+    },
+    {
+      "id": "dds.publisher.module.ttkm.world.node-viewer",
+      "title": "World Node Viewer",
+      "kind": "module.declaration",
+      "summary": "Installed frontend releases and active selection; API declarations only.",
+      "path": "ttkm.world.node-viewer.json",
+      "revision": 1,
+      "documentationStatus": "declared",
+      "implementationStatus": "implemented",
+      "references": [],
+      "provenance": "TTKM Hub Publisher live registry; trusted frontend packages; not gameplay approval.",
+      "sha256": "4f4494fb8cb1afb09c81c6f8d4651358692500e020d5d873dd46801c359a72ac"
+    },
+    {
+      "id": "dds.publisher.module.ttkm.world.simulation-lab",
+      "title": "World Data & Event Simulation Lab",
+      "kind": "module.declaration",
+      "summary": "Installed frontend releases and active selection; API declarations only.",
+      "path": "ttkm.world.simulation-lab.json",
+      "revision": 2,
+      "documentationStatus": "declared",
+      "implementationStatus": "implemented",
+      "references": [],
+      "provenance": "TTKM Hub Publisher live registry; trusted frontend packages; not gameplay approval.",
+      "sha256": "be73cfee62ab2fd653ed95111251219d253252fbca3949ebff623cb63a1171dc"
+    }
+  ]
+}

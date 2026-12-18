@@ -1,0 +1,126 @@
+<!doctype html><html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ngôn Hành · TTKM</title><link rel="stylesheet" href="/html/sdk/ui.css">
+<style>
+body{max-width:1390px;background:radial-gradient(circle at 20% 0,#27443e,#0e1b1b 55%);font-size:15px}
+h1,h2,h3{font-family:Georgia,serif;color:#f3d6a1;margin:6px 0}h1{font-size:clamp(27px,4vw,42px);font-weight:500}
+nav{margin-bottom:18px}.layout{display:grid;grid-template-columns:minmax(0,1.8fr) minmax(305px,1fr);gap:16px;align-items:start}
+.panel{padding:18px}small,label{color:#a6d6c4}button,select,input{font:inherit;border-radius:8px;padding:8px 12px;max-width:100%}
+button{font-weight:600}button.alt,select,input{background:#102322;border:1px solid #44655d;color:#e6efdf}
+button:hover,button.on{background:#ffe1ab;color:#162727}button:disabled{opacity:.45}label input,label select{display:block;width:100%}
+#chat{height:clamp(230px,37vh,480px);overflow:auto;padding:6px 10px 12px;background:#102120;border-radius:12px;margin:14px 0}
+article{padding:9px 0;border-bottom:1px solid #40564d;white-space:pre-wrap}
+.bubble{max-width:84%;padding:10px 14px;border-radius:14px 14px 14px 2px;background:#213b35;margin:12px 0}
+.mine{background:#3a3829;border-radius:14px 14px 2px 14px;margin-left:auto}.mine small{color:#f2d099}
+.bubble p{margin:4px 0}.system{text-align:center;background:none;max-width:100%;color:#dcc89f}
+#choices,.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+#choices button{font-weight:400;font-size:14px;text-align:left;line-height:1.45}#choices b{display:block;color:var(--gold)}#choices button:hover b{color:#275045}
+#query{flex:1;min-width:150px}#actors,#tools{gap:6px}#tools button{font-size:14px}
+#stats{color:#f0cf96}#hint{padding:10px 12px;border-left:2px solid #dfb978;background:#122623}
+#history,#notes{overflow:auto;max-height:310px}#notice{color:#ffcf99;margin:5px 0}summary{cursor:pointer;color:var(--gold)}
+@media(max-width:820px){.layout{grid-template-columns:1fr}body{padding:12px}.panel{padding:12px}#choices{grid-template-columns:1fr}.bubble{max-width:96%}}
+</style>
+<nav><a href="/">TTKM / ENGINE</a><a href="/du-dia-chi/">Dư Địa Chí</a><a href="/narrative/">Xưởng cốt truyện</a><a href="/karma/">Thiên Cơ Đồ</a><a href="#config">Thiết lập</a><a href="/ale/">ALE · Cổ Phong Chi Địa</a></nav>
+<small>NGÔN HÀNH　/　LƯU LY TRẤN　·　NĂM 618</small>
+<h1>Giá của một tấm lòng</h1>
+<div class="row" id="tools"><button id="day">Qua một ngày</button><button class="alt" id="undo">Lùi một bước</button><button class="alt" id="save">Lưu nhánh</button><button class="alt" id="load">Mở nhánh</button><button class="alt" id="export">Xuất JSON</button><button class="alt" id="reset">Chơi lại</button></div>
+<div id="notice" role="status"></div>
+<div class="layout">
+<section class="panel"><div id="actors" class="row"></div>
+<div id="chat" role="log"></div>
+<form class="row" id="search"><input id="query" data-ale="DIALOGUE" maxlength="200" placeholder="Thử hỏi “Miếng ngọc này của ai?”" aria-label="Tìm ý định"><button>Tìm ý định</button></form>
+<div id="suggest"></div>
+<h3>Chọn lời nói hoặc hành động</h3><div id="choices"></div></section>
+<aside class="panel">
+<small id="stats"></small><h2 id="title"></h2><div id="problem"></div>
+<p id="hint"></p><div id="trust"></div>
+<details open><summary>Nhân quả · góc nhìn tác giả</summary><div id="history"></div></details>
+<details><summary>Điều người đối diện đã biết</summary><div id="notes"></div></details>
+<details open><summary>Gương Vọng – Chân</summary><div id="trial"></div></details>
+<details id="config" open><summary>Thiết lập lượt thử</summary>
+<div class="grid"><label>Tín ban đầu<input type="number" min="0" max="100" id="trust0" value="35"></label><label>Bạc mang theo<input type="number" id="budget" min="0" max="1000" value="18"></label></div>
+<label>Vai khách từ Danh Nhân Chí<select id="guest"></select></label><label>Kinh lịch Thiên Cơ Đồ<select id="runs"></select></label>
+<p><button id="start">Áp dụng và chơi mới</button></p>
+<small>Vai khách kể niên biểu và cuộc gặp đã lưu. Ba vai trong truyện chợ dùng dữ liệu mẫu độc lập. Không ghi vào hồ sơ thật.</small>
+</details>
+<details><summary>Thử nhanh một nhánh</summary><p id="cases" class="row"></p></details>
+<label>Ô lưu trong trình duyệt<select id="slot"><option>A</option><option>B</option><option>C</option></select></label>
+<p><small>Mở nhánh để chơi tiếp từ mốc đã lưu. Có thể lùi rồi chọn lời khác. Câu nhập chỉ tìm ý định, bạn xác nhận bằng nút hành động.</small></p>
+</aside></div>
+<script>
+'use strict'
+const $=id=>document.getElementById(id),url='/api/chan-nhan/dialogue'
+let session,result,busy=false
+const note=t=>$('notice').textContent=t
+function el(w,k,t){const b=document.createElement(k);if(t!=null)b.textContent=t;w.append(b);return b}
+function button(w,t,fn,style='alt'){const b=el(w,'button',t);b.type='button';b.className=style;b.onclick=fn;return b}
+function clear(id){$(id).replaceChildren();return $(id)}
+async function api(path,data){
+ const r=await fetch(path,data?{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)}:{cache:'no-store'})
+ const v=await r.json();if(!r.ok)throw Error(v.error||v.message||r.status);return v
+}
+function offer(box,o){const b=button(box,'',()=>step(o.id));el(b,'b',o.label);el(b,'span',o.text)}
+function render(){
+ const {actors,s,threads,lines,options,events,trial,memories}=result
+ for(const [k,n] of Object.entries(actors)){
+  const b=button($('actors'),(k==='guest'?'Khách · ':'')+n,()=>step('go:'+k),k===s.at?'on':'alt')
+  if(k===s.at)b.disabled=true
+ }
+ for(const l of lines){
+  const b=el($('chat'),'div');b.className='bubble'+(l.who==='Bạn'?' mine':['Thời gian','Tâm niệm'].includes(l.who)?' system':'')
+  el(b,'small',l.who+' · ngày '+l.day+(l.voice?' · '+l.voice:''));el(b,'p',l.text)
+ }
+ $('chat').scrollTop=$('chat').scrollHeight
+ for(const o of options)offer($('choices'),o)
+ $('stats').textContent='NGÀY '+s.day+'　/　'+s.money+' LƯỢNG　/　'+session.steps.length+' BƯỚC'
+ $('title').textContent='Sổ của A Ninh'
+ $('problem').textContent=s.outcome+'　Còn thiếu '+s.gap+' lượng · Lời hứa · '+s.promise+(s.debt?' · Nợ '+s.debt+' lượng, hạn hết ngày 6':'')
+ $('hint').textContent=result.hint
+ const t=threads[s.at];$('trust').textContent=actors[s.at]+' → Bạn · Tín '+t.tin+' · Ân '+t.an+' · Thân '+t.than+' · Lợi '+t.loi
+ for(const e of events.slice().reverse()){const a=el($('history'),'article');el(a,'small',e.id+' · ngày '+e.day+(e.causes.length?' ← '+e.causes.join(', '):''));el(a,'div',e.text)}
+ for(const e of memories)el($('notes'),'article',e.id+' · '+e.text)
+ if(!memories.length)el($('notes'),'p',s.at==='guest'?result.encounterCount+' biến cố trong lượt đã chọn.':'Chưa nghe chuyện ở quầy.')
+ el($('trial'),'h3',trial.name);el($('trial'),'div','Vọng · '+trial.vong);el($('trial'),'div','Chân · '+trial.chan)
+ $('undo').disabled=!session.steps.length
+ $('query').value=''
+}
+async function show(v,msg=''){
+ if(busy)return
+ busy=true
+ try{
+  const r=await api(url,v);session=v;result=r
+  for(const id of ['chat','choices','actors','notes','history','trial','suggest'])clear(id)
+  render();note(msg)
+ }catch(e){note(e.message)}finally{busy=false}
+}
+function step(k){return show({...session,steps:[...session.steps,k]})}
+function fresh(){return {person:$('guest').value,run:Number($('runs').value),budget:Number($('budget').value),trust:Number($('trust0').value),steps:[]}}
+const slot=()=>'TTKM.dialogue.32.'+$('slot').value
+async function init(){
+ const [people,runs]=await Promise.all([api(url),api('/api/chan-nhan/karma/history')])
+ for(const n of people)$('guest').add(new Option(n.name,n.id))
+ const requested=new URLSearchParams(location.search).get('person')
+ $('guest').value=people.some(x=>x.id===requested)?requested:'sample'
+ $('runs').add(new Option('Chỉ niên biểu','0'))
+ for(const r of runs)$('runs').add(new Option('Lượt '+r.id,r.id))
+ $('day').onclick=()=>step('day')
+ $('undo').onclick=()=>show({...session,steps:session.steps.slice(0,-1)})
+ $('reset').onclick=()=>show({...session,steps:[]})
+ $('start').onclick=()=>show(fresh())
+ $('save').onclick=()=>{try{localStorage.setItem(slot(),JSON.stringify(session));note('Đã lưu nhánh '+$('slot').value+' trên trình duyệt này.')}catch(e){note(e.message)}}
+ $('load').onclick=()=>{try{const v=JSON.parse(localStorage.getItem(slot()));if(!v)return note('Ô lưu trống.');$('guest').value=v.person;$('runs').value=v.run;$('trust0').value=v.trust;$('budget').value=v.budget;show(v,'Đã mở nhánh '+$('slot').value)}catch(e){note(e.message)}}
+ $('export').onclick=()=>{const link=document.createElement('a');link.href=URL.createObjectURL(new Blob([JSON.stringify({session,result},null,2)],{type:'application/json'}));link.download='NgonHanh-'+$('slot').value+'.json';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),1500)}
+ $('search').onsubmit=async e=>{
+ e.preventDefault();const v=session
+ try{
+ const r=await api(url,{...v,query:$('query').value});if(v!==session)return
+ const o=r.options.find(t=>t.id===r.suggestion),w=clear('suggest')
+ if(o)offer(w,o);else el(w,'small','Chưa khớp ý định khả dụng. Thử chọn một câu bên dưới.')
+ }catch(e){note(e.message)}
+ }
+ for(const [t,steps] of Object.entries({'Ẩn danh':['tri','go:shop','hanh','go:an'],'Lỡ hẹn':['ung','day','day','day'],'Lời hẹn gặp':['dich','go:shop','pay','go:an','origin','go:lan','share','go:an','ask','go:lan','intro']}))button($('cases'),t,()=>show({person:'sample',trust:35,budget:18,steps},'Đang thử mẫu · Tín 35, bạc 18'))
+ await show(fresh(),'Chuyện ở chợ · Chọn lời nói hoặc chuyển sang chủ quầy để hành động.')
+}
+init().catch(e=>note(e.message))
+</script>
+
+<script src="/ale-studio.js"></script></html>

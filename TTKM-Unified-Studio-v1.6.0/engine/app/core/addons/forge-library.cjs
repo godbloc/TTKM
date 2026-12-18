@@ -1,0 +1,7 @@
+'use strict';
+const A=require('./index.cjs'), L=require('./library.cjs');
+function stock(core,id,revision){const row=core.prepare('SELECT id,revision FROM forge_stock WHERE id=?').get(id);if(!row)throw Error('Binh khí chưa lưu hoặc đã xuất kho');if(revision!==undefined&&row.revision!==revision)throw Error('Kho đã thay đổi; nạp lại');return row;}
+function inspect(db,core,id){stock(core,id);return A.registry(db).bindings.filter(b=>b.entityType==='WEAPON'&&b.entityId===id).map(b=>({...b,active:A.active(db,'WEAPON',id).some(x=>x.id===b.id)}));}
+function bind(db,core,v){if(!Number.isInteger(v.revision))throw Error('Thiếu revision kho');stock(core,v.itemId,v.revision);if(!Array.isArray(v.lines)||!v.lines.length||v.lines.length>5)throw Error('Chọn 1–5 Huyền Dụng');const entries=L.registry(db,core).entries;const groups=v.lines.map(l=>{const e=entries.find(x=>x.package.manifest.id===l.addonId&&x.package.manifest.version===l.version&&x.effectId===l.effectId);if(!e||e.enabled===false)throw Error('Huyền Dụng không tồn tại hoặc đã tắt');return {package:e.package,rows:[{entityType:'WEAPON',entityId:v.itemId,effectId:l.effectId,grade:l.grade}]};});return A.installBatch(db,core,groups);}
+function change(db,core,v){if(!Number.isInteger(v.revision))throw Error('Thiếu revision kho');stock(core,v.itemId,v.revision);if(!['ENABLE','ARCHIVE'].includes(v.action)||!inspect(db,core,v.itemId).some(b=>b.id===v.id))throw Error('Liên kết không thuộc binh khí trong kho');return A.change(db,v);}
+module.exports={inspect,bind,change};

@@ -1,0 +1,36 @@
+{
+  "format": "TTKM.dds.registry",
+  "schemaVersion": "2.0.0",
+  "id": "dds.registry.reference.sdk.functions.spirit",
+  "title": "Spirit Functions",
+  "summary": "",
+  "children": [],
+  "entries": [
+    {
+      "id": "ttkm.spirit.action",
+      "title": "Hành động tâm tính",
+      "kind": "sdk.function",
+      "summary": "Mô phỏng hành động và trả trạng thái ứng viên.",
+      "path": "fn-action.json",
+      "revision": 1,
+      "documentationStatus": "declared",
+      "implementationStatus": "implemented",
+      "references": [
+        {
+          "id": "ttkm.type.BalanceMode",
+          "relation": "schema-ref"
+        },
+        {
+          "id": "ttkm.type.CharacterState",
+          "relation": "schema-ref"
+        },
+        {
+          "id": "ttkm.type.Context",
+          "relation": "schema-ref"
+        }
+      ],
+      "provenance": "TTKM-Declarative-Docs-v1.0.zip/sdk-catalog.json; byte-identical với TTKM-Architecture-2.0-Phase4.1.zip/architecture/phase3/TTKM-node-catalog.json.",
+      "sha256": "090884648fea625b4bf16e64fe539fdd6f471c315f35af6e3ecccced919bffa2"
+    }
+  ]
+}

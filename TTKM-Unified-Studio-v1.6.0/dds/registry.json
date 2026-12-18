@@ -1,0 +1,70 @@
+{
+  "format": "TTKM.dds.registry",
+  "schemaVersion": "2.0.0",
+  "id": "dds.registry.root",
+  "title": "TTKM DDS 2.0",
+  "summary": "Kho tri thức khai báo phân mô-đun; Phase 4.1 là baseline kỹ thuật.",
+  "children": [
+    {
+      "id": "dds.registry.research",
+      "title": "Pre-design Research",
+      "path": "research/registry.json",
+      "summary": "Nghiên cứu trước khi thiết kế và viết code."
+    },
+    {
+      "id": "dds.registry.specifications",
+      "title": "Specifications",
+      "path": "specifications/registry.json",
+      "summary": "Đặc tả trước triển khai; trạng thái duyệt độc lập."
+    },
+    {
+      "id": "dds.registry.verification",
+      "title": "Verification",
+      "path": "verification/registry.json",
+      "summary": "Kế hoạch, bằng chứng, sai lệch và ổn định."
+    },
+    {
+      "id": "dds.registry.reference",
+      "title": "Technical Reference",
+      "path": "reference/registry.json",
+      "summary": "Contract và năng lực được khai báo theo baseline."
+    },
+    {
+      "id": "dds.registry.canon",
+      "title": "Canon Index",
+      "path": "canon/registry.json",
+      "summary": "Tham chiếu kinh văn và tư liệu gốc, không sao chép mã HTML."
+    },
+    {
+      "id": "dds.registry.decisions",
+      "title": "Decision Records",
+      "path": "decisions/registry.json",
+      "summary": "Lý do và lịch sử quyết định."
+    },
+    {
+      "id": "dds.registry.features",
+      "title": "Feature Lifecycle",
+      "path": "features/registry.json",
+      "summary": "Theo dõi vòng đời xuyên suốt theo Feature ID."
+    },
+    {
+      "id": "dds.registry.standards",
+      "title": "DDS Standards",
+      "path": "standards/registry.json",
+      "summary": "Chuẩn dữ liệu và truy xuất."
+    },
+    {
+      "id": "dds.registry.releases",
+      "title": "Release Manifests",
+      "path": "releases/registry.json",
+      "summary": "Version, provenance và compatibility."
+    },
+    {
+      "id": "dds.registry.publisher.modules",
+      "title": "Publisher Module Registry",
+      "path": "modules/registry.json",
+      "summary": "Runtime module declarations; installed and active frontend releases."
+    }
+  ],
+  "entries": []
+}

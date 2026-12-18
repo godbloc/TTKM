@@ -1,0 +1,63 @@
+<!doctype html><html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Căn Thức · Ngũ Đạo</title>
+<style>
+*{box-sizing:border-box}body{color-scheme:dark;background:#101c1b;color:#e9eddf;font:16px/1.55 system-ui;margin:auto;padding:24px;max-width:1060px}nav{display:flex;gap:20px;flex-wrap:wrap}a,h1,b,h2{color:#efcd8e}h1{font:38px Georgia;margin:28px 0 12px}h2{font-size:21px;margin:0 0 12px}small,summary{color:#a6cbc0}button,input,select{border:1px solid #496660;border-radius:7px;font:inherit;padding:10px;background:#162a28;color:inherit;max-width:100%;margin:5px 0}button{background:#edc886;color:#172522;cursor:pointer;font-weight:600}button:disabled{opacity:.45}section,.top{padding:20px;border:1px solid #38534c;border-radius:12px;background:#192b28}main{display:grid;grid-template-columns:1fr 1.3fr;gap:16px;margin:16px 0}li{padding:7px 0}#out,#steps{white-space:pre-line}#msg{color:#f1c392}#team{width:100%}#steps{line-height:2}progress{width:100%;accent-color:#78cdb0}#out{overflow-wrap:anywhere;max-height:390px;overflow:auto}section+section{margin-top:14px}summary{cursor:pointer}[hidden]{display:none!important}@media(max-width:720px){main{grid-template-columns:1fr}body{padding:15px}}
+</style>
+<nav><a href="/">TTKM</a><a href="/character-engine/">Tạo nhân vật</a><a href="/economy/">Ty Hộ</a></nav>
+<h1>Căn Thức · Ngũ Đạo</h1>
+<div class="top"><label>Nhân vật đã lưu　<select id="hero"></select></label>
+<div id="status"></div><small>Hoàn thành ba nhiệm vụ để mở bậc I. Thiên phú 24–35 cho phép lên bậc II, từ 36 cho phép lên bậc III.</small></div>
+<div id="msg" role="status"></div>
+<main id="panels" hidden><div><section><h2 id="title"></h2><p id="desc"></p><ol id="benefits"></ol></section>
+<section><h2>Hành trình thức tỉnh</h2><progress id="progress" max="5"></progress><div id="steps"></div></section></div>
+<div><section id="trial"><h2 id="stage"></h2><p id="question"></p>
+<form id="form"><input id="answer" required type="number" step="1" placeholder="Đáp số" aria-label="Đáp số"> <button>Trả lời</button></form>
+<small id="warn">Câu đúng đầu tiên gắn dòng với nhân vật suốt đời này. Đổi dòng sẽ tạm khóa Căn Thức. Tái sinh cần thức tỉnh lại.</small></section>
+<section id="power" hidden><h2 id="useTitle"></h2>
+<label id="roster">Chọn 1–8 người trong danh sách, giữ Ctrl để chọn nhiều<select id="team" multiple size="5"></select></label>
+<label id="opponent">Đối thủ <select id="target"></select></label>
+<label id="clock">Phút thế giới <input id="minute" type="number" min="0" value="0"></label>
+<button id="use">Thi triển</button><a hidden id="market">Mở Tuệ Nhãn tại Ty Hộ →</a><div id="out"></div></section></div></main>
+<details><summary>Năm Căn Thức</summary><p>Binh · Điểm Binh chọn đội hình. Thương · Tuệ Nhãn giám định hàng. Văn · Giải Nghĩa chỉ rõ điều kiện học chiêu. Võ · Quan Kình xem kháng tính. Hành · Vọng Khí dự báo thiên tượng.</p><p>Hành dùng hồ sơ Đạo Đồ. Khả năng đi cùng bản mệnh, không chuyển qua bản sao nhân vật.</p></details>
+<script>
+const $=id=>document.getElementById(id)
+let x
+function render(s){
+ x=s
+ $('panels').hidden=false
+ $('title').textContent=s.line+' · '+s.name
+ $('desc').textContent=s.desc
+ $('status').textContent='Thiên phú '+s.score+'/120 · Trần bậc '+s.cap+' · '+(!s.active?'Tạm khóa':s.level?'Đã thức tỉnh bậc '+s.level:'Chưa thức tỉnh')
+ $('benefits').replaceChildren(...s.benefits.map((t,i)=>{const li=document.createElement('li');li.textContent=t+(i>=s.cap?' · Vượt trần':i<s.level?' · Đã mở':'');return li}))
+ $('progress').max=s.cap+2;$('progress').value=s.step
+ $('steps').textContent=s.tasks.slice(0,s.cap+2).map((t,i)=>(i<s.step?'✓ ':i===s.step?'→ ':'○ ')+t).join('\n')
+ $('stage').textContent=!s.active?'Khác dòng đã gắn':!s.question?'Đã đạt trần thiên phú':s.step<3?'Nhiệm vụ '+(s.step+1)+' / 3':'Nâng lên bậc '+(s.level+1)
+ $('question').textContent=s.question||(!s.active?'Quay lại dòng '+s.line+' để tiếp tục.':'Hoàn tất các thử thách của đời này.')
+ $('answer').value='';$('form').hidden=!s.question
+ $('power').hidden=!s.level;$('useTitle').textContent=s.name+' · Bậc '+s.level
+ $('roster').hidden=s.key!=='BINH';$('opponent').hidden=s.key!=='VO';$('clock').hidden=s.key!=='DAO'
+ $('use').hidden=s.key==='THUONG';$('market').hidden=s.key!=='THUONG'
+ $('market').href='/economy/?character='+encodeURIComponent(s.id)
+ $('out').textContent=s.result?.join('\n')||''
+}
+async function go(op){
+ const id=$('hero').value
+ if(op==='view'){$('panels').hidden=true;x=null}
+ $('msg').textContent='';document.querySelectorAll('button,select').forEach(e=>e.disabled=true)
+ try{
+ const r=await fetch('/api/assets/awakening',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id,op,key:x?.key,step:x?.step,answer:$('answer').valueAsNumber,team:Array.from($('team').selectedOptions,o=>o.value),target:$('target').value,minute:$('minute').valueAsNumber})})
+ const s=await r.json();if(!r.ok)throw Error(s.error||'Không thể thực hiện')
+ render(s)
+ if(op==='answer')$('msg').textContent=s.step===3?'Đã thức tỉnh '+s.name+'!':'Đã hoàn thành '+s.tasks[s.step-1]+'.'
+ }catch(e){$('msg').textContent=e.message}finally{document.querySelectorAll('button,select').forEach(e=>e.disabled=false)}
+}
+$('hero').onchange=()=>go('view')
+$('form').onsubmit=e=>{e.preventDefault();go('answer')}
+$('use').onclick=()=>go('use')
+fetch('/api/assets/viewers').then(r=>r.json()).then(list=>{
+ for(const h of list)for(const id of ['hero','team','target'])$(id).add(new Option(h.name+' · '+(h.path==='Đạo Đồ'?'Hành':h.path||'Chưa chọn dòng')+' · '+h.char.slice(-6),h.char.slice(5)))
+ if(!list.length)throw Error('Hãy tạo và lưu một nhân vật trước.')
+ const chosen=new URLSearchParams(location.search).get('character')
+ if(list.some(h=>h.char==='CHAR:'+chosen))$('hero').value=chosen
+ go('view')
+}).catch(e=>$('msg').textContent=e.message)
+</script></html>

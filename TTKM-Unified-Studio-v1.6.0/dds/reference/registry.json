@@ -1,0 +1,40 @@
+{
+  "format": "TTKM.dds.registry",
+  "schemaVersion": "2.0.0",
+  "id": "dds.registry.reference",
+  "title": "Technical Reference",
+  "summary": "Contract và năng lực được khai báo theo baseline.",
+  "children": [
+    {
+      "id": "dds.registry.reference.architecture",
+      "title": "Architecture",
+      "path": "architecture/registry.json",
+      "summary": ""
+    },
+    {
+      "id": "dds.registry.reference.sdk",
+      "title": "SDK Registry",
+      "path": "sdk/registry.json",
+      "summary": ""
+    },
+    {
+      "id": "dds.registry.reference.api",
+      "title": "HTTP Interfaces",
+      "path": "api/registry.json",
+      "summary": ""
+    },
+    {
+      "id": "dds.registry.reference.platform",
+      "title": "Platform",
+      "path": "platform/registry.json",
+      "summary": ""
+    },
+    {
+      "id": "dds.registry.reference.domain",
+      "title": "Domain Boundaries",
+      "path": "domain/registry.json",
+      "summary": ""
+    }
+  ],
+  "entries": []
+}

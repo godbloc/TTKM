@@ -1,0 +1,55 @@
+{
+  "format": "TTKM.Seeds.v1",
+  "schemaVersion": 1,
+  "engineHash": "076ba2ae9cc328908ee9c3a8fe60f3f0140e89a4088613d72733bcebad93713f",
+  "files": [
+    {
+      "id": "main",
+      "file": "characters.sqlite",
+      "bytes": 73728,
+      "sha256": "2f0f42a04d0ed20fb83148ed44f0f9b4663ec2a51b24759e49e11add2d0075cc"
+    },
+    {
+      "id": "coredefs",
+      "file": "engine-core.sqlite",
+      "bytes": 520192,
+      "sha256": "cbc169d046c5db3a1599cb09d2d95204abb5776253d3cd93db2e8c1cc78266a8"
+    },
+    {
+      "id": "gear",
+      "file": "equipment.sqlite",
+      "bytes": 36864,
+      "sha256": "5b0c81ef11a65e028057ffbc313526319c707c7dc550129731921b3c82b1c028"
+    },
+    {
+      "id": "builder",
+      "file": "builder.sqlite",
+      "bytes": 114688,
+      "sha256": "17d1ecb666f45caf75d9e241ae15edbdfeb1e450e78d7532abcdeda1db68cd57"
+    },
+    {
+      "id": "settings",
+      "file": "settings.sqlite",
+      "bytes": 12288,
+      "sha256": "d1ffa5e16a491a5c37f13292cd7895bc93275a3b4bb316e3f312823bacad49a3"
+    },
+    {
+      "id": "npcstore",
+      "file": "chan-nhan.sqlite",
+      "bytes": 53248,
+      "sha256": "d88b9740fda1575ecd9266cf3fda226a9a019ae7c30095960f9717d346849c26"
+    },
+    {
+      "id": "assets",
+      "file": "assets.sqlite",
+      "bytes": 12288,
+      "sha256": "4778e242bc19710d1644712605c57f9d8f4653734a8bcb66e920c1e7c888a915"
+    },
+    {
+      "id": "effects",
+      "file": "effects.sqlite",
+      "bytes": 40960,
+      "sha256": "63095584ab55e96527e4d15f6a3e849279b12b52abb82b7bf221cd9b0bde3093"
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+Phase 3 release verification — Node 24.24.0, Linux
+PASS SDK registry: 30 descriptors, 30 successful functions, 3 expected domain rejections, state connection, deterministic combat, typed schema, version/catalog pinning, unsafe keys, batch.
+PASS offline catalog import, typed wire, character create -> snapshot, independent combat function.
+PASS Phase 1 & 2: 18 calculations, 4 catalogs, exports, original engine hash, deterministic creation, canonical 34 scripts.
+PASS HTTP: all 22 API routes (15 legacy + 7 registry), 34 legacy algorithm URLs, 85 assets, 96 skills, 60 tuong, 60 cultivation, 30 koan, 95 Cuc, CORS, input errors, typed state connection, error codes, isolated previews, HTML links and inline script syntax.
+PASS legacy Game SDK wrapper, pagination and local save.
+PASS simulated upgrade: Phase 2.2 saved character and forge stock opened in Phase 3; existing ProgramData root and port retained; registry execution did not alter drafts.
+PASS byte-for-byte comparison of packages/engine and data directories with Phase 2.2.
+No physical Windows or graphical browser test. No live user ProgramData used.

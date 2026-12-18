@@ -1,0 +1,228 @@
+{
+  "format": "TTKM.dds.registry",
+  "schemaVersion": "2.0.0",
+  "id": "dds.registry.reference.sdk.types",
+  "title": "Type Definitions",
+  "summary": "",
+  "children": [],
+  "entries": [
+    {
+      "id": "ttkm.type.CharacterState",
+      "title": "CharacterState",
+      "kind": "sdk.type",
+      "summary": "JSON Schema: CharacterState",
+      "path": "CharacterState.json",
+      "revision": 1,
+      "documentationStatus": "declared",
+      "implementationStatus": "implemented",
+      "references": [],
+      "provenance": "TTKM-Declarative-Docs-v1.0.zip/sdk-catalog.json; byte-identical với TTKM-Architecture-2.0-Phase4.1.zip/architecture/phase3/TTKM-node-catalog.json.",
+      "sha256": "2d9efc81e39d27e672de53150370a581ca45c59e5fb071e9a751e50be200684b"
+    },
+    {
+      "id": "ttkm.type.CharacterInput",
+      "title": "CharacterInput",
+      "kind": "sdk.type",
+      "summary": "JSON Schema: CharacterInput",
+      "path": "CharacterInput.json",
+      "revision": 1,
+      "documentationStatus": "declared",
+      "implementationStatus": "implemented",
+      "references": [],
+      "provenance": "TTKM-Declarative-Docs-v1.0.zip/sdk-catalog.json; byte-identical với TTKM-Architecture-2.0-Phase4.1.zip/architecture/phase3/TTKM-node-catalog.json.",
+      "sha256": "5384f528e44bc8a36634f01fb68feaca0b5955ea8f9a86d8a0ff6f7600618b9f"
+    },
+    {
+      "id": "ttkm.type.BaseStats",
+      "title": "BaseStats",
+      "kind": "sdk.type",
+      "summary": "JSON Schema: BaseStats",
+      "path": "BaseStats.json",
+      "revision": 1,
+      "documentationStatus": "declared",
+      "implementationStatus": "implemented",
+      "references": [],
+      "provenance": "TTKM-Declarative-Docs-v1.0.zip/sdk-catalog.json; byte-identical với TTKM-Architecture-2.0-Phase4.1.zip/architecture/phase3/TTKM-node-catalog.json.",
+      "sha256": "089520d6d7d3855a30b9e129d5cbc54e1cae09fe1c10b620e59c320d0d6adcbd"
+    },
+    {
+      "id": "ttkm.type.RuntimeStats",
+      "title": "RuntimeStats",
+      "kind": "sdk.type",
+      "summary": "JSON Schema: RuntimeStats",
+      "path": "RuntimeStats.json",
+      "revision": 1,
+      "documentationStatus": "declared",
+      "implementationStatus": "implemented",
+      "references": [],
+      "provenance": "TTKM-Declarative-Docs-v1.0.zip/sdk-catalog.json; byte-identical với TTKM-Architecture-2.0-Phase4.1.zip/architecture/phase3/TTKM-node-catalog.json.",
+      "sha256": "4fb3594076bc48b07a7c06f32d701a8910a4f5f11a658da240855a83aecc116d"
+    },
+    {
+      "id": "ttkm.type.CombatStats",
+      "title": "CombatStats",
+      "kind": "sdk.type",
+      "summary": "JSON Schema: CombatStats",
+      "path": "CombatStats.json",
+      "revision": 1,
+      "documentationStatus": "declared",
+      "implementationStatus": "implemented",
+      "references": [],
+      "provenance": "TTKM-Declarative-Docs-v1.0.zip/sdk-catalog.json; byte-identical với TTKM-Architecture-2.0-Phase4.1.zip/architecture/phase3/TTKM-node-catalog.json.",
+      "sha256": "4cc9eca3e14fd742c0ab28fc42ae5fd6ab7b3851025574e99f363a3b118f9500"
+    },
+    {
+      "id": "ttkm.type.Astro",
+      "title": "Astro",
+      "kind": "sdk.type",
+      "summary": "JSON Schema: Astro",
+      "path": "Astro.json",
+      "revision": 1,
+      "documentationStatus": "declared",
+      "implementationStatus": "implemented",
+      "references": [],
+      "provenance": "TTKM-Declarative-Docs-v1.0.zip/sdk-catalog.json; byte-identical với TTKM-Architecture-2.0-Phase4.1.zip/architecture/phase3/TTKM-node-catalog.json.",
+      "sha256": "4cc9eca3e14fd742c0ab28fc42ae5fd6ab7b3851025574e99f363a3b118f9500"
+    },
+    {
+      "id": "ttkm.type.Elements",
+      "title": "Elements",
+      "kind": "sdk.type",
+      "summary": "JSON Schema: Elements",
+      "path": "Elements.json",
+      "revision": 1,
+      "documentationStatus": "declared",
+      "implementationStatus": "implemented",
+      "references": [],
+      "provenance": "TTKM-Declarative-Docs-v1.0.zip/sdk-catalog.json; byte-identical với TTKM-Architecture-2.0-Phase4.1.zip/architecture/phase3/TTKM-node-catalog.json.",
+      "sha256": "4cc9eca3e14fd742c0ab28fc42ae5fd6ab7b3851025574e99f363a3b118f9500"
+    },
+    {
+      "id": "ttkm.type.SkillProfile",
+      "title": "SkillProfile",
+      "kind": "sdk.type",
+      "summary": "JSON Schema: SkillProfile",
+      "path": "SkillProfile.json",
+      "revision": 1,
+      "documentationStatus": "declared",
+      "implementationStatus": "implemented",
+      "references": [],
+      "provenance": "TTKM-Declarative-Docs-v1.0.zip/sdk-catalog.json; byte-identical với TTKM-Architecture-2.0-Phase4.1.zip/architecture/phase3/TTKM-node-catalog.json.",
+      "sha256": "4cc9eca3e14fd742c0ab28fc42ae5fd6ab7b3851025574e99f363a3b118f9500"
+    },
+    {
+      "id": "ttkm.type.SkillList",
+      "title": "SkillList",
+      "kind": "sdk.type",
+      "summary": "JSON Schema: SkillList",
+      "path": "SkillList.json",
+      "revision": 1,
+      "documentationStatus": "declared",
+      "implementationStatus": "implemented",
+      "references": [],
+      "provenance": "TTKM-Declarative-Docs-v1.0.zip/sdk-catalog.json; byte-identical với TTKM-Architecture-2.0-Phase4.1.zip/architecture/phase3/TTKM-node-catalog.json.",
+      "sha256": "997ad673f6861502c6d7415d33a63a0383eb0372d6eb520b2d1ab9274c74d162"
+    },
+    {
+      "id": "ttkm.type.EffectSet",
+      "title": "EffectSet",
+      "kind": "sdk.type",
+      "summary": "JSON Schema: EffectSet",
+      "path": "EffectSet.json",
+      "revision": 1,
+      "documentationStatus": "declared",
+      "implementationStatus": "implemented",
+      "references": [],
+      "provenance": "TTKM-Declarative-Docs-v1.0.zip/sdk-catalog.json; byte-identical với TTKM-Architecture-2.0-Phase4.1.zip/architecture/phase3/TTKM-node-catalog.json.",
+      "sha256": "4cc9eca3e14fd742c0ab28fc42ae5fd6ab7b3851025574e99f363a3b118f9500"
+    },
+    {
+      "id": "ttkm.type.CharacterList",
+      "title": "CharacterList",
+      "kind": "sdk.type",
+      "summary": "JSON Schema: CharacterList",
+      "path": "CharacterList.json",
+      "revision": 1,
+      "documentationStatus": "declared",
+      "implementationStatus": "implemented",
+      "references": [
+        {
+          "id": "ttkm.type.CharacterState",
+          "relation": "schema-ref"
+        }
+      ],
+      "provenance": "TTKM-Declarative-Docs-v1.0.zip/sdk-catalog.json; byte-identical với TTKM-Architecture-2.0-Phase4.1.zip/architecture/phase3/TTKM-node-catalog.json.",
+      "sha256": "13ce3f9e17b9507d343e2bd7198814ca091e9a5f8b5058c51d1c9cffad0c2db1"
+    },
+    {
+      "id": "ttkm.type.TrialFighter",
+      "title": "TrialFighter",
+      "kind": "sdk.type",
+      "summary": "JSON Schema: TrialFighter",
+      "path": "TrialFighter.json",
+      "revision": 1,
+      "documentationStatus": "declared",
+      "implementationStatus": "implemented",
+      "references": [],
+      "provenance": "TTKM-Declarative-Docs-v1.0.zip/sdk-catalog.json; byte-identical với TTKM-Architecture-2.0-Phase4.1.zip/architecture/phase3/TTKM-node-catalog.json.",
+      "sha256": "4cc9eca3e14fd742c0ab28fc42ae5fd6ab7b3851025574e99f363a3b118f9500"
+    },
+    {
+      "id": "ttkm.type.TrialPool",
+      "title": "TrialPool",
+      "kind": "sdk.type",
+      "summary": "JSON Schema: TrialPool",
+      "path": "TrialPool.json",
+      "revision": 1,
+      "documentationStatus": "declared",
+      "implementationStatus": "implemented",
+      "references": [
+        {
+          "id": "ttkm.type.TrialFighter",
+          "relation": "schema-ref"
+        }
+      ],
+      "provenance": "TTKM-Declarative-Docs-v1.0.zip/sdk-catalog.json; byte-identical với TTKM-Architecture-2.0-Phase4.1.zip/architecture/phase3/TTKM-node-catalog.json.",
+      "sha256": "3c498ca7b40fa15fcc0d6aa179854b98f74c5c24b1bc7ae20e61d0ad3ca36c50"
+    },
+    {
+      "id": "ttkm.type.KoanRequirements",
+      "title": "KoanRequirements",
+      "kind": "sdk.type",
+      "summary": "JSON Schema: KoanRequirements",
+      "path": "KoanRequirements.json",
+      "revision": 1,
+      "documentationStatus": "declared",
+      "implementationStatus": "implemented",
+      "references": [],
+      "provenance": "TTKM-Declarative-Docs-v1.0.zip/sdk-catalog.json; byte-identical với TTKM-Architecture-2.0-Phase4.1.zip/architecture/phase3/TTKM-node-catalog.json.",
+      "sha256": "2432fde4a253a10bebbccb18b9f5ac4370a0ffa7ea46c3d619256449ea75a8b5"
+    },
+    {
+      "id": "ttkm.type.BalanceMode",
+      "title": "BalanceMode",
+      "kind": "sdk.type",
+      "summary": "JSON Schema: BalanceMode",
+      "path": "BalanceMode.json",
+      "revision": 1,
+      "documentationStatus": "declared",
+      "implementationStatus": "implemented",
+      "references": [],
+      "provenance": "TTKM-Declarative-Docs-v1.0.zip/sdk-catalog.json; byte-identical với TTKM-Architecture-2.0-Phase4.1.zip/architecture/phase3/TTKM-node-catalog.json.",
+      "sha256": "065b1b57519f8d54f42f50668481d0898dbbca7e59b1b598acad1b914c35bb0a"
+    },
+    {
+      "id": "ttkm.type.Context",
+      "title": "Context",
+      "kind": "sdk.type",
+      "summary": "JSON Schema: Context",
+      "path": "Context.json",
+      "revision": 1,
+      "documentationStatus": "declared",
+      "implementationStatus": "implemented",
+      "references": [],
+      "provenance": "TTKM-Declarative-Docs-v1.0.zip/sdk-catalog.json; byte-identical với TTKM-Architecture-2.0-Phase4.1.zip/architecture/phase3/TTKM-node-catalog.json.",
+      "sha256": "ec4aecee27bcc528e54cf02857afe1add38bbdffcb3b94e7e9202742567bb7b5"
+    }
+  ]
+}

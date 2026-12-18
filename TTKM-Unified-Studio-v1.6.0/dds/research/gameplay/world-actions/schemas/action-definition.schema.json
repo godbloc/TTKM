@@ -1,0 +1,961 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "format": {
+      "const": "TTKM.ActionDefinition"
+    },
+    "schemaVersion": {
+      "const": "0.1.0"
+    },
+    "identity": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 96,
+          "pattern": "^[a-z][a-z0-9]*(?:[.-][a-z0-9]+)+$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 150
+        },
+        "category": {
+          "type": "string",
+          "enum": [
+            "SURVIVAL",
+            "MOVEMENT",
+            "COGNITIVE",
+            "SOCIAL",
+            "RELATIONSHIP",
+            "ECONOMIC",
+            "PRODUCTION",
+            "CULTIVATION",
+            "COMBAT",
+            "CHAN_VONG",
+            "REPUTATION",
+            "LIFECYCLE"
+          ]
+        },
+        "description": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1000
+        },
+        "version": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40,
+          "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+(?:-[0-9A-Za-z.-]+)?$"
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "DRAFT",
+            "REVIEW",
+            "APPROVED",
+            "DEPRECATED"
+          ]
+        },
+        "sourceRefs": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 240
+          }
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "category",
+        "description",
+        "version",
+        "status"
+      ]
+    },
+    "execution": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "form": {
+          "type": "string",
+          "enum": [
+            "ATOMIC",
+            "COMPOSITE",
+            "CONTINUOUS"
+          ]
+        },
+        "facets": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "INTERACTION",
+              "COGNITIVE"
+            ]
+          },
+          "uniqueItems": true
+        },
+        "actor": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "types": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "enum": [
+                  "character",
+                  "organization"
+                ]
+              },
+              "minItems": 1,
+              "uniqueItems": true
+            },
+            "authority": {
+              "type": "string",
+              "enum": [
+                "OWNER",
+                "AUTHORIZED_AGENT",
+                "ROLE_DELEGATE"
+              ]
+            },
+            "requiresActive": {
+              "const": true
+            }
+          },
+          "required": [
+            "types",
+            "authority",
+            "requiresActive"
+          ]
+        },
+        "target": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "types": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 96,
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$"
+              },
+              "uniqueItems": true
+            },
+            "minCount": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 32
+            },
+            "maxCount": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 32
+            },
+            "consent": {
+              "type": "string",
+              "enum": [
+                "NONE",
+                "REQUIRED_FOR_EFFECT",
+                "INDEPENDENT_RESPONSE"
+              ]
+            }
+          },
+          "required": [
+            "types",
+            "minCount",
+            "maxCount",
+            "consent"
+          ]
+        },
+        "location": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "policy": {
+              "type": "string",
+              "enum": [
+                "SELF",
+                "COLOCATED",
+                "REACHABLE_CHANNEL",
+                "VALID_PATH",
+                "ANY_AUTHORIZED"
+              ]
+            },
+            "ruleRef": {
+              "$ref": "#/$defs/versionedRef"
+            }
+          },
+          "required": [
+            "policy",
+            "ruleRef"
+          ]
+        },
+        "duration": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "unit": {
+              "const": "worldTick"
+            },
+            "mode": {
+              "type": "string",
+              "enum": [
+                "FIXED",
+                "RULE"
+              ]
+            },
+            "ticks": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 1000000
+            },
+            "ruleRef": {
+              "$ref": "#/$defs/versionedRef"
+            }
+          },
+          "required": [
+            "unit",
+            "mode"
+          ],
+          "allOf": [
+            {
+              "if": {
+                "properties": {
+                  "mode": {
+                    "const": "FIXED"
+                  }
+                }
+              },
+              "then": {
+                "required": [
+                  "ticks"
+                ],
+                "not": {
+                  "required": [
+                    "ruleRef"
+                  ]
+                }
+              },
+              "else": {
+                "required": [
+                  "ruleRef"
+                ],
+                "not": {
+                  "required": [
+                    "ticks"
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        "priority": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "interruptibility": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "mode": {
+              "type": "string",
+              "enum": [
+                "NON_INTERRUPTIBLE_ATOMIC",
+                "BEFORE_COMMIT",
+                "AT_MILESTONE",
+                "ANY_SAFE_POINT"
+              ]
+            },
+            "policyRef": {
+              "$ref": "#/$defs/versionedRef"
+            }
+          },
+          "required": [
+            "mode",
+            "policyRef"
+          ]
+        },
+        "slotKeys": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 96,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$"
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "argumentsSchemaRef": {
+          "$ref": "#/$defs/versionedRef"
+        },
+        "handlerRef": {
+          "$ref": "#/$defs/versionedRef"
+        },
+        "childGraphRef": {
+          "$ref": "#/$defs/versionedRef"
+        },
+        "milestoneRuleRef": {
+          "$ref": "#/$defs/versionedRef"
+        }
+      },
+      "required": [
+        "form",
+        "facets",
+        "actor",
+        "target",
+        "location",
+        "duration",
+        "priority",
+        "interruptibility",
+        "slotKeys",
+        "argumentsSchemaRef",
+        "handlerRef"
+      ],
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "form": {
+                "const": "COMPOSITE"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "childGraphRef"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "form": {
+                "const": "CONTINUOUS"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "milestoneRuleRef"
+            ]
+          }
+        }
+      ]
+    },
+    "preconditions": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/condition"
+      },
+      "minItems": 1
+    },
+    "resources": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/resource"
+      }
+    },
+    "outcomes": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "success": {
+          "$ref": "#/$defs/outcome"
+        },
+        "partialSuccess": {
+          "$ref": "#/$defs/outcome"
+        },
+        "failure": {
+          "$ref": "#/$defs/outcome"
+        },
+        "interrupted": {
+          "$ref": "#/$defs/outcome"
+        },
+        "cancelled": {
+          "$ref": "#/$defs/outcome"
+        }
+      },
+      "required": [
+        "success",
+        "partialSuccess",
+        "failure",
+        "interrupted",
+        "cancelled"
+      ]
+    },
+    "consequences": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/effect"
+      }
+    },
+    "ai": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "decisionMode": {
+          "type": "string",
+          "enum": [
+            "PLAYER_ONLY",
+            "NPC_POLICY",
+            "PLAYER_OR_NPC",
+            "DELEGATED_ROUTINE_ONLY"
+          ]
+        },
+        "instructionRef": {
+          "$ref": "#/$defs/versionedRef"
+        },
+        "contextRequirements": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "OWN_IDENTITY",
+              "OWN_DESTINY",
+              "OWN_NEEDS",
+              "OWN_GOALS",
+              "OWN_MIND",
+              "OWN_CAPABILITIES",
+              "OWN_INVENTORY",
+              "KNOWN_BELIEFS",
+              "KNOWN_RELATIONS",
+              "VISIBLE_LOCATION",
+              "CLOCK",
+              "ACTIVE_ACTIONS",
+              "ELIGIBLE_CANDIDATES"
+            ]
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "decisionConstraints": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          },
+          "minItems": 1
+        },
+        "outputSchemaRef": {
+          "$ref": "#/$defs/versionedRef"
+        },
+        "confirmation": {
+          "type": "string",
+          "enum": [
+            "EXPLICIT_PLAYER",
+            "APPROVED_BOUNDED_POLICY",
+            "ACTOR_POLICY"
+          ]
+        },
+        "fallback": {
+          "type": "string",
+          "enum": [
+            "WAIT",
+            "RULE_BASED",
+            "ASK_CLARIFICATION"
+          ]
+        }
+      },
+      "required": [
+        "decisionMode",
+        "instructionRef",
+        "contextRequirements",
+        "decisionConstraints",
+        "outputSchemaRef",
+        "confirmation",
+        "fallback"
+      ]
+    },
+    "history": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "record": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "EVENT_ID",
+              "CAUSAL_ORIGIN",
+              "EXECUTION_RESULT",
+              "STATE_CHANGES",
+              "DEFINITION_VERSION",
+              "DECISION_PROVENANCE",
+              "GUARD_TRACE",
+              "RESOURCE_RECEIPTS"
+            ]
+          },
+          "uniqueItems": true,
+          "minItems": 8,
+          "maxItems": 8
+        },
+        "retentionPolicyRef": {
+          "$ref": "#/$defs/versionedRef"
+        },
+        "redactionPolicyRef": {
+          "$ref": "#/$defs/versionedRef"
+        }
+      },
+      "required": [
+        "record",
+        "retentionPolicyRef",
+        "redactionPolicyRef"
+      ]
+    }
+  },
+  "required": [
+    "format",
+    "schemaVersion",
+    "identity",
+    "execution",
+    "preconditions",
+    "resources",
+    "outcomes",
+    "consequences",
+    "ai",
+    "history"
+  ],
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ttkm.local/research/action/v0.1/action-definition.schema.json",
+  "$defs": {
+    "versionedRef": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 96,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$"
+        },
+        "version": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40,
+          "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+(?:-[0-9A-Za-z.-]+)?$"
+        }
+      },
+      "required": [
+        "id",
+        "version"
+      ]
+    },
+    "condition": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 96,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$"
+        },
+        "group": {
+          "type": "string",
+          "enum": [
+            "LIFE",
+            "CAPABILITY",
+            "LOCATION",
+            "TARGET",
+            "RESOURCE",
+            "KNOWLEDGE",
+            "RELATIONSHIP",
+            "AFFINITY",
+            "TIME",
+            "CONFLICT",
+            "AUTHORITY",
+            "CUSTOM"
+          ]
+        },
+        "class": {
+          "type": "string",
+          "enum": [
+            "REQUIRED",
+            "PROHIBITED",
+            "PROBABILITY_FACTOR",
+            "EXCEPTION"
+          ]
+        },
+        "predicateRef": {
+          "$ref": "#/$defs/versionedRef"
+        },
+        "parameters": {
+          "type": "object",
+          "maxProperties": 32,
+          "additionalProperties": true,
+          "propertyNames": {
+            "not": {
+              "enum": [
+                "__proto__",
+                "constructor",
+                "prototype"
+              ]
+            }
+          }
+        },
+        "unknownPolicy": {
+          "type": "string",
+          "enum": [
+            "BLOCK",
+            "PENDING",
+            "NEUTRAL_FACTOR"
+          ]
+        },
+        "waivable": {
+          "type": "boolean"
+        },
+        "recheckAt": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "ELIGIBILITY",
+              "START",
+              "MILESTONE",
+              "COMMIT"
+            ]
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "exception": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "ruleRef": {
+              "$ref": "#/$defs/versionedRef"
+            },
+            "waivesGuardIds": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 96,
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$"
+              },
+              "minItems": 1,
+              "uniqueItems": true
+            },
+            "evidenceRequired": {
+              "const": true
+            }
+          },
+          "required": [
+            "ruleRef",
+            "waivesGuardIds",
+            "evidenceRequired"
+          ]
+        }
+      },
+      "required": [
+        "id",
+        "group",
+        "class",
+        "predicateRef",
+        "parameters",
+        "unknownPolicy",
+        "waivable",
+        "recheckAt"
+      ],
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "class": {
+                "const": "EXCEPTION"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "exception"
+            ]
+          },
+          "else": {
+            "not": {
+              "required": [
+                "exception"
+              ]
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "class": {
+                "enum": [
+                  "REQUIRED",
+                  "PROHIBITED",
+                  "EXCEPTION"
+                ]
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "unknownPolicy": {
+                "enum": [
+                  "BLOCK",
+                  "PENDING"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "group": {
+                "enum": [
+                  "LIFE",
+                  "TARGET",
+                  "RESOURCE",
+                  "AUTHORITY"
+                ]
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "waivable": {
+                "const": false
+              }
+            }
+          }
+        }
+      ]
+    },
+    "resource": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 96,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$"
+        },
+        "kind": {
+          "type": "string",
+          "enum": [
+            "ITEM",
+            "CURRENCY",
+            "HP",
+            "MP",
+            "SP",
+            "CAPACITY",
+            "OTHER_REGISTERED"
+          ]
+        },
+        "ownerRole": {
+          "type": "string",
+          "enum": [
+            "ACTOR",
+            "TARGET",
+            "AUTHORIZED_PARTY"
+          ]
+        },
+        "resourceRef": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 96,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$"
+        },
+        "unit": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 96,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$"
+        },
+        "quantity": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "mode": {
+              "type": "string",
+              "enum": [
+                "FIXED",
+                "RULE"
+              ]
+            },
+            "amount": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 9007199254740991
+            },
+            "ruleRef": {
+              "$ref": "#/$defs/versionedRef"
+            }
+          },
+          "required": [
+            "mode"
+          ],
+          "allOf": [
+            {
+              "if": {
+                "properties": {
+                  "mode": {
+                    "const": "FIXED"
+                  }
+                }
+              },
+              "then": {
+                "required": [
+                  "amount"
+                ],
+                "not": {
+                  "required": [
+                    "ruleRef"
+                  ]
+                }
+              },
+              "else": {
+                "required": [
+                  "ruleRef"
+                ],
+                "not": {
+                  "required": [
+                    "amount"
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        "reserveAt": {
+          "type": "string",
+          "enum": [
+            "START",
+            "MILESTONE",
+            "NONE"
+          ]
+        },
+        "chargeAt": {
+          "type": "string",
+          "enum": [
+            "START",
+            "MILESTONE",
+            "SUCCESS",
+            "AUTHORIZED_OUTCOME"
+          ]
+        },
+        "releaseRuleRef": {
+          "$ref": "#/$defs/versionedRef"
+        }
+      },
+      "required": [
+        "id",
+        "kind",
+        "ownerRole",
+        "resourceRef",
+        "unit",
+        "quantity",
+        "reserveAt",
+        "chargeAt",
+        "releaseRuleRef"
+      ]
+    },
+    "effect": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 96,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$"
+        },
+        "domain": {
+          "type": "string",
+          "enum": [
+            "CHARACTER_STATE",
+            "WORLD_STATE",
+            "RELATIONSHIP",
+            "REPUTATION",
+            "KARMA",
+            "KNOWLEDGE",
+            "RESOURCES"
+          ]
+        },
+        "ruleRef": {
+          "$ref": "#/$defs/versionedRef"
+        },
+        "trigger": {
+          "type": "string",
+          "enum": [
+            "SAME_TRANSACTION",
+            "AFTER_COMMITTED_FACT"
+          ]
+        },
+        "writeOwner": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 96,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$"
+        },
+        "factTopic": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 96,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$"
+        }
+      },
+      "required": [
+        "id",
+        "domain",
+        "ruleRef",
+        "trigger",
+        "writeOwner",
+        "factTopic"
+      ]
+    },
+    "outcome": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "enabled": {
+          "type": "boolean"
+        },
+        "description": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 500
+        },
+        "resultRuleRef": {
+          "$ref": "#/$defs/versionedRef"
+        },
+        "allowedEffectIds": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 96,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$"
+          },
+          "uniqueItems": true
+        },
+        "settlementPolicyRef": {
+          "$ref": "#/$defs/versionedRef"
+        }
+      },
+      "required": [
+        "enabled",
+        "description",
+        "allowedEffectIds",
+        "settlementPolicyRef",
+        "resultRuleRef"
+      ]
+    }
+  }
+}

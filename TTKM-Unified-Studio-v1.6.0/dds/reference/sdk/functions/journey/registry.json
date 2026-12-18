@@ -1,0 +1,88 @@
+{
+  "format": "TTKM.dds.registry",
+  "schemaVersion": "2.0.0",
+  "id": "dds.registry.reference.sdk.functions.journey",
+  "title": "Journey Functions",
+  "summary": "",
+  "children": [],
+  "entries": [
+    {
+      "id": "ttkm.journey.entry",
+      "title": "Bối cảnh nhập thế",
+      "kind": "sdk.function",
+      "summary": "Tính bối cảnh nhập thế của nhân vật.",
+      "path": "fn-entry.json",
+      "revision": 1,
+      "documentationStatus": "declared",
+      "implementationStatus": "implemented",
+      "references": [
+        {
+          "id": "ttkm.type.CharacterState",
+          "relation": "schema-ref"
+        },
+        {
+          "id": "ttkm.type.Context",
+          "relation": "schema-ref"
+        }
+      ],
+      "provenance": "TTKM-Declarative-Docs-v1.0.zip/sdk-catalog.json; byte-identical với TTKM-Architecture-2.0-Phase4.1.zip/architecture/phase3/TTKM-node-catalog.json.",
+      "sha256": "c21f7239c07efd4502c1ce4e6a7c72f9edbf694824af99dc7492815a3b1beee0"
+    },
+    {
+      "id": "ttkm.journey.calculate",
+      "title": "Hành trình",
+      "kind": "sdk.function",
+      "summary": "Tính vận trình, chỉ số runtime, chiến đấu và kỹ năng.",
+      "path": "fn-calculate.json",
+      "revision": 1,
+      "documentationStatus": "declared",
+      "implementationStatus": "implemented",
+      "references": [
+        {
+          "id": "ttkm.type.CharacterState",
+          "relation": "schema-ref"
+        },
+        {
+          "id": "ttkm.type.CombatStats",
+          "relation": "schema-ref"
+        },
+        {
+          "id": "ttkm.type.Context",
+          "relation": "schema-ref"
+        },
+        {
+          "id": "ttkm.type.EffectSet",
+          "relation": "schema-ref"
+        },
+        {
+          "id": "ttkm.type.RuntimeStats",
+          "relation": "schema-ref"
+        },
+        {
+          "id": "ttkm.type.SkillList",
+          "relation": "schema-ref"
+        }
+      ],
+      "provenance": "TTKM-Declarative-Docs-v1.0.zip/sdk-catalog.json; byte-identical với TTKM-Architecture-2.0-Phase4.1.zip/architecture/phase3/TTKM-node-catalog.json.",
+      "sha256": "5fd2ebecd8e9df273680a40450c203da8ed32fe7548665ca6cda187f4b01dae5"
+    },
+    {
+      "id": "ttkm.journey.responses",
+      "title": "Danh sách nhập thế",
+      "kind": "sdk.function",
+      "summary": "60 đáp ứng của tượng.",
+      "path": "fn-responses.json",
+      "revision": 1,
+      "documentationStatus": "declared",
+      "implementationStatus": "implemented",
+      "references": [
+        {
+          "id": "ttkm.type.Context",
+          "relation": "schema-ref"
+        }
+      ],
+      "provenance": "TTKM-Declarative-Docs-v1.0.zip/sdk-catalog.json; byte-identical với TTKM-Architecture-2.0-Phase4.1.zip/architecture/phase3/TTKM-node-catalog.json.",
+      "sha256": "80e404a21fe3ef765c94f388b1bf12d3b55d565c159cedb9cafb990a63cb4941"
+    }
+  ]
+}

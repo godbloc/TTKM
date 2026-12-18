@@ -1,0 +1,102 @@
+[
+  {
+    "id": "can",
+    "symbol": "☰",
+    "trigram": "Quẻ Càn",
+    "name": "Càn Thiên Kiếm Tông",
+    "element": "Kim • Dương",
+    "summary": "Lấy cương mãnh chí dương làm gốc, thiên về bạo kích đơn mục tiêu, phá vỡ phòng tuyến và áp chế khí thế.",
+    "gate": "Khai Môn",
+    "founder": "Phá Quân Chân Nhân",
+    "principle": "Tông chỉ (Đạo): Khai Thiên Tích Địa — Dùng chính khí thuần dương phá tan mọi chướng ngại, không lùi bước trước thiên cơ.",
+    "branches": []
+  },
+  {
+    "id": "khon",
+    "symbol": "☷",
+    "trigram": "Quẻ Khôn",
+    "name": "Khôn Địa Huyền Môn",
+    "element": "Thổ • Âm",
+    "summary": "Lấy hậu đức dung nạp làm đạo, nổi bật về khiên chắn bền bỉ, hồi phục sinh lực và trụ vững trước vây hãm.",
+    "gate": "Tử Môn",
+    "founder": "Huyền Minh Đạo Cô",
+    "principle": "Tông chỉ (Đạo): Hướng Tử Nhi Sinh — Thấu triệt lẽ sinh tử vô thường, coi thân xác như tro bụi nên không gì có thể làm tổn thương tâm trí.",
+    "branches": []
+  },
+  {
+    "id": "chan",
+    "symbol": "☳",
+    "trigram": "Quẻ Chấn",
+    "name": "Chấn Lôi Thần Phái",
+    "element": "Mộc • Dương Lôi",
+    "summary": "Lấy tốc độ và sấm sét làm phong cách chủ đạo, đột kích chớp nhoáng, gây tê liệt và dồn sát thương bất ngờ.",
+    "gate": "Thương Môn",
+    "founder": "Xích Tiêu Cư Sĩ",
+    "principle": "Tông chỉ (Đạo): Lôi Động Cửu Thiên — Tích tụ nội lực nơi tĩnh lặng, một khi bùng nổ thì nhanh như chớp giật, đánh thẳng vào sơ hở.",
+    "branches": []
+  },
+  {
+    "id": "ton",
+    "symbol": "☴",
+    "trigram": "Quẻ Tốn",
+    "name": "Tốn Phong Ảnh Các",
+    "element": "Mộc • Phong",
+    "summary": "Lấy linh hoạt biến ảo làm trọng tâm, sở trường né tránh, đánh rỉa cơ động, giải trừ khống chế và buff thân pháp.",
+    "gate": "Sinh Môn",
+    "founder": "Thanh Mộc Dược Vương",
+    "principle": "Tông chỉ (Đạo): Vạn Vật Sinh Trưởng — Trong chỗ tuyệt đường luôn có một tia sinh cơ; hóa giải sát khí bằng sự tuần hoàn bất tận của tự nhiên.",
+    "branches": []
+  },
+  {
+    "id": "kham",
+    "symbol": "☵",
+    "trigram": "Quẻ Khảm",
+    "name": "Khảm Thủy U Minh Cốc",
+    "element": "Thủy • Âm",
+    "summary": "Lấy nhu hòa thâm sâu làm thế mạnh, chuyên về làm chậm, rút nội lực, sát thương duy trì và kiểm soát nhịp giao tranh.",
+    "gate": "Hưu Môn",
+    "founder": "Bích Thủy Tiên Sinh",
+    "principle": "Tông chỉ (Đạo): Thượng Thiện Nhược Thủy — Mềm mại nhưng không gì cản nổi, lùi một bước để thu trọn thế công của thiên hạ vào lòng.",
+    "branches": [
+      "9. Nguyệt Hoa Cung (Thuộc nhánh Hưu Môn — Quẻ Khảm · Hành Thủy)"
+    ]
+  },
+  {
+    "id": "ly",
+    "symbol": "☲",
+    "trigram": "Quẻ Ly",
+    "name": "Ly Hỏa Phần Thiên Cung",
+    "element": "Hỏa • Minh",
+    "summary": "Lấy hỏa lực rực rỡ làm mũi nhọn, mạnh về thiêu đốt diện rộng, bạo kích phép thuật và bùng nổ sát thương.",
+    "gate": "Cảnh Môn",
+    "founder": "Huyễn Ảnh Nương Tử",
+    "principle": "Tông chỉ (Đạo): Tâm Quang Chiếu Ảnh — Mọi hình tướng trên đời đều là huyễn ảnh do vọng tâm sinh ra; làm chủ được ánh sáng thì làm chủ được cục diện.",
+    "branches": [
+      "10. Ly Hỏa Ni Am / Xích Liên Tinh Xá (Thuộc nhánh Cảnh Môn — Quẻ Ly · Hành Hỏa)"
+    ]
+  },
+  {
+    "id": "can_son",
+    "symbol": "☶",
+    "trigram": "Quẻ Cấn",
+    "name": "Cấn Sơn Bất Động Tự",
+    "element": "Thổ • Sơn",
+    "summary": "Lấy tĩnh chế động làm bản lĩnh, chuyên về phản đòn, kháng hiệu ứng khống chế và giữ vững vị trí then chốt.",
+    "gate": "Đỗ Môn",
+    "founder": "Thạch Bích Lão Nhân",
+    "principle": "Tông chỉ (Đạo): Bất Động Như Sơn — Đóng chặt lục căn, khóa kín yếu huyệt, lấy sự tĩnh tại tuyệt đối để triệt tiêu vạn biến.",
+    "branches": []
+  },
+  {
+    "id": "doai",
+    "symbol": "☱",
+    "trigram": "Quẻ Đoài",
+    "name": "Đoài Trạch Thanh Phong Kiếm Phái",
+    "element": "Kim • Nhuệ",
+    "summary": "Lấy kiếm thuật biến hóa sắc bén làm sở trường, kết hợp xuyên thấu, tăng sát thương chí mạng và buff nhịp xuất chiêu.",
+    "gate": "Kinh Môn",
+    "founder": "Vô Ngôn Hòa Thượng",
+    "principle": "Tông chỉ (Đạo): Nhất Hống Phá Vô Minh — Dùng âm thanh và chấn động đánh thẳng vào sự mê chấp của lòng người, phá tan mọi huyễn tượng.",
+    "branches": []
+  }
+]

@@ -1,0 +1,34 @@
+{
+  "format": "TTKM.PublisherModuleDeclaration",
+  "version": 1,
+  "id": "ttkm.world.building-editor",
+  "title": "World Building Editor",
+  "active": "1.0.0",
+  "releases": [
+    {
+      "release": "1.0.0",
+      "compatible": true,
+      "packageHash": "c379d286517f4c7b2125c9e7d4eac02c7da28f21c355ab4a9ab9748b963b2fc7",
+      "requires": {
+        "publisher": 1,
+        "sdkVersion": "2.0.0-alpha.3",
+        "sdkCatalogHash": "add5bf124557eca23b0b3e5ac4c1912ad3a1f0843376311fcd99185476f43940",
+        "worldVersion": "1.0.0-alpha.1",
+        "platformVersion": "1.0.0-alpha.4.1"
+      },
+      "apis": [
+        "platform/projects",
+        "world/list",
+        "world/building/read",
+        "world/building/example",
+        "world/building/save",
+        "world/building/deploy",
+        "world/legacy/import",
+        "world/entities",
+        "world/domains"
+      ],
+      "description": "Commit WorldBuilding data definitions and additive entities; deploy to independent World service; inspect runtime entities and domain events.",
+      "assetCount": 3
+    }
+  ]
+}

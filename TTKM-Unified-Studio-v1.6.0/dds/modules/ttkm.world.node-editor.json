@@ -1,0 +1,42 @@
+{
+  "format": "TTKM.PublisherModuleDeclaration",
+  "version": 1,
+  "id": "ttkm.world.node-editor",
+  "title": "World Node Editor",
+  "active": "1.0.0",
+  "releases": [
+    {
+      "release": "1.0.0",
+      "compatible": true,
+      "packageHash": "4b19d799a30c21c13e20a7bdfa97970322788a0731ee4360e13799358767d2e1",
+      "requires": {
+        "publisher": 1,
+        "sdkVersion": "2.0.0-alpha.3",
+        "sdkCatalogHash": "add5bf124557eca23b0b3e5ac4c1912ad3a1f0843376311fcd99185476f43940",
+        "worldVersion": "1.0.0-alpha.1",
+        "platformVersion": "1.0.0-alpha.4.1"
+      },
+      "apis": [
+        "world/info",
+        "world/catalog",
+        "world/demo",
+        "world/list",
+        "world/draft",
+        "world/runtime",
+        "world/compile",
+        "world/draft/save",
+        "world/deploy",
+        "world/enqueue",
+        "world/step",
+        "world/start",
+        "world/pause",
+        "platform/projects",
+        "platform/graphs",
+        "platform/graph",
+        "platform/project/create"
+      ],
+      "description": "Versioned Platform frontend using existing World API. No storage or algorithm changes.",
+      "assetCount": 4
+    }
+  ]
+}

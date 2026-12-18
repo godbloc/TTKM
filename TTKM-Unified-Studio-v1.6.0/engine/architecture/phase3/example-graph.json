@@ -1,0 +1,63 @@
+{
+  "format": "TTKM.platform.graph.example",
+  "graphVersion": 1,
+  "catalogHash": "add5bf124557eca23b0b3e5ac4c1912ad3a1f0843376311fcd99185476f43940",
+  "context": {
+    "now": "0620-01-01T00:00:00.000Z",
+    "seed": 17,
+    "id": "graph-character"
+  },
+  "nodes": [
+    {
+      "id": "create",
+      "functionId": "ttkm.character.create",
+      "functionVersion": 1,
+      "inputs": {
+        "input": {
+          "name": "Lý An",
+          "birthDate": "0600-01-01",
+          "gender": "nu"
+        }
+      },
+      "select": [
+        "state"
+      ]
+    },
+    {
+      "id": "snapshot",
+      "functionId": "ttkm.character.snapshot",
+      "functionVersion": 1,
+      "inputs": {},
+      "select": [
+        "stats"
+      ]
+    },
+    {
+      "id": "damage",
+      "functionId": "ttkm.combat.resolveElementalDamage",
+      "functionVersion": 1,
+      "inputs": {
+        "P": 100,
+        "A": 20,
+        "R": 10
+      },
+      "select": [
+        "damage",
+        "reflect",
+        "absorbed"
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "from": {
+        "node": "create",
+        "port": "state"
+      },
+      "to": {
+        "node": "snapshot",
+        "port": "state"
+      }
+    }
+  ]
+}

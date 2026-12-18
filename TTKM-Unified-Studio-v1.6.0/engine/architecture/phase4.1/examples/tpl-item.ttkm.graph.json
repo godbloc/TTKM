@@ -1,0 +1,51 @@
+{
+  "format": "TTKM.platform.graph",
+  "graphVersion": 1,
+  "id": "tpl-item",
+  "name": "Tạo vật phẩm",
+  "catalogHash": "add5bf124557eca23b0b3e5ac4c1912ad3a1f0843376311fcd99185476f43940",
+  "context": {
+    "now": "0620-01-01T00:00:00.000Z",
+    "seed": 17,
+    "id": "game-character"
+  },
+  "nodes": [
+    {
+      "id": "item",
+      "kind": "game",
+      "templateId": "game.item.create",
+      "templateVersion": 1,
+      "x": 80,
+      "y": 60,
+      "inputs": {
+        "id": "linh-thao",
+        "name": "Linh thảo",
+        "category": "material",
+        "rarity": "common",
+        "stackLimit": 99,
+        "description": "Nguyên liệu",
+        "value": 5
+      }
+    },
+    {
+      "id": "output",
+      "kind": "output",
+      "name": "item",
+      "typeId": "ttkm.type.GameItem",
+      "x": 420,
+      "y": 60
+    }
+  ],
+  "edges": [
+    {
+      "from": {
+        "node": "item",
+        "port": "item"
+      },
+      "to": {
+        "node": "output",
+        "port": "value"
+      }
+    }
+  ]
+}

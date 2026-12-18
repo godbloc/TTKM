@@ -1,0 +1,54 @@
+{
+  "format": "TTKM.dds.registry",
+  "schemaVersion": "2.0.0",
+  "id": "dds.registry.reference.sdk.functions.koan",
+  "title": "Koan Functions",
+  "summary": "",
+  "children": [],
+  "entries": [
+    {
+      "id": "ttkm.koan.resolve",
+      "title": "Giải công án",
+      "kind": "sdk.function",
+      "summary": "Đắc quả một công án; Engine kiểm tra điều kiện.",
+      "path": "fn-resolve.json",
+      "revision": 1,
+      "documentationStatus": "declared",
+      "implementationStatus": "implemented",
+      "references": [
+        {
+          "id": "ttkm.type.CharacterState",
+          "relation": "schema-ref"
+        },
+        {
+          "id": "ttkm.type.Context",
+          "relation": "schema-ref"
+        }
+      ],
+      "provenance": "TTKM-Declarative-Docs-v1.0.zip/sdk-catalog.json; byte-identical với TTKM-Architecture-2.0-Phase4.1.zip/architecture/phase3/TTKM-node-catalog.json.",
+      "sha256": "6626c01e1ea9b36ffbc351b23f16f6a08fc2d67cd33a0e2a39b36d522a1eada8"
+    },
+    {
+      "id": "ttkm.koan.inspect",
+      "title": "Kiểm tra công án",
+      "kind": "sdk.function",
+      "summary": "Tính tiến độ công án và huyền công.",
+      "path": "fn-inspect.json",
+      "revision": 1,
+      "documentationStatus": "declared",
+      "implementationStatus": "implemented",
+      "references": [
+        {
+          "id": "ttkm.type.CharacterState",
+          "relation": "schema-ref"
+        },
+        {
+          "id": "ttkm.type.Context",
+          "relation": "schema-ref"
+        }
+      ],
+      "provenance": "TTKM-Declarative-Docs-v1.0.zip/sdk-catalog.json; byte-identical với TTKM-Architecture-2.0-Phase4.1.zip/architecture/phase3/TTKM-node-catalog.json.",
+      "sha256": "011973e65017ab501e5b2798eaf689f97663b8fede7092b4184243ca52e12fbb"
+    }
+  ]
+}

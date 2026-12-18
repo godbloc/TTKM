@@ -1,0 +1,163 @@
+{
+  "id": "ttkm.combat.resolveElementalDamage",
+  "version": 1,
+  "category": "combat",
+  "title": "Sát thương ngũ hành",
+  "description": "Tách sát thương, phản lại và hấp thụ.",
+  "engineFunction": "resolveElementalDamage",
+  "effect": "read-only",
+  "domainGuard": false,
+  "context": {
+    "required": [
+      "now",
+      "seed"
+    ],
+    "schema": {
+      "$ref": "../../types/Context.json"
+    }
+  },
+  "inputs": [
+    {
+      "id": "P",
+      "direction": "input",
+      "required": true,
+      "schema": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 9007199254740991
+      },
+      "label": "Công",
+      "typeId": "json.number"
+    },
+    {
+      "id": "A",
+      "direction": "input",
+      "required": true,
+      "schema": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 9007199254740991
+      },
+      "label": "Hấp thụ",
+      "typeId": "json.number"
+    },
+    {
+      "id": "R",
+      "direction": "input",
+      "required": true,
+      "schema": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 9007199254740991
+      },
+      "label": "Phản xạ",
+      "typeId": "json.number"
+    }
+  ],
+  "outputs": [
+    {
+      "id": "damage",
+      "direction": "output",
+      "required": true,
+      "schema": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 9007199254740991
+      },
+      "label": "Sát thương",
+      "pointer": "/damage",
+      "typeId": "json.number"
+    },
+    {
+      "id": "reflect",
+      "direction": "output",
+      "required": true,
+      "schema": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 9007199254740991
+      },
+      "label": "Phản xạ",
+      "pointer": "/reflect",
+      "typeId": "json.number"
+    },
+    {
+      "id": "absorbed",
+      "direction": "output",
+      "required": true,
+      "schema": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 9007199254740991
+      },
+      "label": "Hấp thụ",
+      "pointer": "/absorbed",
+      "typeId": "json.number"
+    }
+  ],
+  "example": {
+    "P": 100,
+    "A": 20,
+    "R": 10
+  },
+  "kind": "function",
+  "execution": {
+    "transport": "ttkm-sdk-registry",
+    "method": "POST",
+    "path": "/api/v1/execute",
+    "stateWrites": false,
+    "deterministic": true
+  },
+  "inputSchema": {
+    "type": "object",
+    "properties": {
+      "P": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 9007199254740991
+      },
+      "A": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 9007199254740991
+      },
+      "R": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 9007199254740991
+      }
+    },
+    "required": [
+      "P",
+      "A",
+      "R"
+    ],
+    "additionalProperties": false
+  },
+  "outputSchema": {
+    "type": "object",
+    "properties": {
+      "damage": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 9007199254740991
+      },
+      "reflect": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 9007199254740991
+      },
+      "absorbed": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 9007199254740991
+      }
+    },
+    "required": [
+      "damage",
+      "reflect",
+      "absorbed"
+    ],
+    "additionalProperties": false
+  }
+}

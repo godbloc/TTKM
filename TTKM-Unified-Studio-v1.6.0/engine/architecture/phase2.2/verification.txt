@@ -1,0 +1,9 @@
+Node v24.24.0 (Linux).
+PASS Phase 1 hash baseline: 18 calculations, four catalogs, 38 exports, legacy Engine hash; optional original full fixture.
+PASS Phase 2 standalone: deterministic character creation, context validation, 34 canonical scripts, no duplicates.
+PASS standalone package copied outside SDK.
+PASS selected legacy tests (13): game-stats, trial, skills, character-engine, cultivation-effects, celestial, dialogue, sect-combat, matrix-price, database-bootstrap, database-runtime, web-api, game-sdk.
+PASS web API 15 endpoints and all 34 legacy algorithm URLs match source.
+PASS old Phase 2.1 saved character + forge stock opened via Phase 2.2 SDK manager in temporary ProgramData; same configured port/root.
+PASS all packaged data files identical, 34 original algorithms identical, original fixture identical.
+Not verified: all other tests, Windows UI, real ProgramData from user's PC, memory consumption.

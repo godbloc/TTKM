@@ -1,0 +1,28 @@
+{
+  "format": "TTKM.dds.registry",
+  "schemaVersion": "2.0.0",
+  "id": "dds.registry.reference.sdk.functions.catalog",
+  "title": "Catalog Functions",
+  "summary": "",
+  "children": [],
+  "entries": [
+    {
+      "id": "ttkm.catalog.masters",
+      "title": "Dữ liệu gốc",
+      "kind": "sdk.function",
+      "summary": "Danh mục kỹ thuật của Engine.",
+      "path": "fn-masters.json",
+      "revision": 1,
+      "documentationStatus": "declared",
+      "implementationStatus": "implemented",
+      "references": [
+        {
+          "id": "ttkm.type.Context",
+          "relation": "schema-ref"
+        }
+      ],
+      "provenance": "TTKM-Declarative-Docs-v1.0.zip/sdk-catalog.json; byte-identical với TTKM-Architecture-2.0-Phase4.1.zip/architecture/phase3/TTKM-node-catalog.json.",
+      "sha256": "9f15b10664f5acdc4d88eadb495a9905603f588cd012dc7195300eec0d189f84"
+    }
+  ]
+}

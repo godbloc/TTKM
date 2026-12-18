@@ -1,0 +1,283 @@
+{
+  "id": "ttkm.character.calculate",
+  "version": 1,
+  "category": "character",
+  "title": "Tính chỉ số",
+  "description": "Tính thiên mệnh, Bát Đồ và tăng trưởng theo thông số mô phỏng.",
+  "engineFunction": "calculate",
+  "effect": "read-only",
+  "domainGuard": false,
+  "context": {
+    "required": [
+      "now",
+      "seed"
+    ],
+    "schema": {
+      "$ref": "../../types/Context.json"
+    }
+  },
+  "inputs": [
+    {
+      "id": "birthDate",
+      "direction": "input",
+      "required": false,
+      "schema": {
+        "type": "string",
+        "format": "date",
+        "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+        "default": "2006-08-15"
+      },
+      "label": "Ngày sinh",
+      "typeId": "json.string"
+    },
+    {
+      "id": "gender",
+      "direction": "input",
+      "required": false,
+      "schema": {
+        "type": "string",
+        "enum": [
+          "nam",
+          "nu"
+        ],
+        "default": "nu"
+      },
+      "label": "Giới tính",
+      "typeId": "json.string"
+    },
+    {
+      "id": "layer",
+      "direction": "input",
+      "required": false,
+      "schema": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 60,
+        "default": 0
+      },
+      "label": "Tầng",
+      "typeId": "json.integer"
+    },
+    {
+      "id": "level",
+      "direction": "input",
+      "required": false,
+      "schema": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 120,
+        "default": 1
+      },
+      "label": "Level",
+      "typeId": "json.integer"
+    },
+    {
+      "id": "points",
+      "direction": "input",
+      "required": false,
+      "schema": {
+        "type": "array",
+        "items": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 30
+        },
+        "minItems": 8,
+        "maxItems": 8,
+        "default": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "label": "8 điểm Hoán Mạch",
+      "typeId": "json.array[json.integer]"
+    },
+    {
+      "id": "minute",
+      "direction": "input",
+      "required": false,
+      "schema": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 1439,
+        "default": 720
+      },
+      "label": "Phút trong ngày",
+      "typeId": "json.integer"
+    }
+  ],
+  "outputs": [
+    {
+      "id": "result",
+      "direction": "output",
+      "required": true,
+      "schema": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": true
+      },
+      "label": "Kết quả",
+      "pointer": "",
+      "typeId": "json.object"
+    },
+    {
+      "id": "stats",
+      "direction": "output",
+      "required": true,
+      "schema": {
+        "$ref": "../../types/BaseStats.json"
+      },
+      "label": "Bát Đồ",
+      "pointer": "/growth/stats",
+      "typeId": "ttkm.type.BaseStats"
+    },
+    {
+      "id": "astro",
+      "direction": "output",
+      "required": true,
+      "schema": {
+        "$ref": "../../types/Astro.json"
+      },
+      "label": "Thiên mệnh",
+      "pointer": "/astro",
+      "typeId": "ttkm.type.Astro"
+    },
+    {
+      "id": "elements",
+      "direction": "output",
+      "required": true,
+      "schema": {
+        "$ref": "../../types/Elements.json"
+      },
+      "label": "Ngũ hành",
+      "pointer": "/elements",
+      "typeId": "ttkm.type.Elements"
+    },
+    {
+      "id": "tuViRequirement",
+      "direction": "output",
+      "required": true,
+      "schema": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 9007199254740991
+      },
+      "label": "Tu vi cần",
+      "pointer": "/tuViRequirement",
+      "typeId": "json.number"
+    }
+  ],
+  "example": {
+    "birthDate": "2000-01-01",
+    "gender": "nam",
+    "level": 24,
+    "layer": 10
+  },
+  "kind": "function",
+  "execution": {
+    "transport": "ttkm-sdk-registry",
+    "method": "POST",
+    "path": "/api/v1/execute",
+    "stateWrites": false,
+    "deterministic": true
+  },
+  "inputSchema": {
+    "type": "object",
+    "properties": {
+      "birthDate": {
+        "type": "string",
+        "format": "date",
+        "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+        "default": "2006-08-15"
+      },
+      "gender": {
+        "type": "string",
+        "enum": [
+          "nam",
+          "nu"
+        ],
+        "default": "nu"
+      },
+      "layer": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 60,
+        "default": 0
+      },
+      "level": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 120,
+        "default": 1
+      },
+      "points": {
+        "type": "array",
+        "items": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 30
+        },
+        "minItems": 8,
+        "maxItems": 8,
+        "default": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "minute": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 1439,
+        "default": 720
+      }
+    },
+    "required": [],
+    "additionalProperties": false
+  },
+  "outputSchema": {
+    "type": "object",
+    "properties": {
+      "result": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": true
+      },
+      "stats": {
+        "$ref": "../../types/BaseStats.json"
+      },
+      "astro": {
+        "$ref": "../../types/Astro.json"
+      },
+      "elements": {
+        "$ref": "../../types/Elements.json"
+      },
+      "tuViRequirement": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 9007199254740991
+      }
+    },
+    "required": [
+      "result",
+      "stats",
+      "astro",
+      "elements",
+      "tuViRequirement"
+    ],
+    "additionalProperties": false
+  }
+}

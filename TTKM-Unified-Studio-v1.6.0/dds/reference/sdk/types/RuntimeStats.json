@@ -1,0 +1,179 @@
+{
+  "type": "object",
+  "properties": {
+    "HP": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 9007199254740991
+    },
+    "MP": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 9007199254740991
+    },
+    "ATK": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 9007199254740991
+    },
+    "DMG": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 9007199254740991
+    },
+    "AVD": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 9007199254740991
+    },
+    "CRT": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 9007199254740991
+    },
+    "Stamina": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 9007199254740991
+    },
+    "SPRecovery": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 9007199254740991
+    },
+    "SustainedAPS": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 9007199254740991
+    },
+    "EATK": {
+      "type": "object",
+      "properties": {
+        "Kim": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "Mộc": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "Thủy": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "Hỏa": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "Thổ": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        }
+      },
+      "required": [
+        "Kim",
+        "Mộc",
+        "Thủy",
+        "Hỏa",
+        "Thổ"
+      ],
+      "additionalProperties": false
+    },
+    "ERES": {
+      "type": "object",
+      "properties": {
+        "Kim": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "Mộc": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "Thủy": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "Hỏa": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "Thổ": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        }
+      },
+      "required": [
+        "Kim",
+        "Mộc",
+        "Thủy",
+        "Hỏa",
+        "Thổ"
+      ],
+      "additionalProperties": false
+    },
+    "effectiveResistance": {
+      "type": "object",
+      "properties": {
+        "Kim": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "Mộc": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "Thủy": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "Hỏa": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "Thổ": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        }
+      },
+      "required": [
+        "Kim",
+        "Mộc",
+        "Thủy",
+        "Hỏa",
+        "Thổ"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "HP",
+    "MP",
+    "ATK",
+    "DMG",
+    "AVD",
+    "CRT",
+    "Stamina",
+    "SPRecovery",
+    "SustainedAPS",
+    "EATK",
+    "ERES",
+    "effectiveResistance"
+  ],
+  "additionalProperties": true
+}

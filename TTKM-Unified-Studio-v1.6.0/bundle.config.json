@@ -1,0 +1,15 @@
+{
+  "format": "TTKM.UnifiedStudio.Config",
+  "version": 1,
+  "ports": {
+    "hub": 6990,
+    "sdk": 6970,
+    "platform": 6980,
+    "dds": 6992,
+    "world": 6991
+  },
+  "autoBuildDocs": true,
+  "watchPollMs": 1000,
+  "watchDebounceMs": 1800,
+  "openBrowser": true
+}

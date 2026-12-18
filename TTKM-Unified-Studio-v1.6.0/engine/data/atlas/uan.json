@@ -1,0 +1,212 @@
+[
+  {
+    "id": 1,
+    "group": "Thiên Uẩn",
+    "vong": "Chạy theo hào quang nhất thời, ngỡ sáng mãi không tắt",
+    "chan": "Thấy rõ nhật nguyệt có minh có hối, giữ tâm sáng ổn định",
+    "verse": "Ánh sáng thật không nằm ở sự rực rỡ nhất thời mà ở độ bền tĩnh."
+  },
+  {
+    "id": 2,
+    "group": "Thiên Uẩn",
+    "vong": "Sợ hãi bóng tối biến động, sinh tâm cuống cuồng tranh giành",
+    "chan": "Hiểu quy luật biến dịch là lẽ thường, lấy tĩnh chế động",
+    "verse": "Tối không phải là diệt, mà là chỗ ủ khí cho vòng mới."
+  },
+  {
+    "id": 3,
+    "group": "Thiên Uẩn",
+    "vong": "Cố đoán trước thiên cơ để khoe trí mưu tính",
+    "chan": "Biết điểm dừng (tri chỉ) trước thiên cơ, thuận thời hành xử",
+    "verse": "Thiên cơ không ở lời đoán mà ở chỗ ngưng khí đúng lúc."
+  },
+  {
+    "id": 4,
+    "group": "Thiên Uẩn",
+    "vong": "Cực đoan dương cương, dồn ép đến mức gãy gánh",
+    "chan": "Biết phản bản quy nguyên khi dương khí lên cao",
+    "verse": "Cương cực mà không biết thu, tất tự tổn hại căn cơ."
+  },
+  {
+    "id": 5,
+    "group": "Thiên Uẩn",
+    "vong": "Oán trách thời vận bất công, đổ lỗi cho hoàn cảnh",
+    "chan": "Quan sát vận thế như dòng nước chảy, tự điều chỉnh nhịp thở",
+    "verse": "Thời thế đổi thay liên tục; người làm chủ khí không bị cuốn trôi."
+  },
+  {
+    "id": 6,
+    "group": "Thiên Uẩn",
+    "vong": "Mê tín vào hình tướng quẻ tượng, bỏ quên thực chứng",
+    "chan": "Dùng quẻ tượng làm gương soi tâm, quay về nhất nguyên",
+    "verse": "Tượng là cầu nối, qua sông rồi thì không mang thuyền trên lưng."
+  },
+  {
+    "id": 7,
+    "group": "Thiên Uẩn",
+    "vong": "Tham cầu tốc thành, ép khí vượt ngưỡng kinh mạch",
+    "chan": "Tuần tự từng tầng (01→60), khí đầy tự nhiên thông suốt",
+    "verse": "Dục tốc bất đạt; khí mạch cần độ chín của thời gian."
+  },
+  {
+    "id": 8,
+    "group": "Thiên Uẩn",
+    "vong": "Bị biến cố lớn làm tán loạn thần thức",
+    "chan": "Giữ ngôi sao Bắc Đẩu trong tâm, bất động giữa vạn biến",
+    "verse": "Trời đất rung chuyển, tâm trụ trung cung thì không lay."
+  },
+  {
+    "id": 9,
+    "group": "Thiên Uẩn",
+    "vong": "Khoe khoang uy lực bên ngoài, hao tán chân khí",
+    "chan": "Tàng phong liễm khí, giấu sắc bén vào sự ôn hòa",
+    "verse": "Khí lộ ra ngoài thì mỏng; khí thu vào trong thì dày."
+  },
+  {
+    "id": 10,
+    "group": "Thiên Uẩn",
+    "vong": "Chấp chặt chu kỳ cũ, không dám đổi mới khi đã cạn",
+    "chan": "Biết cách làm mới (cách/cổ) trên nền tảng vững chắc",
+    "verse": "Giữ gốc không có nghĩa là giữ mãi lớp vỏ đã khô."
+  },
+  {
+    "id": 11,
+    "group": "Địa Uẩn",
+    "vong": "Tích tụ khí trọc, uất ức đè nén trong lồng ngực",
+    "chan": "Dẫn khí thông suốt, lắng lọc tạp khí về thanh minh",
+    "verse": "Khí uất hóa độc; khí thông hóa linh."
+  },
+  {
+    "id": 12,
+    "group": "Địa Uẩn",
+    "vong": "Đấu đá ngũ hành tương khắc đến kiệt quệ",
+    "chan": "Dùng tương sinh hóa giải tương khắc, điều hòa ngũ tạng",
+    "verse": "Khắc không phải để hủy diệt, mà để giữ cân bằng sinh trưởng."
+  },
+  {
+    "id": 13,
+    "group": "Địa Uẩn",
+    "vong": "Lệ thuộc ngoại vật, thiếu điểm tựa tự thân",
+    "chan": "Lấy đan điền và bản tâm làm gốc rễ vững chãi",
+    "verse": "Gốc sâu thì gió bão không lay được ngọn."
+  },
+  {
+    "id": 14,
+    "group": "Địa Uẩn",
+    "vong": "Cứng nhắc không chịu uốn nắn khi gặp trở ngại",
+    "chan": "Nhu hòa như nước, len lỏi vượt qua chướng ngại",
+    "verse": "Nước mềm thắng đá cứng nhờ kiên trì không ngừng."
+  },
+  {
+    "id": 15,
+    "group": "Địa Uẩn",
+    "vong": "Tham nhận quá tải khiến khí mạch ứ trệ",
+    "chan": "Biết tiết chế (quẻ Tiết) và bớt đi phần dư thừa (quẻ Tổn)",
+    "verse": "Bớt một phần vọng niệm là thêm một phần thanh khí."
+  },
+  {
+    "id": 16,
+    "group": "Địa Uẩn",
+    "vong": "Bị cám dỗ bởi lợi lộc bề mặt, quên mất căn nguyên",
+    "chan": "Thấy rõ thực – hư, giữ vững đạo lý làm gốc",
+    "verse": "Lợi trước mắt như sương mai, đạo gốc bền như núi."
+  },
+  {
+    "id": 17,
+    "group": "Địa Uẩn",
+    "vong": "Gặp nghịch cảnh sinh tâm oán hận, tự hạ thấp mình",
+    "chan": "Đứng vững như sơn nhạc, biến nghịch cảnh thành rèn luyện",
+    "verse": "Đá mài càng sắc, nghịch cảnh tôi luyện chân kim."
+  },
+  {
+    "id": 18,
+    "group": "Địa Uẩn",
+    "vong": "Chia rẽ nội khí, phân tán tâm lực ra nhiều hướng",
+    "chan": "Thống nhất ý chí và hơi thở về một mối quy nguyên",
+    "verse": "Một lòng chuyên nhất thắng vạn suy nghĩ phân tán."
+  },
+  {
+    "id": 19,
+    "group": "Địa Uẩn",
+    "vong": "Khép kín cực đoan, cô lập với vạn vật",
+    "chan": "Dung chứa mà không bị nhiễm ô, hòa nhập mà vẫn giữ tự chủ",
+    "verse": "Sen mọc trong bùn mà không vướng bùn."
+  },
+  {
+    "id": 20,
+    "group": "Địa Uẩn",
+    "vong": "Đẩy lưng (thôi bối) thành thói quen né tránh trách nhiệm",
+    "chan": "Đẩy lưng là dừng đúng lúc để nhường đường cho chân lý",
+    "verse": "Lùi một bước để thấy rõ toàn cục, không phải lùi vì sợ."
+  },
+  {
+    "id": 21,
+    "group": "Nhân Uẩn",
+    "vong": "Vọng tâm khởi động, tự vẽ ra quỷ dữ trong lòng",
+    "chan": "Soi sáng bằng chân tâm, tự thấy hư ảnh tan biến",
+    "verse": "Quỷ thần do tâm sinh; tâm sáng thì bóng tối tự tan."
+  },
+  {
+    "id": 22,
+    "group": "Nhân Uẩn",
+    "vong": "So sánh hơn thua, tự hào ngạo mạn khi nhỉnh hơn người",
+    "chan": "Bình đẳng vô ngã, coi mọi trải nghiệm là tấm gương",
+    "verse": "Tâm còn phân cao thấp là còn bị kẹt trong đối đãi."
+  },
+  {
+    "id": 23,
+    "group": "Nhân Uẩn",
+    "vong": "Vướng mắc lời khen chê, tâm dao động theo dư luận",
+    "chan": "Giữ tâm như giếng cổ lặng nước, không gợn sóng trước khen chê",
+    "verse": "Lời khen chê là gió thoảng; đạo tâm là bàn thạch."
+  },
+  {
+    "id": 24,
+    "group": "Nhân Uẩn",
+    "vong": "Chấp niệm vào danh xưng, công trạng và bản ngã",
+    "chan": "Buông xả chấp niệm (vô nhĩ vô ngã), hòa vào nhất nguyên",
+    "verse": "Buông được chấp ngã mới thấy trời đất rộng mở."
+  },
+  {
+    "id": 25,
+    "group": "Nhân Uẩn",
+    "vong": "Nóng vội khi chưa đủ lực, dễ sinh sai lầm",
+    "chan": "Chờ thời cơ chín muồi, hành động gọn ghẽ chính xác",
+    "verse": "Chín mới hái, đủ mới phát, tĩnh mới trúng."
+  },
+  {
+    "id": 26,
+    "group": "Nhân Uẩn",
+    "vong": "Sầu muộn vì những việc đã qua không thể vãn hồi",
+    "chan": "Sống trọn vẹn trong hơi thở và hành động hiện tại",
+    "verse": "Quá khứ đã qua, tương lai chưa tới, chỉ có hiện tại là thật."
+  },
+  {
+    "id": 27,
+    "group": "Nhân Uẩn",
+    "vong": "Dùng thuật xảo quyệt lấn át người khác",
+    "chan": "Lấy chân thành và chính khí làm gốc, tự nhiên cảm hóa",
+    "verse": "Chính khí tự có uy lực, không cần mưu kế nhỏ nhen."
+  },
+  {
+    "id": 28,
+    "group": "Nhân Uẩn",
+    "vong": "Tự mãn với tiểu thành, dừng bước giữa chừng",
+    "chan": "Khiêm cung cầu tiến, coi mỗi tầng là một khởi đầu mới",
+    "verse": "Đỉnh núi này là bậc thềm của dãy núi kế tiếp."
+  },
+  {
+    "id": 29,
+    "group": "Nhân Uẩn",
+    "vong": "Rối loạn khi gặp tình huống bất ngờ ngoài dự tính",
+    "chan": "Thần trí thanh minh, tùy cơ ứng biến không mất nhịp",
+    "verse": "Tâm không loạn thì biến hóa nào cũng thành cơ hội."
+  },
+  {
+    "id": 30,
+    "group": "Nhân Uẩn",
+    "vong": "Khép công pháp bằng sự mệt mỏi hoặc chấp thủ",
+    "chan": "Thu khí quy tức nhẹ nhàng, an nhiên trở về đời thường",
+    "verse": "Vô vi mà không gì không làm; quy tức mà khí vẫn lưu."
+  }
+]

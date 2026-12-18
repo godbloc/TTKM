@@ -1,0 +1,23 @@
+{
+  "format": "TTKM.dds.registry",
+  "schemaVersion": "2.0.0",
+  "id": "dds.registry.reference.domain",
+  "title": "Domain Boundaries",
+  "summary": "",
+  "children": [],
+  "entries": [
+    {
+      "id": "dds.domain.boundaries",
+      "title": "Ranh giới tri thức TTKM",
+      "kind": "reference",
+      "summary": "Bốn phần kinh, ranh giới và quy tắc bảo tồn",
+      "path": "boundaries.md",
+      "revision": 1,
+      "documentationStatus": "approved",
+      "implementationStatus": "unknown",
+      "references": [],
+      "provenance": "Chỉ dẫn chủ dự án trong các cuộc thảo luận TTKM",
+      "sha256": "54d3f5331a9741220d7290cb17d8faf607932acef34724222d325ed41c8e6010"
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "format": "TTKM.dds.registry",
+  "schemaVersion": "2.0.0",
+  "id": "dds.registry.reference.architecture",
+  "title": "Architecture",
+  "summary": "",
+  "children": [],
+  "entries": [
+    {
+      "id": "dds.arch.overview",
+      "title": "Ranh giới Engine / SDK / Platform",
+      "kind": "reference",
+      "summary": "Kiến trúc, context và storage; baseline Phase 4.1",
+      "path": "overview.md",
+      "revision": 1,
+      "documentationStatus": "declared",
+      "implementationStatus": "unknown",
+      "references": [
+        {
+          "id": "dds.release.phase4.1",
+          "relation": "version-pin"
+        }
+      ],
+      "provenance": "TTKM DDS v1.0; Phase 4.1 README",
+      "sha256": "8cfc49d13618e7a59970f0db3f7ac4e3373a54723079c8ced935e61d8670492a"
+    }
+  ]
+}

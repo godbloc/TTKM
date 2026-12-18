@@ -1,0 +1,98 @@
+{
+  "format": "TTKM.dds.registry",
+  "schemaVersion": "2.0.0",
+  "id": "dds.registry.reference.sdk.functions.huyen",
+  "title": "Huyen Functions",
+  "summary": "",
+  "children": [],
+  "entries": [
+    {
+      "id": "ttkm.huyen.forms",
+      "title": "28 thức",
+      "kind": "sdk.function",
+      "summary": "Tính danh sách thức và các đường lĩnh hội.",
+      "path": "fn-forms.json",
+      "revision": 1,
+      "documentationStatus": "declared",
+      "implementationStatus": "implemented",
+      "references": [
+        {
+          "id": "ttkm.type.CharacterState",
+          "relation": "schema-ref"
+        },
+        {
+          "id": "ttkm.type.Context",
+          "relation": "schema-ref"
+        }
+      ],
+      "provenance": "TTKM-Declarative-Docs-v1.0.zip/sdk-catalog.json; byte-identical với TTKM-Architecture-2.0-Phase4.1.zip/architecture/phase3/TTKM-node-catalog.json.",
+      "sha256": "09b71b75146d69eb5366a3107a4ab854e8075f8f409094ae6349663765b29ecd"
+    },
+    {
+      "id": "ttkm.huyen.resonance",
+      "title": "Cộng hưởng huyền công",
+      "kind": "sdk.function",
+      "summary": "Tính cộng hưởng bốn công án phân biệt theo thức.",
+      "path": "fn-resonance.json",
+      "revision": 1,
+      "documentationStatus": "declared",
+      "implementationStatus": "implemented",
+      "references": [
+        {
+          "id": "ttkm.type.Context",
+          "relation": "schema-ref"
+        },
+        {
+          "id": "ttkm.type.KoanRequirements",
+          "relation": "schema-ref"
+        }
+      ],
+      "provenance": "TTKM-Declarative-Docs-v1.0.zip/sdk-catalog.json; byte-identical với TTKM-Architecture-2.0-Phase4.1.zip/architecture/phase3/TTKM-node-catalog.json.",
+      "sha256": "0418167bc60d6e99c8a6a7bcfd739df78c6551448840c4f823a89b744a32e57a"
+    },
+    {
+      "id": "ttkm.huyen.cancel",
+      "title": "Hủy lĩnh hội",
+      "kind": "sdk.function",
+      "summary": "Tính trạng thái ứng viên; điều kiện và chữ ký do Engine xác thực.",
+      "path": "fn-cancel.json",
+      "revision": 1,
+      "documentationStatus": "declared",
+      "implementationStatus": "implemented",
+      "references": [
+        {
+          "id": "ttkm.type.CharacterState",
+          "relation": "schema-ref"
+        },
+        {
+          "id": "ttkm.type.Context",
+          "relation": "schema-ref"
+        }
+      ],
+      "provenance": "TTKM-Declarative-Docs-v1.0.zip/sdk-catalog.json; byte-identical với TTKM-Architecture-2.0-Phase4.1.zip/architecture/phase3/TTKM-node-catalog.json.",
+      "sha256": "e1597ccb13254f2e5fa5abefa41b0d57bc19d8b7759dd5234c825e46373c1476"
+    },
+    {
+      "id": "ttkm.huyen.claim",
+      "title": "Lĩnh hội",
+      "kind": "sdk.function",
+      "summary": "Tính trạng thái ứng viên; điều kiện và chữ ký do Engine xác thực.",
+      "path": "fn-claim.json",
+      "revision": 1,
+      "documentationStatus": "declared",
+      "implementationStatus": "implemented",
+      "references": [
+        {
+          "id": "ttkm.type.CharacterState",
+          "relation": "schema-ref"
+        },
+        {
+          "id": "ttkm.type.Context",
+          "relation": "schema-ref"
+        }
+      ],
+      "provenance": "TTKM-Declarative-Docs-v1.0.zip/sdk-catalog.json; byte-identical với TTKM-Architecture-2.0-Phase4.1.zip/architecture/phase3/TTKM-node-catalog.json.",
+      "sha256": "51da11d51d25c56513fb8457bafcaa75a1393e5e0f664b72c778f29027537605"
+    }
+  ]
+}

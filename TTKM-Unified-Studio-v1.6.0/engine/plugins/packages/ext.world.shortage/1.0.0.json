@@ -1,0 +1,110 @@
+{
+  "format": "TTKM.ExtensionPackage",
+  "functions": [],
+  "manifest": {
+    "dependencies": [
+      {
+        "id": "ext.world.market",
+        "version": "1.0.0"
+      }
+    ],
+    "description": "Example proposal from market tick; does not change world state.",
+    "engineVersion": "7.0.0-alpha.2.2",
+    "extensionApi": "1.0.0",
+    "id": "ext.world.shortage",
+    "kind": "addon",
+    "sdkVersion": "2.0.0-alpha.3",
+    "title": "Shortage Proposal (Demo)",
+    "version": "1.0.0"
+  },
+  "rules": [
+    {
+      "description": "Prototype threshold 1.25; emits a proposal, not a state mutation.",
+      "emits": "world.market.shortage.proposed",
+      "expressions": {
+        "pressure": {
+          "call": "ext.world.market.pressure",
+          "inputs": {
+            "demand": {
+              "input": "demand"
+            },
+            "supply": {
+              "input": "supply"
+            }
+          },
+          "output": "pressure"
+        },
+        "severity": {
+          "args": [
+            {
+              "args": [
+                {
+                  "call": "ext.world.market.pressure",
+                  "inputs": {
+                    "demand": {
+                      "input": "demand"
+                    },
+                    "supply": {
+                      "input": "supply"
+                    }
+                  },
+                  "output": "pressure"
+                },
+                1
+              ],
+              "op": "sub"
+            },
+            0,
+            1
+          ],
+          "op": "clamp"
+        }
+      },
+      "id": "shortage",
+      "inputs": {
+        "demand": {
+          "max": 1000000,
+          "min": 0,
+          "type": "number"
+        },
+        "supply": {
+          "max": 1000000,
+          "min": 0,
+          "type": "number"
+        }
+      },
+      "outputs": {
+        "pressure": {
+          "max": 2,
+          "min": 0,
+          "type": "number"
+        },
+        "severity": {
+          "max": 1,
+          "min": 0,
+          "type": "number"
+        }
+      },
+      "title": "Shortage proposal",
+      "topic": "world.market.tick",
+      "when": {
+        "args": [
+          {
+            "call": "ext.world.market.pressure",
+            "inputs": {
+              "demand": {
+                "input": "demand"
+              },
+              "supply": {
+                "input": "supply"
+              }
+            },
+            "output": "pressure"
+          },
+          1.25
+        ],
+        "op": "gt"
+      }
+    }
+  ]
+}

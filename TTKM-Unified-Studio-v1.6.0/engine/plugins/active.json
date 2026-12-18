@@ -1,0 +1,15 @@
+{
+  "format": "TTKM.ExtensionSelection",
+  "active": [
+    {
+      "id": "ext.world.market",
+      "version": "1.0.0",
+      "packageHash": "99039aff2bf89d268c78aa4c617750c39e5b9694afe692c3ac705c3fff7b89a0"
+    },
+    {
+      "id": "ext.world.shortage",
+      "version": "1.0.0",
+      "packageHash": "31cd993fdaab6ba6101c76c4afb56f952eb5fc943604c70451c57d891d3c90c1"
+    }
+  ]
+}

@@ -1,0 +1,140 @@
+{
+  "id": "ttkm.character.destinyPreview",
+  "version": 1,
+  "category": "character",
+  "title": "Xem trước Tam Nguyên",
+  "description": "Tính trước thiên mệnh theo thời gian trong context.",
+  "engineFunction": "destinyPreview",
+  "effect": "read-only",
+  "domainGuard": false,
+  "context": {
+    "required": [
+      "now",
+      "seed"
+    ],
+    "schema": {
+      "$ref": "../../types/Context.json"
+    }
+  },
+  "inputs": [
+    {
+      "id": "input",
+      "direction": "input",
+      "required": true,
+      "schema": {
+        "$ref": "../../types/CharacterInput.json"
+      },
+      "label": "Thông tin nhân vật",
+      "typeId": "ttkm.type.CharacterInput"
+    },
+    {
+      "id": "balanceMode",
+      "direction": "input",
+      "required": false,
+      "schema": {
+        "$ref": "../../types/BalanceMode.json",
+        "default": "balanced"
+      },
+      "label": "Cân bằng",
+      "typeId": "ttkm.type.BalanceMode"
+    }
+  ],
+  "outputs": [
+    {
+      "id": "result",
+      "direction": "output",
+      "required": true,
+      "schema": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": true
+      },
+      "label": "Kết quả",
+      "pointer": "",
+      "typeId": "json.object"
+    },
+    {
+      "id": "astro",
+      "direction": "output",
+      "required": true,
+      "schema": {
+        "$ref": "../../types/Astro.json"
+      },
+      "label": "Thiên mệnh",
+      "pointer": "/astro",
+      "typeId": "ttkm.type.Astro"
+    },
+    {
+      "id": "destiny",
+      "direction": "output",
+      "required": true,
+      "schema": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": true
+      },
+      "label": "Tam Nguyên",
+      "pointer": "/destiny",
+      "typeId": "json.object"
+    }
+  ],
+  "example": {
+    "input": {
+      "name": "Lý An",
+      "birthDate": "0600-01-01",
+      "gender": "nu"
+    }
+  },
+  "kind": "function",
+  "execution": {
+    "transport": "ttkm-sdk-registry",
+    "method": "POST",
+    "path": "/api/v1/execute",
+    "stateWrites": false,
+    "deterministic": true
+  },
+  "inputSchema": {
+    "type": "object",
+    "properties": {
+      "input": {
+        "$ref": "../../types/CharacterInput.json"
+      },
+      "balanceMode": {
+        "$ref": "../../types/BalanceMode.json",
+        "default": "balanced"
+      }
+    },
+    "required": [
+      "input"
+    ],
+    "additionalProperties": false
+  },
+  "outputSchema": {
+    "type": "object",
+    "properties": {
+      "result": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": true
+      },
+      "astro": {
+        "$ref": "../../types/Astro.json"
+      },
+      "destiny": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": true
+      }
+    },
+    "required": [
+      "result",
+      "astro",
+      "destiny"
+    ],
+    "additionalProperties": false
+  }
+}

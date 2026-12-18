@@ -1,0 +1,11 @@
+{
+  "name": "ttkm-engine",
+  "version": "6.7.37",
+  "private": true,
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "scripts": {
+    "start": "node server.cjs"
+  }
+}

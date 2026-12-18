@@ -1,0 +1,4 @@
+{
+  "allowedOrigins": ["https://ttkm.xnest.info"],
+  "maxBodyBytes": 65536
+}

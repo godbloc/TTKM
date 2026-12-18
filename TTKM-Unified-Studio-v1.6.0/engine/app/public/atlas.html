@@ -1,0 +1,280 @@
+<!doctype html><html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dư Địa Chí · TTKM</title><link rel="stylesheet" href="/html/sdk/ui.css">
+<style>
+body{max-width:1480px;background:radial-gradient(ellipse at 30% 0,#21423b,transparent 50%),#101c1b;font-size:15px}
+h1,h2,h3{font-family:Georgia,serif;line-height:1.2;color:var(--gold);margin:10px 0}h1{font-size:42px;font-weight:400}
+small,label{color:#9ed4bf}nav{margin-bottom:18px}.layout{display:grid;grid-template-columns:255px minmax(0,1fr) minmax(340px,1fr);gap:14px;align-items:start}
+button,input,select,textarea{font:inherit;border-radius:8px;padding:8px 11px;max-width:100%}
+select,input,textarea{background:#10201d;color:var(--ink);border:1px solid #426158;width:100%;margin:5px 0}
+button{font-weight:600}button.alt{background:#122421;color:#c8e4d6;border:1px solid #38594e;text-align:left}button.active,button:hover{background:#eaca93;color:#152820}button:disabled{opacity:.5}
+.panel{padding:17px}.row{gap:7px}textarea{min-height:78px}summary{cursor:pointer;color:#e7c994}article{padding:10px 0;border-top:1px solid #3b554b;white-space:pre-wrap}
+#list{max-height:65vh;overflow:auto}#list button{width:100%;margin:3px 0}#list span{display:block;font-size:12px;opacity:.85}
+#menu{padding:12px 0}#notice{color:#f7c490}#trial p,#detail p{margin:8px 0}#track{display:grid;grid-template-columns:repeat(10,1fr);gap:3px;margin:10px 0}
+#track button{padding:4px 0;text-align:center;font-size:13px}#track .lit{background:#87caaa;color:#102421}#track .here{outline:2px solid var(--gold)}
+.quote{padding:11px 15px;background:#122321;border-left:3px solid var(--gold);margin:10px 0}.me{padding-left:18px;color:#e6c99e}
+#choices button{display:block;width:100%;margin:7px 0}.head{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}
+@media(max-width:1080px){.layout{grid-template-columns:230px minmax(0,1fr)}#lab{grid-column:2}#list{max-height:42vh}}
+@media(max-width:700px){.layout{display:block}.panel{margin-bottom:12px}#list{max-height:180px}h1{font-size:34px}}
+</style>
+<nav><a href="/">TTKM / ENGINE</a><a href="/danh-nhan/">Danh Nhân Chí</a><a href="/narrative/">Xưởng cốt truyện</a><a href="/dialogue/">Ngôn Hành</a><a href="#lab">Thử nhiệm vụ</a><a href="/ale/">ALE · Cổ Phong Chi Địa</a></nav>
+<div class="head"><div><small>THÔI BỐI TÂM KINH　/　ĐỊA DANH VÀ TRUYỀN THỪA</small><h1>Dư Địa Chí</h1><small>TTKM v6.7.37 · <a href="/health">Kiểm tra server</a></small></div><div id="summary"></div></div>
+<div id="menu" class="row"></div><div id="notice" role="status"></div>
+<div class="layout">
+<aside class="panel"><input id="query" placeholder="Tìm địa danh, NPC…" aria-label="Tìm kiếm"><select id="region" aria-label="Phân vùng"></select><div id="list"></div></aside>
+<section class="panel" id="detail"></section>
+<section class="panel" id="lab"><small>LAB　/　NGŨ ĐẠO VẤN TÂM</small><h2 id="where"></h2>
+<label>Điểm khảo nghiệm<select id="site"></select></label>
+<label>Danh nhân tại địa phương<select id="npc"></select></label>
+<label>Hồ sơ luyện tập<select id="profile"></select></label>
+<div class="row" id="paths"></div><div id="gift"></div>
+<div id="track"></div><small id="meter"></small><div id="trial"></div><div id="choices"></div>
+<div class="row"><button id="back" class="alt">Lùi bước</button><button id="replay" class="alt">Thử lại</button><button id="export" class="alt">Xuất JSON</button></div>
+<p><small>Điểm thử lưu trên trình duyệt, mỗi Uẩn chỉ tính một lần cho từng dòng và hồ sơ. Không cấp Căn Thức hoặc sửa chỉ số thật.</small></p>
+</section></div>
+<details class="panel" id="siteEditor"><summary>Thêm di tích và khảo nghiệm · ALE + AI</summary>
+<form id="add"><div class="cards"><label>Thuộc địa danh<select id="parent"></select></label><label>Phân loại<select id="kind"><option>Tàn Cổ Động</option><option>Thiên Các</option><option>Địa Khố</option><option>Di tích</option></select></label><label>Uẩn<select id="uan"></select></label></div>
+<label>Tên địa điểm<input id="name" data-ale="PLACE" required maxlength="100"></label>
+<section class="panel" style="margin:12px 0;border-left:3px solid #d6b778">
+<strong>ALE · Soạn khảo nghiệm</strong>
+<p>Để trống tên để ALE tự đặt hoặc nhập tên như Phong Nguyệt U Minh Động. Chọn Uẩn ở trên để định hướng hai lựa chọn.</p>
+<div class="cards"><label>Nguồn soạn<select id="writer"><option value="">ALE nội bộ · Không gửi dữ liệu</option></select></label>
+<label>Phần cần viết<select id="part"><option value="all">Cả bốn phần</option><option value="history">Tích lịch</option><option value="v">Vọng</option><option value="c">Chân</option><option value="result">Thành quả</option></select></label></div>
+<small id="providerNote"></small> <a href="/ai-builder/" target="_blank">Cấu hình AI ↗</a>
+<div class="row"><button type="button" id="rollSite">Sinh tên mới</button><button type="button" id="sitePreview">Giải nghĩa và xem prompt</button><button type="button" class="primary" id="writeSite">Soạn và điền mẫu</button><button type="button" id="undoSite" disabled>Hoàn tác</button></div>
+<p id="siteStatus" role="status"></p><div id="siteTerms"></div>
+<details id="siteSource"><summary>Nguồn sáng tác · Quy tắc · JSON</summary><pre style="white-space:pre-wrap;overflow-wrap:anywhere" id="sitePrompt"></pre></details>
+</section>
+<div class="cards"><label>Tích lịch và tình huống<textarea required id="history" data-ale="HISTORY"></textarea></label><label>Lựa chọn theo Vọng<textarea required id="v" data-ale="VONG"></textarea></label><label>Lựa chọn hướng Chân<textarea required id="c" data-ale="CHAN"></textarea></label><label>Thành quả khi giải quyết<textarea required id="result" data-ale="RESULT"></textarea></label></div>
+<button>Lưu vào Dư Địa Chí</button><p id="added" role="status"></p></form></details>
+<p><small>Nguồn · Thôi bối bát đề tự · THÔI BỐI TÂM CHINH HOÀN CHU · Bát Môn và nhân danh TTKM. Các tình huống khảo nghiệm là nội dung Lab sáng tác.</small></p>
+<script>
+'use strict'
+const $=id=>document.getElementById(id),base='/api/chan-nhan/atlas',q=new URLSearchParams(location.search)
+let db,place,site,path='THƯƠNG',mode='Địa danh',selection,steps=[],latest,epoch=0,ledger={},players=[]
+const tabs=['Địa danh','Ngũ Trang','Môn phái','Tích lịch','Bí cảnh','30 Uẩn']
+const note=t=>$('notice').textContent=t
+const normalize=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/gi,'d').toLowerCase()
+const el=(w,k,t)=>{const x=document.createElement(k);if(t!=null)x.textContent=t;w.append(x);return x}
+function clear(id){$(id).replaceChildren();return $(id)}
+function button(w,t,fn,active=false){const b=el(w,'button',t);b.className=active?'active':'alt';b.type='button';b.onclick=fn;return b}
+function link(w,t,url){const a=el(w,'a',t);a.href=url;return a}
+function opts(f,rows){f.replaceChildren();for(const [id,t] of rows)f.add(new Option(t,id))}
+function detail(w,t,arr){const b=el(w,'details');el(b,'summary',t);for(const s of arr.filter(Boolean))el(b,'p',s)}
+function row(w){const x=el(w,'div');x.className='row';return x}
+async function api(p,v){
+ const r=await fetch(p,v?{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(v)}:{cache:'no-store'})
+ const d=await r.json();if(!r.ok)throw Error(d.error||d.message||r.status);return d
+}
+const town=id=>db.places.find(x=>x.id===id)
+function items(){
+ const rows=[db.places,db.estates,db.sects,db.lore,db.sites,db.uan][tabs.indexOf(mode)]
+ return rows.map((x,i)=>{
+ const ids=x.places||x.place&&[x.place]||x.uan&&typeof x.uan==='string'&&[]||[]
+ const parent=town(x.place)
+ const title=x.name||x.names?.[0]||x.group+' · '+x.id
+ const tag=[x.region+' · '+x.element,x.region,x.gate+' · '+x.trigram,ids.map(id=>town(id).name).join(' · '),x.kind+' · '+parent?.name,'Vọng · '+x.vong?.slice(0,22)][tabs.indexOf(mode)]
+ return {x,i,title,tag,ids}
+ }).filter(({x,tag,ids})=>(!$('region').value||x.region===$('region').value||ids.some(id=>town(id).region===$('region').value))&&normalize(JSON.stringify(x)+tag).includes(normalize($('query').value.trim())))
+}
+function list(){
+ const w=clear('list'),arr=items()
+ if(!arr.length)el(w,'p','Không có mục phù hợp.')
+ for(const a of arr){const b=button(w,a.title,()=>select(a.x),selection===a.x);el(b,'span',a.tag)}
+}
+function tab(t,x){
+ mode=t;const bar=clear('menu');for(const a of tabs)button(bar,a,()=>tab(a),a===mode)
+ $('query').value='';$('region').value='';$('region').hidden=['Môn phái','30 Uẩn'].includes(t)
+ select(x||items()[0].x)
+}
+function jump(w,t){button(w,t.name,()=>tab('Địa danh',t))}
+function npcLinks(w,n){
+ const g=row(w);link(g,n.name+' ↗','/danh-nhan/?npc='+encodeURIComponent(n.id))
+ link(g,'Hỏi chuyện','/dialogue/?person='+encodeURIComponent(n.id))
+ link(g,'Dựng truyện','/narrative/?id='+encodeURIComponent(n.id))
+}
+function describeTown(w,t){
+ el(w,'small',t.code+'　/　'+t.region+' · '+t.element)
+ el(w,'h2',t.name);el(w,'strong',t.theme);el(w,'p',t.info)
+ const estate=db.estates.find(x=>x.region===t.region)
+ button(w,t.estate+' ↗',()=>tab('Ngũ Trang',estate))
+ if(t.legacy==='CENTRAL'&&t.region!=='Trung Ương')el(w,'p','Giữ ID nhân danh cũ tại Trung Nguyên. Dư Địa Chí dùng vùng phương Nam theo Bát đề tự.')
+ if(t.office)detail(w,'Ti phường và luyện đồ',[t.office,t.zone,t.terrain,t.resource])
+ el(w,'h3',t.contact);el(w,'small',t.role+' · '+(t.draft?'NPC đề xuất':'Bát đề tự'))
+ if(t.personality)el(w,'p',t.personality)
+ if(t.quest)detail(w,'Nhiệm vụ gốc · '+t.quest.split(':')[0],[t.branch,t.quest,t.reward])
+ if(!t.residents.some(n=>n.id===t.contactId)){
+ const b=button(w,'Tạo hồ sơ dự thảo trong Danh Nhân Chí',async()=>{
+ b.disabled=true
+ try{const n=await api('/api/chan-nhan/save',{atlasPlace:t.id,revision:0});db=await api(base);tab('Địa danh',town(t.id));note('Đã tạo bản thảo '+n.name+' · '+n.id)}
+ catch(e){note(e.message);b.disabled=false}
+ })
+ el(w,'p','Ngày sinh, giới tính và chỉ số khi tạo là giả lập. Kiểm tra hồ sơ trước khi duyệt.')
+ }
+ const setLink=async(id,link)=>{
+  try{await api(base+'/bind',{npc:id,place:t.id,link});db=await api(base);tab('Địa danh',town(t.id));note(link?'Đã gắn nhân chứng.':'Đã gỡ vai trò nhân chứng.')}
+  catch(e){note(e.message)}
+ }
+ for(const n of t.residents){
+  npcLinks(w,n)
+  if(n.links.includes(t.id))button(w,'Gỡ nhân chứng · '+n.name,()=>setLink(n.id,false))
+ }
+ const available=db.npcs.filter(n=>!t.residents.some(a=>a.id===n.id))
+ if(available.length){
+  const label=el(w,'label','Nhân chứng từ Danh Nhân Chí'),f=el(label,'select')
+  opts(f,available.map(n=>[n.id,n.name+' · '+n.role+' · '+n.id.slice(-6)]))
+  if(available.some(n=>n.id===q.get('npc')))f.value=q.get('npc')
+  button(w,'Gắn với '+t.name,()=>setLink(f.value,true))
+ }
+ el(w,'h3','Dấu tích địa phương')
+ for(const a of db.sites.filter(x=>x.place===t.id))button(w,a.name,()=>tab('Bí cảnh',a))
+ for(const a of db.lore.filter(x=>x.places.includes(t.id)))button(w,a.name,()=>tab('Tích lịch',a))
+}
+function select(x){
+ selection=x;list();const w=clear('detail')
+ if(mode==='Địa danh'){describeTown(w,x);setTown(x);return}
+ el(w,'small',mode);el(w,'h2',x.name||x.names?.join(' / ')||x.group+' · '+x.id)
+ if(mode==='Ngũ Trang'){
+ for(const p of x.details)el(w,'p',p)
+ for(const t of db.places.filter(t=>t.region===x.region))jump(w,t)
+ const g=row(w);for(const o of db.sects.filter(o=>x.gates.includes(o.gate)))button(g,o.gate,()=>tab('Môn phái',o))
+ }else if(mode==='Môn phái'){
+ el(w,'h3',x.symbol+' '+x.gate+' · '+x.element);el(w,'strong','Tổ sư · '+x.founder)
+ for(const t of [x.principle,x.summary,...x.branches])el(w,'p',t)
+ for(const t of db.estates.filter(t=>t.gates.includes(x.gate)))button(w,t.names[0],()=>tab('Ngũ Trang',t))
+ for(const n of x.members)npcLinks(w,n)
+ }else if(mode==='Tích lịch'){
+ for(const t of x.text)el(w,'p',t)
+ el(w,'small','Điểm liên quan trong Lab');for(const id of x.places)jump(w,town(id))
+ }else if(mode==='Bí cảnh'){
+ el(w,'small',x.kind+' · '+(x.custom?'Tác giả bổ sung':'Đề xuất Lab'));el(w,'p',x.history);jump(w,town(x.place))
+ setTown(town(x.place),x)
+ }else{
+ for(const s of ['Vọng · '+x.vong,'Chân · '+x.chan,x.verse])el(w,'p',s)
+ for(const a of db.sites.filter(t=>t.uan===x.id))button(w,a.name,()=>tab('Bí cảnh',a))
+ setTown(town(db.sites.find(t=>t.uan===x.id).place),db.sites.find(t=>t.uan===x.id))
+ }
+ if(['Ngũ Trang','Môn phái','Tích lịch'].includes(mode))el(w,'p','Lab giữ địa danh đang thử. Chọn địa danh để đổi bối cảnh.')
+}
+function setTown(t,pick){
+ place=t;site=pick||db.sites.find(x=>x.place===place.id)
+ $('parent').value=t.id;$('where').textContent=t.name
+ opts($('site'),db.sites.filter(x=>x.place===t.id).map(x=>[x.id,x.kind+' · '+x.name]));$('site').value=site.id
+ const a=t.residents.map(n=>[n.id,n.name+' · '+n.role])
+ if(!t.residents.some(n=>n.id===t.contactId))a.unshift([t.contactId,t.contact+' · mẫu'])
+ opts($('npc'),a);if(a.some(([k])=>k===q.get('npc')))$('npc').value=q.get('npc')
+ play([])
+}
+const key=()=>JSON.stringify([$('profile').value,path])
+function progress(){
+ const p=db.paths[path],slot=ledger[key()]||{},t=clear('paths')
+ for(const a in db.paths)button(t,a,()=>{path=a;play([])},a===path)
+ const g=clear('gift');el(g,'h3',p.gift);el(g,'small',p.skill+' · '+p.dao)
+ const z=db.places.find(t=>t.code===p.start);button(g,'Khởi hành · '+z.name,()=>tab('Địa danh',z))
+ const w=clear('track')
+ for(const u of db.uan){
+ const b=button(w,u.id,()=>tab('30 Uẩn',u));if(slot[u.id])b.classList.add('lit');if(site.uan===u.id)b.classList.add('here')
+ b.title=u.group+' · '+u.vong
+ }
+ $('meter').textContent=Object.keys(slot).length+'/30 Uẩn · Điểm rèn '+Object.keys(slot).length+' · '+db.uan[site.uan-1].group+' '+site.uan
+}
+async function play(next){
+ const request=++epoch
+ const body={site:site.id,path,npc:$('npc').value,steps:next}
+ clear('choices');clear('trial');latest=null;$('export').disabled=true
+ try{
+ const r=await api(base+'/trial',body)
+ if(request!==epoch)return
+ latest=r;steps=next;$('export').disabled=false;$('back').disabled=!steps.length
+ const w=$('trial')
+ for(const a of r.log){
+ const d=el(w,'div');d.className=a.who==='Bạn'?'me':'quote';el(d,'small',a.who);el(d,'p',a.text)
+ }
+ if(r.insight){
+ const slot=ledger[key()]??={}
+ const first=!slot[r.uan]
+ if(first)slot[r.uan]={npc:r.npc,site:r.site,proof:r.proof,steps}
+ try{localStorage.setItem('TTKM.ddc.1',JSON.stringify(ledger))}catch{note('Bộ nhớ trình duyệt bị chặn. Hãy xuất JSON để giữ kết quả.')}
+ el(w,'strong',first?'+1 điểm rèn · '+r.gift:'Đã ghi Uẩn này · Không cộng lặp')
+ const u=db.uan.find(t=>!slot[t.id]);if(u)button(w,'Uẩn chưa hoàn thành · '+u.id,()=>tab('30 Uẩn',u))
+ }
+ for(const [id,label] of r.options)button($('choices'),label,()=>play([...steps,id]))
+ progress()
+ }catch(e){note(e.message)}
+}
+async function init(){
+ db=await api(base);players=await api('/api/portraits')
+ try{ledger=JSON.parse(localStorage.getItem('TTKM.ddc.1')||'{}')}catch{}
+ opts($('region'),[['','Tất cả vùng'],...db.estates.map(t=>[t.region,t.region])])
+ opts($('profile'),[['lab','Khách thử'],...players.map(n=>[n.id+'@'+n.life,n.name+' · '+n.dao])])
+ opts($('parent'),db.places.map(t=>[t.id,t.name]))
+ opts($('uan'),db.uan.map(t=>[t.id,t.id+' · '+t.group+' · '+t.vong]))
+ $('summary').textContent=db.places.length+' địa danh　·　5 Trang　·　8 Môn　·　'+db.sites.length+' điểm thử'
+ $('query').oninput=$('region').onchange=list
+ $('site').onchange=()=>{site=db.sites.find(t=>t.id===$('site').value);play([])}
+ $('npc').onchange=()=>play([])
+ $('profile').onchange=()=>{const n=players.find(a=>a.id+'@'+a.life===$('profile').value);path=Object.keys(db.paths).find(k=>db.paths[k].dao===n?.dao)||path;play([])}
+ $('back').onclick=()=>play(steps.slice(0,-1));$('replay').onclick=()=>play([])
+ $('export').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({profile:$('profile').value,latest,steps,ledger:ledger[key()]},null,2)],{type:'application/json'}));a.download='Du-Dia-Chi-'+place.code+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1500)}
+ $('add').onsubmit=async e=>{
+ e.preventDefault()
+ try{const t=await api(base+'/add',{place:$('parent').value,uan:+$('uan').value,...Object.fromEntries(['kind','name','history','v','c','result'].map(k=>[k,$(k).value]))})
+ db.sites.push(t);$('summary').textContent=db.places.length+' địa danh　·　5 Trang　·　8 Môn　·　'+db.sites.length+' điểm thử';$('added').textContent='Đã lưu '+t.name;tab('Bí cảnh',t);$('lab').scrollIntoView()}
+ catch(err){$('added').textContent=err.message}
+ }
+ const n=q.get('npc'),t=db.places.find(t=>t.residents.some(a=>a.id===n))
+ tab('Địa danh',t||town(q.get('place'))||db.places[11])
+ if(n&&!t){const o=db.sects.find(o=>o.members.some(a=>a.id===n));if(o)tab('Môn phái',o);else note('Chọn trấn rồi gắn nhân chứng từ Danh Nhân Chí.')}
+}
+init().catch(e=>note(e.message))
+</script>
+
+<script type="text/javascript">;(()=>{
+ const el=id=>document.getElementById(id),fields=['name','history','v','c','result']
+ const msg=s=>el('siteStatus').textContent=s
+ const form=el('add'),provider=el('writer'),save=form.querySelector('button:not([type])')
+ const read=()=>Object.fromEntries(fields.map(k=>[k,el(k).value]))
+ const params=()=>({...read(),place:el('parent').value,kind:el('kind').value,uan:+el('uan').value,field:el('part').value,providerId:provider.value})
+ let undo=null,busy=false
+ function reset(){el('siteTerms').replaceChildren();el('sitePrompt').textContent='';msg('')}
+ function clearUndo(){undo=null;el('undoSite').disabled=true}
+ form.addEventListener('input',reset)
+ form.addEventListener('submit',e=>{if(busy){e.preventDefault();e.stopImmediatePropagation()}else clearUndo()},true)
+ el('undoSite').onclick=()=>{if(undo){for(const [k,v] of Object.entries(undo))el(k).value=v;clearUndo();reset();msg('Đã khôi phục nội dung trước khi soạn.')}}
+ if(location.hash==="#siteEditor")el("siteEditor").open=true
+ const local=['127.0.0.1','localhost'].includes(location.hostname)
+ async function providers(){
+  if(!local){el('providerNote').textContent='Mở trên localhost để dùng AI.';return}
+  const list=await api('/api/ai/providers')
+  for(const p of list){
+   const o=new Option(p.name+' · '+p.model,p.id);o.disabled=!p.keyReady&&!p.allowNoKey;provider.add(o)
+  }
+  el('providerNote').textContent='Khi chọn AI, prompt và các phần giữ lại sẽ được gửi đến Provider đó.'
+ }
+ providers().catch(e=>el('providerNote').textContent=e.message)
+ const actions=['rollSite','sitePreview','writeSite']
+ async function run(which){
+  if(busy)return
+  const v=params(),snapshot=JSON.stringify(v),roll=which==='rollSite',write=which==='writeSite'
+  const changed=write?(v.field==='all'?fields.slice(1):[v.field]):[]
+  if(roll||!v.name.trim())changed.push('name')
+  if(changed.some(k=>v[k].trim())&&!confirm('Thay nội dung đã nhập ở phần được chọn?'))return
+  if(roll)v.name=''
+  const action=write?(v.providerId?'ai':'native'):'preview'
+  busy=true;save.disabled=true;el('undoSite').disabled=true
+  for(const id of actions)el(id).disabled=true
+  msg(action==='ai'?'Đang chờ AI soạn bản nháp…':'Đang tra thư viện…')
+  try{
+   const r=await api(action==='ai'?'/api/ai/site-draft':'/api/chan-nhan/atlas/draft',{...v,action})
+   if(snapshot!==JSON.stringify(params()))return msg('Biểu mẫu đã đổi. Đã bỏ phản hồi cũ.')
+   if(changed.length){undo=Object.fromEntries(changed.map(k=>[k,el(k).value]));for(const k of changed)el(k).value=k==='name'?r.name:r.values[k]}
+   el('siteTerms').replaceChildren()
+   for(const g of r.glossary){const p=document.createElement('p');p.textContent=g.term+' — '+(g.meaning||'Chưa có nghĩa trong thư viện');el('siteTerms').append(p)}
+   el('sitePrompt').textContent=r.prompt+(r.values?'\n\nBản nháp\n'+JSON.stringify(r.values,null,2):'')
+   el('siteSource').open=which==='sitePreview'
+   msg(write?'Đã điền từ '+(r.provider?.name||'ALE nội bộ')+'. Kiểm tra rồi bấm Lưu vào Dư Địa Chí.':'Đã tra nghĩa gợi hình. Chưa gửi tới AI.')
+  }catch(e){msg(e.message+' · Chưa thay đổi bản thảo.')}
+  finally{busy=false;save.disabled=false;el('undoSite').disabled=!undo;for(const id of actions)el(id).disabled=false}
+ }
+ for(const id of actions)el(id).onclick=()=>run(id)
+})()
+</script><script src="/ale-studio.js"></script></html>

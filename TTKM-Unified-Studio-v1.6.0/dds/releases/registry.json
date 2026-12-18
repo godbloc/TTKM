@@ -1,0 +1,41 @@
+{
+  "format": "TTKM.dds.registry",
+  "schemaVersion": "2.0.0",
+  "id": "dds.registry.releases",
+  "title": "Release Manifests",
+  "summary": "Version, provenance và compatibility.",
+  "children": [],
+  "entries": [
+    {
+      "id": "dds.release.phase4.1",
+      "title": "Phase 4.1 — SDK baseline",
+      "kind": "release",
+      "summary": "Metadata Catalog nguồn; hash không phải hash các file phân rã.",
+      "path": "phase-4.1.json",
+      "revision": 1,
+      "documentationStatus": "declared",
+      "implementationStatus": "unknown",
+      "references": [],
+      "provenance": "TTKM-Declarative-Docs-v1.0.zip/sdk-catalog.json; byte-identical với TTKM-Architecture-2.0-Phase4.1.zip/architecture/phase3/TTKM-node-catalog.json.",
+      "sha256": "98f938a33afde48500e45a2b671e725ce81af5b64661cc07bbe7792c7e193012"
+    },
+    {
+      "id": "dds.release.changelog",
+      "title": "Lịch sử DDS",
+      "kind": "release",
+      "summary": "Thay đổi DDS 1.0 → 2.0.",
+      "path": "changelog.md",
+      "revision": 1,
+      "documentationStatus": "review",
+      "implementationStatus": "unknown",
+      "references": [
+        {
+          "id": "dds.release.phase4.1",
+          "relation": "requires"
+        }
+      ],
+      "provenance": "TTKM DDS v1.0; Phase 4.1 README",
+      "sha256": "628398ba7c1a181404448a5db96a6c9ef02036e60b19fd8e883776999d910d73"
+    }
+  ]
+}

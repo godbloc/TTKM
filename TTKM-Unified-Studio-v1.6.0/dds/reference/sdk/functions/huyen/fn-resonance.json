@@ -1,0 +1,132 @@
+{
+  "id": "ttkm.huyen.resonance",
+  "version": 1,
+  "category": "huyen",
+  "title": "Cộng hưởng huyền công",
+  "description": "Tính cộng hưởng bốn công án phân biệt theo thức.",
+  "engineFunction": "huyenResonance",
+  "effect": "read-only",
+  "domainGuard": true,
+  "context": {
+    "required": [
+      "now",
+      "seed"
+    ],
+    "schema": {
+      "$ref": "../../types/Context.json"
+    }
+  },
+  "inputs": [
+    {
+      "id": "requirements",
+      "direction": "input",
+      "required": true,
+      "schema": {
+        "$ref": "../../types/KoanRequirements.json"
+      },
+      "label": "Bốn công án",
+      "typeId": "ttkm.type.KoanRequirements"
+    },
+    {
+      "id": "formId",
+      "direction": "input",
+      "required": true,
+      "schema": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 28
+      },
+      "label": "ID thức",
+      "typeId": "json.integer"
+    }
+  ],
+  "outputs": [
+    {
+      "id": "result",
+      "direction": "output",
+      "required": true,
+      "schema": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": true
+      },
+      "label": "Kết quả",
+      "pointer": "",
+      "typeId": "json.object"
+    },
+    {
+      "id": "valid",
+      "direction": "output",
+      "required": true,
+      "schema": {
+        "type": "boolean"
+      },
+      "label": "Hợp lệ",
+      "pointer": "/valid",
+      "typeId": "json.boolean"
+    }
+  ],
+  "example": {
+    "requirements": [
+      {
+        "koanId": 1
+      },
+      {
+        "koanId": 2
+      },
+      {
+        "koanId": 3
+      },
+      {
+        "koanId": 4
+      }
+    ],
+    "formId": 1
+  },
+  "kind": "function",
+  "execution": {
+    "transport": "ttkm-sdk-registry",
+    "method": "POST",
+    "path": "/api/v1/execute",
+    "stateWrites": false,
+    "deterministic": true
+  },
+  "inputSchema": {
+    "type": "object",
+    "properties": {
+      "requirements": {
+        "$ref": "../../types/KoanRequirements.json"
+      },
+      "formId": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 28
+      }
+    },
+    "required": [
+      "requirements",
+      "formId"
+    ],
+    "additionalProperties": false
+  },
+  "outputSchema": {
+    "type": "object",
+    "properties": {
+      "result": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": true
+      },
+      "valid": {
+        "type": "boolean"
+      }
+    },
+    "required": [
+      "result",
+      "valid"
+    ],
+    "additionalProperties": false
+  }
+}

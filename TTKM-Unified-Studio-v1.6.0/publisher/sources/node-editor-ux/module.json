@@ -1,0 +1,26 @@
+{
+  "id": "ttkm.world.node-editor",
+  "release": "1.1.0",
+  "title": "World Node Editor",
+  "description": "Independent UX update: searchable route node picker, canvas focus mode and keyboard shortcuts; no graph or data migration.",
+  "entry": "ui/world-editor.html",
+  "apis": [
+    "world/info",
+    "world/catalog",
+    "world/demo",
+    "world/list",
+    "world/draft",
+    "world/runtime",
+    "world/compile",
+    "world/draft/save",
+    "world/deploy",
+    "world/enqueue",
+    "world/step",
+    "world/start",
+    "world/pause",
+    "platform/projects",
+    "platform/graphs",
+    "platform/graph",
+    "platform/project/create"
+  ]
+}

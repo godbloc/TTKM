@@ -1,0 +1,63 @@
+{
+  "format": "TTKM.ActionSourceInventory",
+  "version": "0.1.0",
+  "category": "SOCIAL",
+  "verifiedWorldActionCountInAudit": 0,
+  "wholeProjectActionCount": null,
+  "labSelectorCount": 4,
+  "otherSourceRefs": 0,
+  "sourceRecords": [
+    {
+      "group": "04",
+      "namespace": "dialogue",
+      "sourceId": "ung",
+      "name": "Ứng",
+      "kind": "LAB_SELECTABLE",
+      "function": "Cam kết lời hứa trong Lab; chưa có contract World chung",
+      "actor": "người chơi Lab",
+      "target": "A Ninh",
+      "dependencies": "WS-22,13",
+      "priority": "P6",
+      "candidateMapping": "social.offer-promise; actual assent riêng"
+    },
+    {
+      "group": "04",
+      "namespace": "dialogue",
+      "sourceId": "uy",
+      "name": "Ủy",
+      "kind": "LAB_SELECTABLE",
+      "function": "Đề nghị xin ghi sổ, chưa duyệt",
+      "actor": "người chơi Lab",
+      "target": "NPC/chủ quầy",
+      "dependencies": "WS-22,13",
+      "priority": "P5/P6",
+      "candidateMapping": "social.request"
+    },
+    {
+      "group": "04",
+      "namespace": "dialogue",
+      "sourceId": "xa",
+      "name": "Xả",
+      "kind": "LAB_SELECTABLE",
+      "function": "Từ chối giúp, không tạo cam kết",
+      "actor": "người chơi Lab",
+      "target": "NPC",
+      "dependencies": "WS-19,22",
+      "priority": "P5/P6",
+      "candidateMapping": "social.respond(decision=decline)"
+    },
+    {
+      "group": "04",
+      "namespace": "dialogue",
+      "sourceId": "ask",
+      "name": "Hỏi ý",
+      "kind": "LAB_SELECTABLE",
+      "function": "Xin phép giới thiệu; có thể bị từ chối",
+      "actor": "người chơi Lab",
+      "target": "A Ninh",
+      "dependencies": "WS-12,15,21",
+      "priority": "P5",
+      "candidateMapping": "social.request-consent"
+    }
+  ]
+}

@@ -1,0 +1,58 @@
+<!doctype html><html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Định Thiên · 19 Cục</title>
+<style>
+*{box-sizing:border-box}body{background:#101d20;color:#ebeadc;font:16px/1.5 system-ui;margin:auto;max-width:1060px;padding:24px}header,b,h2{color:#edc887}h1{font:36px Georgia;margin:8px 0}main{display:grid;grid-template-columns:360px 1fr;gap:20px}section{background:#192c2e;border:1px solid #395052;border-radius:14px;padding:18px}button,input{font:inherit;color:inherit;background:#243f40;border:1px solid #547174;border-radius:8px;padding:7px;margin:3px}button{cursor:pointer}button:hover,tr:hover,.lit{background:#73542e}#grid{display:grid;grid-template-columns:repeat(4,1fr);margin:15px 0}#grid input{text-align:center;font-size:24px;width:90%;height:56px}table{width:100%;border-collapse:collapse}td,th{text-align:right;padding:4px;border-bottom:1px solid #32494a}td:nth-child(2){letter-spacing:3px}small,summary{color:#9dccc2}#result{font-size:18px;margin:14px 0}strong{font-size:28px;color:#efc581}details{padding:15px 0}summary{cursor:pointer}@media(max-width:800px){main{display:block}section{margin-bottom:12px}body{padding:10px}table{font-size:14px}}
+</style>
+<header>THÔI BỐI TÂM KINH　 /　 THỬ NGHIỆM</header><h1>Định Thiên · 19 Cục</h1>
+<p>Sửa từng ô từ 1 đến 9. Hạng xét chuỗi trùng đúng thứ tự có số lần xuất hiện lớn nhất. Dấu ≤ chỉ cận trên xác suất, mẫu số làm tròn xuống.</p>
+<main><section><div id="samples"></div><div id="grid"></div><label>Giá gốc (đồng) <input type="number" id="base" value="4021" min="0" max="1000000000" style="width:135px"></label><div id="rare" style="margin-top:18px"></div><div id="result" aria-live="polite"></div><small>Giá trước cung cầu và thuế. Mô hình thử riêng, không ghi vào kho.</small>
+<details open><summary>Cách tính phần thưởng</summary><p>Hai đôi 8%, bộ ba 12%, tứ quý 24%. Mỗi ô chỉ nhận mức cao nhất trong các Cục chứa nó. Với bộ ba chỉ tính ba ô trùng. Thưởng cuối = 50% mức trung bình trên 16 ô + 50% mức trung bình trên 19 Cục. Với mỗi Cục bộ ba, cả Cục tính 12%. Các chuỗi trùng được thống kê riêng, không cộng thêm lần nữa.</p>Giá nền = gốc × [1 + (tổng − 80)/160]. Giá thử cấu trúc = giá nền × (1 + thưởng), làm tròn đến đồng, trần 1 tỷ.</details></section>
+<section><b id="counts"></b><p><small>Chạm một dòng để xem 4 ô tương ứng. Δ = ad − bc theo thứ tự đọc, chỉ dùng đối chiếu.</small></p><table><thead><tr><th>Cục</th><th>Bộ số</th><th>Tổng</th><th>Δ</th><th>Dạng</th></tr></thead><tbody id="rows"></tbody></table>
+<details><summary>Xác suất trong 19 Cục</summary>Với 16 ô độc lập đều 1–9, xác suất xuất hiện ít nhất một lần theo đúng thứ tự là 0,285245% cho 4488 và 0,279194% cho 8888. Xác suất có tứ quý bất kỳ là 2,501680%. Tính bằng bao hàm – loại trừ trên 19 tập ô chồng lấn.</details></section></main>
+<script>
+const cells=[[0,1,4,5],[2,3,6,7],[8,9,12,13],[10,11,14,15],[5,6,9,10],[0,1,2,3],[4,5,6,7],[8,9,10,11],[12,13,14,15],[0,4,8,12],[1,5,9,13],[2,6,10,14],[3,7,11,15],[0,5,10,15],[3,6,9,12],[1,2,5,6],[4,5,8,9],[6,7,10,11],[9,10,13,14]];
+'use strict'
+const counts=[1853020188851841,1853020188851841,274254152543001,2183330627361,39735546201,3949284249,347055489,50728689,10697985,1729305,580689,99153,20745,7785,873,873,9,9,9,9]
+const tiers=[[1,'Phổ thông',1],[5,'Ít gặp',1.1],[100,'Hiếm',1.5],[10000,'Cực kỳ hiếm',2],[100000,'Kỳ trân dị bảo',3],[1e7,'Bảo vật quốc gia',5],[1e9,'Chí bảo thiên hạ',8],[1e12,'Thiên hạ kỳ trân',12]]
+function rarity(words,price){
+ if(words.length!==19||words.some(w=>!/^[1-9]{4}$/.test(w)))throw Error('Sai 19 Cục')
+ const groups={}
+ words.forEach((w,i)=>(groups[w]??=[]).push(i+1))
+ const repeats=Object.entries(groups).filter(x=>x[1].length>1).sort((a,b)=>b[1].length-a[1].length)
+ const k=repeats[0]?.[1].length??1
+ const odds=counts[0]/counts[k]
+ const level=tiers.findLastIndex(t=>odds>=t[0])
+ const [,title,factor]=tiers[level]
+ return {k,repeats,level,title,factor,odds,exact:k===1||k>=10,collector:price>0?Math.round(price*factor):null}
+}
+const samples={'Hiếm':'1234123412345678','Cực hiếm':'1234123412341212','Quốc bảo':'1111111111156789','Ít gặp':'1234567812345678','4488':'4488448844884488','4848':'4848484848484848','4884':'4884844848848448','8888':'8'.repeat(16),'Một 4488':'4488123567912345','Một 8888':'8888123567912345','Mẫu Giáp':'7899981474713946'}
+function calc(m,v){
+ const bonus=Array(16).fill(0),freq={},counts=[0,0,0,0]
+ const list=cells.map(ids=>{
+ const a=ids.map(i=>m[i]),s=a.join(''),n=a.map(x=>a.filter(y=>x===y).length),max=Math.max(...n)
+ const k=max===4?3:max===3?2:n.every(x=>x===2)?1:0
+ counts[k]++;freq[s]=(freq[s]||0)+1
+ ids.forEach((id,j)=>{if(n[j]===max)bonus[id]=Math.max(bonus[id],[0,8,12,24][k])})
+ return [s,a.reduce((x,y)=>x+y),a[0]*a[3]-a[1]*a[2],['Khác','Hai đôi','Bộ ba','Tứ quý'][k]]
+ })
+ const total=m.reduce((x,y)=>x+y),coverage=bonus.reduce((x,y)=>x+y)/16,density=(8*counts[1]+12*counts[2]+24*counts[3])/19,pct=(coverage+density)/2,price=Math.min(1e9,Math.round(v*(1+(total-80)/160)*1000)/1000)
+ return {coverage,density,list,counts,freq,total,pct,price,final:Math.min(1e9,Math.round(price*(1+pct/100)))}
+}
+const $=id=>document.getElementById(id),fmt=x=>x.toLocaleString('vi-VN')
+const inputs=Array.from({length:16},(_,i)=>{const e=document.createElement('input');e.inputMode='numeric';e.maxLength=1;e.setAttribute('aria-label','Ô '+(i+1));e.onfocus=()=>e.select();e.oninput=draw;$('grid').append(e);return e})
+function load(s){inputs.forEach((e,i)=>e.value=s[i]);draw()}
+function draw(){
+ $('rare').textContent=''
+ const m=inputs.map(e=>Number(e.value)),v=$('base').valueAsNumber
+ $('rows').replaceChildren();$('counts').textContent='';inputs.forEach(e=>e.classList.remove('lit'))
+ if(m.some(x=>!(x>=1&&x<=9))||!(v>=0&&v<=1e9)){$('result').textContent='Nhập đủ 16 số từ 1–9 và giá gốc hợp lệ.';return}
+ const z=calc(m,v),c=z.counts
+ $('counts').textContent=c[1]+' hai đôi · '+c[2]+' bộ ba · '+c[3]+' tứ quý'
+ const repeats=Object.entries(z.freq).filter(([s,n])=>n>1).map(([s,n])=>s+' × '+n).join(' · ')
+ const r=rarity(z.list.map(x=>x[0]),z.price)
+ $('rare').innerHTML='<strong>'+r.title+'</strong><br>'+(r.k>1?'Chuỗi bất kỳ ≥ '+r.k+' lần · P '+(r.exact?'=':'≤')+' 1 / '+fmt(Math.floor(r.odds)):'Không có Cục trùng')+'<br>Giá sưu tầm × '+fmt(r.factor)+' = '+fmt(r.collector??0)+' đ<br><small>Tính riêng từ giá nền FULL16. Không cộng dồn thưởng cấu trúc.</small><details><summary>Ngưỡng 1/N và hệ số</summary>'+tiers.map(t=>fmt(t[0])+' · '+t[1]+' × '+fmt(t[2])).join('<br>')+'</details>'
+ $('result').innerHTML='Tổng '+z.total+' · '+fmt((z.total-16)*100/128)+' điểm<br>Giá nền '+fmt(z.price)+' đ<br>Phủ ô '+fmt(z.coverage)+'% · Cục '+fmt(z.density)+'%<br>Thưởng cấu trúc +'+fmt(z.pct)+'%<br>Giá thử cấu trúc<br><strong>'+fmt(z.final)+' đ</strong><p>Chuỗi lặp<br>'+(repeats||'Không có')+'</p>'
+ z.list.forEach((a,i)=>{const tr=$('rows').insertRow();[i+1,...a].forEach(x=>tr.insertCell().textContent=x);tr.onclick=()=>inputs.forEach((e,j)=>e.classList.toggle('lit',cells[i].includes(j)))})
+}
+for(const [key,s] of Object.entries(samples)){const b=document.createElement('button');b.textContent=key;b.onclick=()=>load(s);$('samples').append(b)}
+$('base').oninput=draw;load(samples['4488'])
+</script></html>

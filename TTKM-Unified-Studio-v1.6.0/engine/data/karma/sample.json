@@ -1,0 +1,21 @@
+{
+ "day":0,"until":28,"capacity":64,
+ "actors":[
+  {"id":"lan","name":"Lận Thuần Tường","board":"1234567891234567","x":10,"y":30,"speed":5,"will":25},
+  {"id":"yen","name":"Chu Yên Nhi","board":"8765432112345678","x":83,"y":68,"speed":6,"will":35},
+  {"id":"hai","name":"Khách Hải Vân","board":"4648352739913482","x":52,"y":78,"speed":6,"will":18},
+  {"id":"khach","name":"Lữ khách","board":"9832476914537645","x":99,"y":5,"speed":1,"will":20}
+ ],
+ "anchors":[
+  {"id":"thu","name":"Trường An · Loạn Thư","kind":"Vật","x":48,"y":36,"start":12,"peak":15,"end":18,"radius":85,"action":"Truyền thừa"},
+  {"id":"ben","name":"Bến Đông Hải","kind":"Địa","x":73,"y":65,"start":19,"peak":22,"end":28,"radius":60,"action":"Giao dịch"}
+ ],
+ "links":[
+  {"from":"lan","to":"thu","color":8,"bond":95,"memory":85,"focus":98,"importance":100,"context":95,"reason":"Tìm dấu tích mẫu thân"},
+  {"from":"yen","to":"thu","color":7,"bond":90,"memory":65,"focus":90,"importance":95,"context":95,"reason":"Đối chiếu bản chép"},
+  {"from":"hai","to":"thu","color":4,"bond":80,"memory":0,"focus":90,"importance":85,"context":90,"reason":"Giao cổ thư"},
+  {"from":"khach","to":"thu","color":8,"bond":99,"memory":98,"focus":99,"importance":95,"context":100,"reason":"Tìm chủ cũ"},
+  {"from":"hai","to":"ben","color":4,"bond":50,"memory":20,"focus":70,"importance":80,"context":70,"reason":"Dự phiên chợ"},
+  {"from":"yen","to":"ben","color":6,"bond":90,"memory":80,"focus":90,"importance":90,"context":32,"reason":"Giữ lời hẹn"}
+ ]
+}

@@ -1,0 +1,175 @@
+<!doctype html><html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TTKM · Xưởng cốt truyện</title><link rel="stylesheet" href="/html/sdk/ui.css">
+<style>
+body{max-width:1340px}textarea{min-height:86px;font:inherit}label{display:block;color:var(--mint);font-size:14px;margin:10px 0}input,select,textarea{display:block;width:100%;max-width:100%;padding:9px;background:#101c1b;border:1px solid #47645b;color:var(--ink);border-radius:7px}select{font:inherit}button{padding:9px 14px}h2,h3{margin:12px 0;color:var(--gold)}article{border-top:1px solid var(--edge);margin-top:18px;padding-top:10px}p{white-space:pre-line}#work{max-height:72vh;overflow:auto;padding-right:10px}#cast{flex:1;min-width:180px}#notice{color:var(--gold)}small{color:var(--mint)}.bar{position:sticky;top:0;background:#101c1b;padding:10px 0;z-index:2}#play{border-left:3px solid var(--mint);padding:0 14px}summary{color:var(--gold);cursor:pointer}button:disabled{opacity:.5}@media(max-width:720px){#work{max-height:45vh}.bar{position:static}}
+</style>
+<nav><a href="/">TTKM / ENGINE</a><a href="/du-dia-chi/">Dư Địa Chí</a><a href="/danh-nhan/">Danh Nhân Chí ↗</a><a href="/dialogue/" id="talkLab">Ngôn Hành</a><a href="/karma/" id="karma">Thiên Cơ Đồ</a><a href="#trial">Chạy thử</a><a href="#outline">Bản dựng</a><a href="/ale/">ALE · Cổ Phong Chi Địa</a></nav>
+<small>BIÊN TẬP SỬ THI　/　NARRATIVE ENGINE</small><h1>Xưởng cốt truyện</h1>
+<div class="bar"><div class="row"><select id="cast" aria-label="Nhân vật"></select><button id="build">Dựng truyện</button><button id="save">Lưu hồ sơ</button></div><div id="notice" role="status"></div></div>
+<main class="split"><section class="panel"><h2>Hồ sơ tác giả</h2><p id="bio"></p><details id="records"><summary>Kinh lịch Thiên Cơ Đồ · mô phỏng</summary><div id="logList"></div></details><details><summary>Tiểu sử từ Danh Nhân Chí</summary><p id="origin"></p></details><select id="layer" aria-label="Lớp hồ sơ"></select><div id="work"></div><datalist id="people"></datalist></section>
+<section class="panel"><small>CHẾ ĐỘ MÔ PHỎNG　·　KHÔNG GHI VÀO GAME</small><h2 id="trial">Theo bước nhân vật</h2>
+<div class="split"><label>Danh vọng thử<input type="number" id="rep" min="-100" max="100" placeholder="Theo hồ sơ"></label><label>Nhiệm vụ đã xong, cách bằng dấu phẩy<input id="quests" placeholder="quest_moon_03"></label></div>
+<div class="row"><button id="reset">Chạy lại</button><button id="undo">Lùi một bước</button><button id="reader">Xuất cảnh JSON</button></div>
+<div id="play"></div><article><small>CHỈ DÀNH CHO TÁC GIẢ</small><h2 id="outline">Bản dựng chương</h2>
+<div class="row"><button id="use">Đưa vào Chương truyện</button><button id="export">Xuất bản thảo JSON</button></div>
+<p>Đưa bản dựng vào hồ sơ để sửa từng cảnh và đích rẽ nhánh. Bấm Lưu hồ sơ để giữ các thay đổi.</p><div id="draft"></div></article></section></main>
+<script>
+'use strict'
+const $=id=>document.getElementById(id),route='/api/chan-nhan/narrative'
+let layers,rows,r,doc,result,choices=[],dirty=false,epoch=0,saving=false
+function el(parent,tag,text){const e=document.createElement(tag);if(text!=null)e.textContent=text;parent.append(e);return e}
+function button(parent,text,fn){const b=el(parent,'button',text);b.onclick=fn;return b}
+function note(s){$('notice').textContent=s}
+async function api(p,v){
+ const res=await fetch(p,v?{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(v)}:{cache:'no-store'})
+ const data=await res.json()
+ if(!res.ok)throw Error(data.error||data.message||res.status)
+ return data
+}
+function clear(){
+ epoch++;result=null
+ for(const k of ['draft','play','bio','origin'])$(k).replaceChildren()
+ for(const k of ['reader','export','use','undo'])$(k).disabled=true
+}
+function changed(){dirty=true;choices=[];clear();note('Có thay đổi chưa lưu · Bấm Dựng truyện để xem lại.')}
+function form(box,o,schema){
+ for(const [key,spec] of Object.entries(schema)){
+  const path=key.split('.'),k=path.pop()
+  let obj=o
+  for(const t of path)obj=obj[t]??={}
+  if(Array.isArray(spec)){
+   const list=obj[k]??=[]
+   button(box,'＋ '+spec[0],()=>{list.push({});changed();edit();$('work').scrollTop=$('work').scrollHeight})
+   list.forEach((item,i)=>{
+    const d=el(box,'details')
+    d.open=!Object.keys(item).length
+    el(d,'summary',(i+1)+' · '+(item.name||item.event||item.id||item.target_id||'Mục mới'))
+    form(d,item,spec[1])
+    button(d,'Bỏ mục',()=>{list.splice(i,1);changed();edit()})
+   })
+   continue
+  }
+  const [label,type='']=spec.split('|'),multi=type==='list',sel=type.includes(',')
+  const l=el(box,'label',label+(multi?' · mỗi dòng một mục':''))
+  const f=el(l,sel?'select':multi||type==='long'?'textarea':'input')
+  if(sel)for(const v of ['',...type.split(',')])f.add(new Option(v||'Chọn…',v))
+  const num=['point','signed','year','qty'].includes(type)
+  const aleMode=({name:box.closest?.('details')?'TITLE':'CHARACTER',scene:'SCENE',conflict:'CONFLICT',goal:'QUEST',ally_text:'DIALOGUE',solo:'SCENE',result:'RESULT',event:'HISTORY',biography:'BIO'})[k]
+  if(f.dataset&&typeof aleMode==='string'&&!sel)f.dataset.ale=aleMode
+  if(num)f.type='number'
+  if(type==='ref')f.setAttribute('list','people')
+  if(type==='date')f.placeholder='0618-08-19'
+  f.value=multi?(obj[k]||[]).join('\n'):obj[k]??''
+  f.oninput=()=>{obj[k]=multi?f.value.split('\n'):num&&f.value!==''?Number(f.value):f.value;changed()}
+ }
+}
+function edit(){
+ const w=$('work');w.replaceChildren()
+ const [name,s]=layers[$('layer').selectedIndex]
+ if(name==='Bí mật')el(w,'p','Ví dụ mỗi dòng một điều kiện\nreputation >= 40\nquest_moon_03_complete\nĐể trống sẽ giữ kín.')
+ if(name==='Chương truyện')el(w,'p','Mỗi nhánh trỏ tới mã chương phía sau hoặc END. Để trống để đi tiếp theo thứ tự.')
+ form(w,doc,s);w.scrollTop=0
+}
+async function loadKarma(){
+ const id=r.id,w=$('logList'),base='/api/chan-nhan/karma/history?'
+ w.replaceChildren()
+ try{
+ const list=await api(base+'person='+encodeURIComponent(id))
+ if(id!==r.id)return
+ if(!list.length)el(w,'p','Chưa có lượt đã ghi cho mã này.')
+ for(const t of list){
+  const line=el(w,'article')
+  button(line,'Đọc lượt '+t.id,async()=>{
+   try{
+    const data=await api(base+'run='+t.id)
+    const events=data.out.events.filter(e=>e.members.includes(id))
+    line.replaceChildren()
+    el(line,'small','Lượt '+t.id+' · '+events.length+' cuộc gặp')
+    for(const e of events){
+     const names=e.members.map(k=>data.scenario.actors.find(a=>a.id===k)?.name||k)
+     el(line,'p','Ngày '+e.day+' · '+e.place+' · '+e.action+'\n'+names.join(' × '))
+     el(line,'small',e.id+' ← '+(e.causes.join(', ')||'Khởi đầu'))
+    }
+   }catch(e){note(e.message)}
+  })
+ }
+ }catch(e){el(w,'p',e.message)}
+}
+function select(){
+ r=rows[$('cast').selectedIndex];$('talkLab').href='/dialogue/?person='+encodeURIComponent(r.preset?'sample':r.id);$('karma').href='/karma/?person='+encodeURIComponent(r.id);doc=structuredClone(r.epic||{});dirty=false
+ $('rep').value=$('quests').value='';$('save').textContent=r.preset?'Tạo NPC từ mẫu':'Lưu hồ sơ'
+ $('records').open=false;$('records').ontoggle=()=>{if($('records').open)loadKarma()}
+ edit();run([])
+}
+async function run(seq){
+ clear();const version=epoch
+ try{
+ const a=await api(route,{id:r.id,preset:r.preset,player:r.player,epic:doc,sim:{choices:seq,reputation:$('rep').value===''?undefined:+$('rep').value,quests:$('quests').value.split(',').map(s=>s.trim()).filter(Boolean)}})
+ if(version!==epoch)return
+ result=a;choices=seq
+ const p=a.player,c=p.chapter,w=$('play'),d=$('draft'),x=a.facts
+ $('origin').textContent=Object.values(x.dossier).filter(Boolean).join('\n\n')||'Chưa có ghi chú'
+ $('bio').textContent=[p.name,x.identity.age!=null?x.identity.age+' tuổi':'',x.identity.clan,x.roles.primary,'Cấp '+x.combat.level,'Nội công '+x.cultivation.inner_power].filter(Boolean).join(' · ')
+ for(const entry of p.log)el(w,'p',entry.choice+'  →  '+entry.result+'  ·  Tin cậy '+entry.trust)
+ el(w,'h3',c?.name||'Hết tuyến truyện')
+ if(c){
+ el(w,'small',c.goal);el(w,'p',c.scene);el(w,'strong',c.conflict)
+ if(p.blocked)el(w,'p','Cần hoàn thành '+p.blocked)
+ const row=el(w,'p');row.className='row'
+ c.choices.forEach((t,i)=>button(row,t,()=>run([...choices,i?'solo':'ally'])))
+ }
+ if(p.revealed.length)el(w,'p','Đã hé lộ\n'+p.revealed.join('\n'))
+ el(d,'small',a.scenes.length+' chương · '+(a.unlocked?'Đủ điều kiện tiết lộ':'Bí mật còn khóa'))
+ if(a.unresolved.length)el(d,'p','Quan hệ chưa gắn ID · '+a.unresolved.join(', '))
+ for(const s of a.scenes){
+ const b=el(d,'article')
+ el(b,'small',s.id+' · '+s.status+(s.quest_id?' · '+s.quest_id:''))
+ el(b,'h3',s.name);el(b,'strong',s.goal);el(b,'p',s.scene);el(b,'p',s.conflict)
+ if(s.reference)el(b,'small','Đối chiếu năm '+s.reference.year+' · '+s.reference.event)
+ for(const k of ['ally','solo'])el(b,'p',s[k+'_text']+' → '+s[k+'_next']+'\n'+s[k+'_result'])
+ }
+ for(const k of ['reader','export','use'])$(k).disabled=false
+ $('undo').disabled=!seq.length
+ note(dirty?'Bản dựng chưa lưu':r.preset?'Mẫu thử · Chưa tạo NPC':'Đang dùng hồ sơ đã lưu · '+r.id)
+ }catch(e){if(version===epoch)note(e.message)}
+}
+function download(v,suffix){
+ const link=document.createElement('a');link.href=URL.createObjectURL(new Blob([JSON.stringify(v,null,2)],{type:'application/json'}))
+ link.download=r.id+'-'+suffix+'.json';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),2000)
+}
+async function init(){
+ const [config,npcs,players]=await Promise.all([api(route),api('/api/chan-nhan'),api('/api/portraits')])
+ layers=config.layers;rows=[...npcs.npcs,...players]
+ const sample=config.sample
+ if(!rows.some(t=>t.id===sample.id))rows.unshift({...sample,preset:'lan'})
+ for(const t of rows){
+ $('cast').add(new Option((t.preset?'Mẫu':t.player?'Nhân vật':'NPC')+' · '+t.name+' · '+t.id.slice(-6),t.id))
+ if(!t.preset)$('people').append(new Option(t.name,t.id))
+ }
+ for(const [title] of layers)$('layer').add(new Option(title))
+ const q=new URLSearchParams(location.search)
+ $('cast').value=q.get('id')||sample.id
+ if($('cast').selectedIndex<0)$('cast').selectedIndex=0
+ $('cast').onchange=()=>{if(dirty&&!confirm('Bỏ thay đổi chưa lưu?'))$('cast').value=r.id;else select()}
+ $('layer').onchange=edit
+ $('build').onclick=$('reset').onclick=$('quests').onchange=$('rep').onchange=()=>run([])
+ $('undo').onclick=()=>run(choices.slice(0,-1))
+ $('reader').onclick=()=>download(result.player,'scene')
+ $('export').onclick=()=>download({...result.facts,story_arc:result.scenes},'author')
+ $('use').onclick=()=>{doc.story_arc=result.scenes.map(({reference,...s})=>s);$('layer').selectedIndex=layers.findIndex(t=>t[1].story_arc);changed();edit();run([])}
+ $('save').onclick=async()=>{
+ if(saving)return
+ saving=true;document.querySelector('main').inert=true;$('cast').disabled=true
+ try{
+ const b=await api(r.player?'/api/portraits/save':'/api/chan-nhan/save',{id:r.preset?undefined:r.id,preset:r.preset,notesOnly:!r.preset,life:r.life,revision:r.revision,epic:doc})
+ rows[$('cast').selectedIndex]=b;$('cast').selectedOptions[0].text=(b.player?'Nhân vật':'NPC')+' · '+b.name+' · '+b.id.slice(-6)
+ select()
+ }catch(e){note(e.message)}finally{saving=false;document.querySelector('main').inert=false;$('cast').disabled=false}
+ }
+ window.onbeforeunload=e=>{if(dirty){e.preventDefault();e.returnValue=''}}
+ select()
+}
+init().catch(e=>note(e.message))
+</script>
+
+<script src="/ale-studio.js"></script></html>

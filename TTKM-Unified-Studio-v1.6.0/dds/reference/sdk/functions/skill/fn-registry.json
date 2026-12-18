@@ -1,0 +1,77 @@
+{
+  "id": "ttkm.skill.registry",
+  "version": 1,
+  "category": "skill",
+  "title": "Danh sách kỹ năng",
+  "description": "Tính roster kỹ năng với profile tùy chọn.",
+  "engineFunction": "skillRegistry",
+  "effect": "read-only",
+  "domainGuard": false,
+  "context": {
+    "required": [
+      "now",
+      "seed"
+    ],
+    "schema": {
+      "$ref": "../../types/Context.json"
+    }
+  },
+  "inputs": [
+    {
+      "id": "overrides",
+      "direction": "input",
+      "required": false,
+      "schema": {
+        "$ref": "../../types/SkillProfile.json",
+        "default": {}
+      },
+      "label": "Profile",
+      "typeId": "ttkm.type.SkillProfile"
+    }
+  ],
+  "outputs": [
+    {
+      "id": "result",
+      "direction": "output",
+      "required": true,
+      "schema": {
+        "$ref": "../../types/SkillList.json"
+      },
+      "label": "Kết quả",
+      "pointer": "",
+      "typeId": "ttkm.type.SkillList"
+    }
+  ],
+  "example": {},
+  "kind": "function",
+  "execution": {
+    "transport": "ttkm-sdk-registry",
+    "method": "POST",
+    "path": "/api/v1/execute",
+    "stateWrites": false,
+    "deterministic": true
+  },
+  "inputSchema": {
+    "type": "object",
+    "properties": {
+      "overrides": {
+        "$ref": "../../types/SkillProfile.json",
+        "default": {}
+      }
+    },
+    "required": [],
+    "additionalProperties": false
+  },
+  "outputSchema": {
+    "type": "object",
+    "properties": {
+      "result": {
+        "$ref": "../../types/SkillList.json"
+      }
+    },
+    "required": [
+      "result"
+    ],
+    "additionalProperties": false
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "format": "TTKM.TBHX",
+  "schemaVersion": 1,
+  "extensionApi": "1.0",
+  "manifest": {"id": "ttkm.example.huyetkhi", "version": "1.0.0", "name": "Huyết Khí · mẫu thử"},
+  "effects": [
+    {"id":"HUYET_KHI","name":"Huyết Khí","targets":["WEAPON","SKILL"],"operations":[{"type":"RESTORE_HP","ratio":0.05}],"probability":1,"cooldown":0,"hpBelow":1},
+    {"id":"TRONG_KINH","name":"Trọng Kình","targets":["WEAPON","SKILL"],"operations":[{"type":"AMPLIFY_DAMAGE","ratio":0.04}],"probability":1,"cooldown":0,"hpBelow":1},
+    {"id":"HO_THE","name":"Hộ Thể","targets":["WEAPON"],"operations":[{"type":"REDUCE_DAMAGE","ratio":0.05}],"probability":1,"cooldown":0,"hpBelow":1},
+    {"id":"QUY_NGUYEN","name":"Quy Nguyên","targets":["WEAPON","SKILL"],"operations":[{"type":"RESTORE_MP","ratio":0.04},{"type":"RESTORE_SP","ratio":0.02}],"probability":0.3,"cooldown":2,"hpBelow":0.75}
+  ]
+}

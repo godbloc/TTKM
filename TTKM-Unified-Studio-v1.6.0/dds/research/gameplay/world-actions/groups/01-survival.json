@@ -1,0 +1,76 @@
+{
+  "format": "TTKM.ActionSourceInventory",
+  "version": "0.1.0",
+  "category": "SURVIVAL",
+  "verifiedWorldActionCountInAudit": 0,
+  "wholeProjectActionCount": null,
+  "labSelectorCount": 3,
+  "otherSourceRefs": 2,
+  "sourceRecords": [
+    {
+      "group": "01",
+      "namespace": "equipment",
+      "sourceId": "CARRY",
+      "name": "Mang vật phẩm",
+      "kind": "LAB_SELECTABLE",
+      "function": "Thêm vật vào danh sách mang, kiểm tải trọng",
+      "actor": "nhân vật qua phiên Lab",
+      "target": "item đã sở hữu",
+      "dependencies": "WS-04,18",
+      "priority": "P0/P2",
+      "candidateMapping": "inventory.carry"
+    },
+    {
+      "group": "01",
+      "namespace": "equipment",
+      "sourceId": "STORE",
+      "name": "Cất vật phẩm",
+      "kind": "LAB_SELECTABLE",
+      "function": "Cất khỏi loadout; nếu active thì tháo",
+      "actor": "nhân vật qua phiên Lab",
+      "target": "item",
+      "dependencies": "WS-04,18",
+      "priority": "P0/P2",
+      "candidateMapping": "inventory.store"
+    },
+    {
+      "group": "01",
+      "namespace": "equipment.step",
+      "sourceId": "RECOVER",
+      "name": "Hồi phục nội lực/thể lực",
+      "kind": "LAB_SELECTABLE",
+      "function": "Hồi MP/SP trong mô phỏng trang bị",
+      "actor": "nhân vật Lab",
+      "target": "self",
+      "dependencies": "WS-03,05,18",
+      "priority": "P2",
+      "candidateMapping": "survival.rest; không dùng hồi tĩnh vô hạn"
+    },
+    {
+      "group": "01",
+      "namespace": "asset",
+      "sourceId": "CONSUME",
+      "name": "Dùng vật phẩm tiêu hao",
+      "kind": "DOMAIN_OP",
+      "function": "Trừ stock tiêu dụng, trả kết quả hồi Lab chưa ghi HP/MP/SP",
+      "actor": "quản trị kho, ứng viên Character",
+      "target": "lot và self",
+      "dependencies": "WS-02,18,05",
+      "priority": "P2",
+      "candidateMapping": "survival.consume; cần adapter actor"
+    },
+    {
+      "group": "01",
+      "namespace": "asset",
+      "sourceId": "DROP",
+      "name": "Bỏ vật phẩm",
+      "kind": "DOMAIN_OP",
+      "function": "Chuyển stack sang kho DROP có TTL, chưa có map thật",
+      "actor": "quản trị kho/ứng viên chủ sở hữu",
+      "target": "lot/vị trí",
+      "dependencies": "WS-01,18",
+      "priority": "P2",
+      "candidateMapping": "inventory.drop"
+    }
+  ]
+}

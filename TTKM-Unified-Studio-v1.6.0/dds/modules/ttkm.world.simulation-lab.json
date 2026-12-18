@@ -1,0 +1,30 @@
+{
+  "format": "TTKM.PublisherModuleDeclaration",
+  "version": 1,
+  "id": "ttkm.world.simulation-lab",
+  "title": "World Data & Event Simulation Lab",
+  "active": "1.0.0",
+  "releases": [
+    {
+      "release": "1.0.0",
+      "compatible": true,
+      "packageHash": "462d9c847a37b84f3846512b8cb10b0af4453f2ea687efff844f9c131b525f06",
+      "requires": {
+        "publisher": 1,
+        "sdkVersion": "2.0.0-alpha.3",
+        "sdkCatalogHash": "add5bf124557eca23b0b3e5ac4c1912ad3a1f0843376311fcd99185476f43940",
+        "worldVersion": "1.0.0-alpha.1",
+        "platformVersion": "1.0.0-alpha.4.1"
+      },
+      "apis": [
+        "world/demo",
+        "world/list",
+        "world/draft",
+        "platform/projects",
+        "simulation/run"
+      ],
+      "description": "Read-only, bounded deterministic scenario A/B runs of WorldGraph. No live world writes.",
+      "assetCount": 3
+    }
+  ]
+}

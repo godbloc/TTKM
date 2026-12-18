@@ -1,0 +1,209 @@
+<!doctype html><html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Thiên Cơ Đồ · TTKM</title><link rel="stylesheet" href="/html/sdk/ui.css">
+<style>
+body{max-width:1430px}h1,h2,h3{margin:8px 0;color:var(--gold)}small,label{color:var(--mint)}nav{margin-bottom:16px}
+input,select,textarea{font:inherit;padding:7px;background:#101d1b;color:var(--ink);border:1px solid #456059;border-radius:6px;max-width:100%;width:100%}
+input[type=range]{padding:0;accent-color:var(--gold)}button{padding:9px 12px}button:disabled{opacity:.5}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}label{display:block;font-size:14px}
+.layout{display:grid;grid-template-columns:minmax(320px,2fr) minmax(0,4fr);gap:16px;align-items:start}
+aside{max-height:78vh;overflow:auto}summary{color:var(--gold)}details{border-top:1px solid var(--edge);padding-top:9px}
+canvas{width:100%;display:block;border-radius:10px;background:#0c1a19}article{padding:11px 0;border-bottom:1px solid var(--edge)}.row>*{max-width:100%}
+#notice{padding:5px 0;color:var(--gold)}.bar{position:sticky;top:0;background:#101c1b;padding:8px 0;z-index:1}
+#legend span{font-size:14px;white-space:nowrap}#info{white-space:pre-line} .board{display:grid;grid-template-columns:repeat(4,1fr);max-width:260px;gap:4px}.board b{padding:6px;text-align:center;border-radius:4px}
+@media(max-width:800px){.layout{display:flex;flex-direction:column-reverse}.panel{width:100%}aside{max-height:none}.bar{position:static}}
+</style>
+<nav><a href="/">TTKM / ENGINE</a><a href="/du-dia-chi/">Dư Địa Chí</a><a href="/dialogue/" id="talkLab">Ngôn Hành</a><a href="/narrative/">Xưởng cốt truyện</a><a href="/danh-nhan/">Danh Nhân Chí</a><a href="#vault">Kinh lịch Lab</a></nav>
+<small>NGHIỆP LỰC　/　MÔ PHỎNG KHÔNG GIAN VÀ THỜI GIAN</small><h1>Thiên Cơ Đồ</h1>
+<div class="bar"><div class="row"><button id="go">Chạy mô phỏng</button><button id="off">Tắt lực để so sánh</button><button id="save" disabled>Ghi lượt vào Lab</button><button id="next">Tiếp lượt đã lưu</button><button id="demo">Mẫu Trường An</button><button id="autoDemo">Mẫu tự kết duyên</button></div><div id="notice" role="status"></div></div>
+<div class="layout">
+<aside class="panel"><small>ĐIỀU KIỆN BAN ĐẦU</small><h2>Kịch bản</h2>
+<div id="form"></div>
+<details><summary>Dữ liệu JSON</summary><textarea id="raw" aria-label="Kịch bản JSON"></textarea><div class="row"><button id="read">Đọc từ biểu mẫu</button><button id="apply">Nạp vào Lab</button></div></details>
+</aside>
+<section class="panel"><div class="row"><h2 id="day">Ngày 0</h2><button id="play">▶ Phát lại</button><small id="count"></small></div>
+<canvas id="map" width="960" height="580" aria-label="Đường đi và điểm hội tụ"></canvas>
+<input type="range" min="0" max="28" value="0" id="time" aria-label="Ngày mô phỏng">
+<div id="legend" class="row"></div><p><small>◆ Tâm hội tụ　● Nhân vật　┄ Lộ trình dự kiến　━ Đã đi qua · Đơn vị ô / ngày</small></p>
+<div id="info"></div>
+<details open><summary>Nhân quả và cuộc gặp</summary><div id="events"></div></details>
+<details open><summary>Vector nghiệp lực và lý do lỡ hẹn</summary><div id="vectors"></div></details>
+<details><summary>Tơ Duyên có hướng · cuối kỳ</summary><div id="threads"></div></details>
+<details open><summary>Hợp Duyên Bàn · 19 Cục</summary><div class="grid"><select id="a" aria-label="Người thứ nhất"></select><select id="b" aria-label="Người thứ hai"></select></div><div id="pair"></div></details>
+</section></div>
+<section class="panel" id="vault"><h2>Kinh lịch Lab</h2><small>30 lượt gần nhất · Chỉ đọc · Dữ liệu tách khỏi lịch sử chính thức</small>
+<div class="grid"><select id="filter" aria-label="Lọc theo nhân vật"></select><select id="run" aria-label="Lượt đã lưu"></select></div><button id="open">Đọc lượt</button><pre id="history"></pre></section>
+<script>
+'use strict'
+const $=id=>document.getElementById(id),base='/api/chan-nhan/karma'
+let cfg,s,out,resume=false,timer,version=0,proof=''
+const title={id:'Mã',name:'Tên',board:'Tiên Bàn · 16 chữ số',x:'X',y:'Y',will:'Định lực',speed:'Tốc độ',kind:'Loại tâm',start:'Từ ngày',peak:'Đỉnh',end:'Đến ngày',radius:'Tầm hút',action:'Sự kiện',host:'Chủ thể · tâm Nhân',from:'Người đi',to:'Điểm đến',color:'Tơ Duyên',bond:'Ràng buộc',memory:'Dấu ấn',focus:'Chấp niệm',importance:'Tầm quan trọng',context:'Thuận lợi',reason:'Động cơ',day:'Ngày đầu',until:'Ngày cuối',capacity:'Số dây tối đa'}
+const el=(box,tag,t)=>{let e=document.createElement(tag);box.append(e);if(t!=null)e.textContent=t;return e}
+function btn(box,t,f){const b=el(box,'button',t);b.onclick=f;return b}
+function note(t){$('notice').textContent=t}
+async function api(p='',data){
+ const r=await fetch(base+p,data?{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)}:{cache:'no-store'})
+ const v=await r.json();if(!r.ok)throw Error(v.error||v.message||r.status);return v
+}
+function stop(){clearInterval(timer);timer=null;$('play').textContent='▶ Phát lại'}
+function invalidate(){
+ stop();version++;out=null;proof='';$('save').disabled=true
+ for(const k of ['info','count','events','vectors','threads','pair'])$(k).replaceChildren()
+ note('Đã thay đổi · Chạy lại để cập nhật');draw()
+}
+function opts(f,list){f.replaceChildren();for(const [v,t] of list)f.add(new Option(t,v))}
+const entries=arr=>arr.map(t=>[t.id,t.name])
+function fields(box,obj,keys){
+ const wrap=el(box,'div');wrap.className='grid'
+ for(const k of keys){
+ const l=el(wrap,'label',title[k]),options={kind:['Nhân','Vật','Địa'].map(t=>[t,t]),action:Object.keys(cfg.rules.actions).map(t=>[t,t]),host:[['','—'],...entries(s.actors)],from:entries(s.actors),to:entries(s.anchors),color:cfg.rules.colors.slice(1,8).map((t,i)=>[i+2,t])}[k]
+ const f=el(l,options?'select':'input')
+ if(options)opts(f,options)
+ const numeric=typeof obj[k]==='number'
+ if(numeric&&!options)f.type='number'
+ f.value=obj[k]??'';if(resume&&((obj===s&&k==='day')||cfg.last.actors.some(t=>t.id===obj.id)&&['x','y','id','board'].includes(k)))f.disabled=true
+ if(['reason','name','board','id'].includes(k))l.style.gridColumn='1/-1'
+ f.oninput=()=>{obj[k]=numeric?Number(f.value):f.value;invalidate()}
+ }
+}
+function form(){
+ const w=$('form');w.replaceChildren()
+ const opt=el(w,'label','Tự kết nối qua dây cũ hoặc Cục lặp')
+ const box=el(opt,'input');box.type='checkbox';box.style.width='auto';box.checked=s.auto===true;box.onchange=()=>{s.auto=box.checked;invalidate()}
+ fields(w,s,['day','until','capacity'])
+ const groups=[
+ ['actors','Nhân vật',{id:'',name:'',x:10,y:50,speed:5,will:30,board:'1234567891234567'}],
+ ['anchors','Tâm hội tụ',{id:'',name:'',kind:'Địa',host:'',x:50,y:50,start:s.day,peak:s.day+1,end:s.until,radius:70,action:'Kết giao',board:''}],
+ ['links','Động cơ',{from:s.actors[0]?.id,to:s.anchors[0]?.id,color:5,bond:50,memory:20,focus:70,importance:80,context:90,reason:''}]]
+ for(const [key,label,model] of groups){
+ el(w,'h3',label+' · '+s[key].length)
+ if(key==='actors'||key==='anchors'){
+ const people=key==='actors',data=people?cfg.actors:cfg.assets,sel=el(w,'select')
+ sel.setAttribute('aria-label',people?'Hồ sơ':'Genesis')
+ opts(sel,[['',people?'＋ Chọn từ Danh Nhân Chí':'＋ Vật phẩm đã Định Thiên'],...data.map((v,i)=>[i,v.name||v.id])])
+ sel.onchange=()=>{if(sel.value==='')return;const t=data[sel.value]
+ if(s[key].some(a=>a.id===t.id))return note('Mã đã có trong kịch bản')
+ s[key].push({...model,...t,...(people?{}:{name:t.id,kind:'Vật'})});invalidate();form()}
+ }
+ s[key].forEach((item,i)=>{
+ const d=el(w,'details')
+ el(d,'summary',item.name||item.reason||label+' '+(i+1));d.open=!(item.name||item.reason)
+ fields(d,item,Object.keys(model))
+ btn(d,'Bỏ mục',()=>{s[key].splice(i,1);invalidate();form()})
+ })
+ btn(w,'＋ '+label,()=>{s[key].push({...model});invalidate();form()})
+ }
+ btn(w,'Cập nhật danh sách mã',()=>{form();compare()})
+ for(const k of ['a','b'])opts($(k),entries(s.actors))
+ $('b').selectedIndex=Math.min(1,s.actors.length-1)
+ $('raw').value=JSON.stringify(s,null,2)
+}
+function name(id){return [...s.actors,...s.anchors].find(v=>v.id===id)?.name||id}
+async function compare(){
+ const [a,b]=['a','b'].map(k=>s.actors.find(t=>t.id===$(k).value))
+ const w=$('pair');w.replaceChildren()
+ if(!a||!b||a===b)return
+ try{
+ const v=await api('/pair',{a:a.board,b:b.board})
+ w.replaceChildren();const board=el(w,'div');board.className='board'
+ v.matrix.forEach(n=>{const t=el(board,'b',n);t.style.background=cfg.rules.palette[n-1];t.style.color=[1,3,4,5].includes(n)?'#101818':'white'})
+ el(w,'p',v.words.map((t,i)=>(i+1)+'·'+t).join('　'))
+ el(w,'small',v.scores.map((c,i)=>cfg.rules.colors[i]+' '+c.count+' ô / '+c.repeats+' tứ đồng').join('　'))
+ }catch(e){note(e.message)}
+}
+function draw(){
+ const day=+$('time').value;$('day').textContent='Ngày '+day
+ const c=$('map').getContext('2d'),X=x=>90+x*7.8,Y=y=>55+y*4.6
+ c.clearRect(0,0,960,580)
+ function line(x,y,u,v,col,dash=false){c.strokeStyle=col;c.setLineDash(dash?[7,7]:[]);c.beginPath();c.moveTo(x,y);c.lineTo(u,v);c.stroke()}
+ c.lineWidth=1
+ for(let i=0;i<=100;i+=10){line(X(i),Y(0),X(i),Y(100),'#213735');line(X(0),Y(i),X(100),Y(i),'#213735')}
+ c.font='bold 17px system-ui';c.textAlign='center'
+ function label(x,y,t,col){c.strokeStyle='#0c1a19';c.lineWidth=5;c.strokeText(t,x,y,175);c.fillStyle=col;c.fillText(t,x,y,175)}
+ for(const p of s.anchors){
+ const x=X(p.x),y=Y(p.y),lit=day>=p.start&&day<=p.end
+ c.fillStyle=lit?'#ecca8530':'#769e971a';c.beginPath();c.arc(x,y,36,0,Math.PI*2);c.fill()
+ label(x,y-28,'◆ '+p.name,lit?'#ffdb92':'#94a69d')
+ }
+ const seen=new Map()
+ for(const a of s.actors){
+ let x=a.x,y=a.y,col='#bee2d8'
+ for(const r of out?.routes||[])if(r.from===a.id){
+ const f=day<r.depart?0:Math.min(1,(day-r.depart)/Math.max(1,r.arrival-r.depart))
+ const color=cfg.rules.palette[r.color-1]
+ c.lineWidth=2;line(X(r.x),Y(r.y),X(r.tx),Y(r.ty),color+'77',true)
+ if(day>=r.depart){x=r.x+f*(r.tx-r.x);y=r.y+f*(r.ty-r.y);col=color;line(X(r.x),Y(r.y),X(x),Y(y),color)}
+ }
+ const key=x+'-'+y,n=seen.get(key)||0;seen.set(key,n+1)
+ c.fillStyle=col;c.beginPath();c.arc(X(x)+n*10,Y(y),6,0,7);c.fill()
+ label(X(x),Y(y)+23+20*n,a.name,col)
+ }
+}
+function render(){
+ $('count').textContent=out.proposals.length+' động cơ tự sinh · '+out.events.length+' cuộc gặp · '+out.hot.length+' dây ưu tiên · '+out.archive.length+' dây lưu trữ'
+ $('time').min=s.day;$('time').max=s.until;$('time').value=out.events[0]?.day??s.until
+ draw()
+ $('info').textContent=out.events.length?'Chọn mốc sự kiện để xem vị trí của từng người.':'Chưa hình thành cuộc gặp trong kỳ.'
+ for(const e of out.events){
+ const box=el($('events'),'article')
+ btn(box,'Ngày '+e.day,()=>{stop();$('time').value=e.day;draw()})
+ el(box,'strong','　'+e.place+' · '+e.action)
+ el(box,'p',e.members.map(name).join(' × '))
+ el(box,'small',e.id+(e.causes.length?' ← '+e.causes.join(', '):''))
+ }
+ for(const c of [...out.routes,...out.rejected]){
+ const box=el($('vectors'),'article')
+ el(box,'strong',name(c.from)+' → '+name(c.to)).style.color=cfg.rules.palette[c.color-1]
+ el(box,'p',c.reason+' · '+(c.why||'Đi ngày '+c.depart+' · đến '+c.arrival+' · hội tụ '+c.meet))
+ el(box,'small','Q '+c.Q+' / 10000　F '+c.force+'　(X, Y, Z, Δ ngày) = ('+c.vector.join(', ')+')')
+ }
+ for(const t of out.threads){
+ const box=el($('threads'),'article')
+ el(box,'strong',name(t.from)+' → '+name(t.to)+' · '+cfg.rules.colors[t.color-1]+' '+t.weight).style.color=cfg.rules.palette[t.color-1]
+ el(box,'p',t.current.map((v,i)=>cfg.rules.colors[i+1]+' '+v).join(' · '))
+ }
+}
+async function simulate(enabled=true,save=false){
+ const data={scenario:s,enabled,resume,revision:cfg.revision}
+ if(save&&proof!==JSON.stringify(data))return note('Cần chạy lại trước khi ghi')
+ invalidate();const id=version
+ note('Đang tính…')
+ try{
+ const v=await api(save?'/save':'',data)
+ if(id!==version)return
+ if(save){cfg.last=v.next;cfg.revision=v.id;$('next').disabled=false;out=v.out;note('Đã lưu lượt '+v.id+' · '+v.bytes+' byte nén');historyList()}
+ else{out=v;if(enabled){proof=JSON.stringify(data);$('save').disabled=false}
+ note((resume?'Lượt nối tiếp':'Lượt độc lập')+' · '+(enabled?'Đã tính lực':'Đã tắt lực')+' · '+out.routes.length+' hành trình')}
+ render();compare()
+ }catch(e){note(e.message)}
+}
+function load(v,cont=false){s=structuredClone(v);resume=cont;form();simulate()}
+async function historyList(){
+ const list=await api('/history?person='+encodeURIComponent($('filter').value))
+ opts($('run'),list.map(v=>[v.id,'Lượt '+v.id]));$('history').textContent=''
+}
+async function init(){
+ cfg=await api()
+ $('next').disabled=!cfg.last
+ cfg.rules.colors.slice(1,8).forEach((t,i)=>{el($('legend'),'span','● '+t).style.color=cfg.rules.palette[i+1]})
+ $('go').onclick=()=>simulate();$('off').onclick=()=>simulate(false)
+ $('save').onclick=()=>simulate(true,true);$('next').onclick=()=>load(cfg.last,true);$('demo').onclick=()=>load(cfg.sample)
+ $('autoDemo').onclick=()=>{
+  const v=structuredClone(cfg.sample)
+  v.links=[];v.auto=true;v.anchors=[{...v.anchors[0],name:'Thư các · Lận thị',kind:'Nhân',host:'lan',action:'Kết giao'}];load(v)
+ }
+ $('time').oninput=()=>{stop();draw()}
+ $('play').onclick=()=>{if(timer)return stop();if(+$('time').value>=s.until)$('time').value=s.day
+ timer=setInterval(()=>{$('time').value=+$('time').value+Math.max(1,Math.floor((s.until-s.day)/200));draw();if(+$('time').value>=s.until)stop()},220)}
+ $('a').onchange=$('b').onchange=compare
+ $('read').onclick=()=>{$('raw').value=JSON.stringify(s,null,2)}
+ $('apply').onclick=async()=>{try{const v=JSON.parse($('raw').value);await api('',{scenario:v});load(v)}catch(e){note(e.message)}}
+ opts($('filter'),[['','Tất cả'],...entries(cfg.actors)])
+ $('filter').onchange=historyList
+ $('open').onclick=async()=>{if($('run').value)$('history').textContent=JSON.stringify(await api('/history?run='+$('run').value),null,2)}
+ const initial=structuredClone(cfg.sample),requested=new URLSearchParams(location.search).get('person')
+ const person=cfg.actors.find(a=>a.id===requested)||(requested==='NPC_0287FEAA26E984535885C613BE05CCDFE'?{id:requested}:null)
+ if(person){if(!person.name)$('filter').add(new Option('Lận Thuần Tường · mẫu',requested));Object.assign(initial.actors[0],person);initial.links[0].from=person.id;$('filter').value=person.id;initial.links[0].reason='Tìm cổ thư · giả lập'}
+ load(initial);historyList()
+}
+init().catch(e=>note(e.message))
+</script></html>

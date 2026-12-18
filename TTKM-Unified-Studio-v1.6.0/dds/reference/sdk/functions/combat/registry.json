@@ -1,0 +1,94 @@
+{
+  "format": "TTKM.dds.registry",
+  "schemaVersion": "2.0.0",
+  "id": "dds.registry.reference.sdk.functions.combat",
+  "title": "Combat Functions",
+  "summary": "",
+  "children": [],
+  "entries": [
+    {
+      "id": "ttkm.combat.trialPool",
+      "title": "Tạo đấu thủ mô phỏng",
+      "kind": "sdk.function",
+      "summary": "Sinh tập đấu thủ thử nghiệm. SDK giới hạn mỗi lần 30 đấu thủ.",
+      "path": "fn-trialPool.json",
+      "revision": 1,
+      "documentationStatus": "declared",
+      "implementationStatus": "implemented",
+      "references": [
+        {
+          "id": "ttkm.type.Context",
+          "relation": "schema-ref"
+        },
+        {
+          "id": "ttkm.type.TrialPool",
+          "relation": "schema-ref"
+        }
+      ],
+      "provenance": "TTKM-Declarative-Docs-v1.0.zip/sdk-catalog.json; byte-identical với TTKM-Architecture-2.0-Phase4.1.zip/architecture/phase3/TTKM-node-catalog.json.",
+      "sha256": "94d4febfcc12b67ba0113cc4048d9ab8ebcf75b84005b82c2fb034a86f0e78c4"
+    },
+    {
+      "id": "ttkm.combat.trial",
+      "title": "Thí luyện",
+      "kind": "sdk.function",
+      "summary": "Mô phỏng hai nhân vật, tối đa 30 vòng. Không gọi addon.",
+      "path": "fn-trial.json",
+      "revision": 1,
+      "documentationStatus": "declared",
+      "implementationStatus": "implemented",
+      "references": [
+        {
+          "id": "ttkm.type.CharacterState",
+          "relation": "schema-ref"
+        },
+        {
+          "id": "ttkm.type.Context",
+          "relation": "schema-ref"
+        },
+        {
+          "id": "ttkm.type.SkillProfile",
+          "relation": "schema-ref"
+        }
+      ],
+      "provenance": "TTKM-Declarative-Docs-v1.0.zip/sdk-catalog.json; byte-identical với TTKM-Architecture-2.0-Phase4.1.zip/architecture/phase3/TTKM-node-catalog.json.",
+      "sha256": "86788e4d6646c5bc07acd98a30116afabfd284e1bb1d207029f17bda7f2e19d8"
+    },
+    {
+      "id": "ttkm.combat.resolveElementalDamage",
+      "title": "Sát thương ngũ hành",
+      "kind": "sdk.function",
+      "summary": "Tách sát thương, phản lại và hấp thụ.",
+      "path": "fn-resolveElementalDamage.json",
+      "revision": 1,
+      "documentationStatus": "declared",
+      "implementationStatus": "implemented",
+      "references": [
+        {
+          "id": "ttkm.type.Context",
+          "relation": "schema-ref"
+        }
+      ],
+      "provenance": "TTKM-Declarative-Docs-v1.0.zip/sdk-catalog.json; byte-identical với TTKM-Architecture-2.0-Phase4.1.zip/architecture/phase3/TTKM-node-catalog.json.",
+      "sha256": "045a81b5d7c786f041a1ec358098b873442084d1978c6a6c4a370b4f7fdea60c"
+    },
+    {
+      "id": "ttkm.combat.resolveElementalHit",
+      "title": "Đòn đánh ngũ hành",
+      "kind": "sdk.function",
+      "summary": "Tính đòn đánh và tiêu hao nội lực.",
+      "path": "fn-resolveElementalHit.json",
+      "revision": 1,
+      "documentationStatus": "declared",
+      "implementationStatus": "implemented",
+      "references": [
+        {
+          "id": "ttkm.type.Context",
+          "relation": "schema-ref"
+        }
+      ],
+      "provenance": "TTKM-Declarative-Docs-v1.0.zip/sdk-catalog.json; byte-identical với TTKM-Architecture-2.0-Phase4.1.zip/architecture/phase3/TTKM-node-catalog.json.",
+      "sha256": "69287886ea999f75924b029bdb38cdfb43cb652630a3dc2b92d93f1839567429"
+    }
+  ]
+}

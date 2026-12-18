@@ -1,0 +1,140 @@
+{
+  "format": "TTKM.dds.registry",
+  "schemaVersion": "2.0.0",
+  "id": "dds.registry.verification",
+  "title": "Verification",
+  "summary": "Kế hoạch, bằng chứng, sai lệch và ổn định.",
+  "children": [],
+  "entries": [
+    {
+      "id": "dds.evidence.phase41",
+      "title": "Báo cáo test từ nguồn Phase 4.1",
+      "kind": "verification.report",
+      "summary": "Kết quả do README báo cáo, không phải kết quả test mới.",
+      "path": "phase41-reported.md",
+      "revision": 1,
+      "documentationStatus": "declared",
+      "implementationStatus": "unknown",
+      "references": [
+        {
+          "id": "dds.release.phase4.1",
+          "relation": "requires"
+        }
+      ],
+      "provenance": "TTKM DDS v1.0; Phase 4.1 README",
+      "sha256": "0825be7c1b5e04064155ac6719c8daab6109127d9bb42d04a89db829a0dc4984"
+    },
+    {
+      "id": "dds.verification.template",
+      "title": "Mẫu test và ổn định",
+      "kind": "verification.template",
+      "summary": "Bằng chứng test và xử lý sai lệch.",
+      "path": "template.md",
+      "revision": 1,
+      "documentationStatus": "draft",
+      "implementationStatus": "unknown",
+      "references": [
+        {
+          "id": "dds.spec.template",
+          "relation": "requires"
+        }
+      ],
+      "provenance": "TTKM DDS v1.0; Phase 4.1 README",
+      "sha256": "c5abb219dcb7af10380dafefdb7f25606a898ddb8dc2f69808da3e4562684be3"
+    },
+    {
+      "id": "dds.verify.extensions",
+      "title": "Extension pilot verification",
+      "kind": "verification.report",
+      "summary": "Extension pilot verification",
+      "path": "extension-pilot.md",
+      "revision": 1,
+      "documentationStatus": "review",
+      "implementationStatus": "experimental",
+      "references": [
+        {
+          "id": "dds.spec.extensions",
+          "relation": "requires"
+        }
+      ],
+      "provenance": "Unified Studio 1.1 extension technical pilot; pending user review",
+      "sha256": "98f9cc78cdbef467f29ff67e2ff4df6cf3c8d891549eaa3535d23226afbcda62"
+    },
+    {
+      "id": "dds.verify.world-event",
+      "title": "World Event Engine — verification scope",
+      "kind": "verification.report",
+      "summary": "World Event Engine — verification scope",
+      "path": "world-event-pilot.md",
+      "revision": 1,
+      "documentationStatus": "review",
+      "implementationStatus": "experimental",
+      "references": [
+        {
+          "id": "dds.spec.world-event",
+          "relation": "requires"
+        }
+      ],
+      "provenance": "Unified Studio 1.2 world event prototype; user direction and technical design; review pending",
+      "sha256": "08c18e826767c319fc58087ec1f0d0ea89fbd0e6f46c089160a9520cb4da241b"
+    },
+    {
+      "id": "dds.verify.admin-storage",
+      "title": "Admin Storage — Verification",
+      "kind": "verification.report",
+      "summary": "Disposable Linux integration and packet integrity tests",
+      "path": "admin-storage.md",
+      "revision": 4,
+      "documentationStatus": "review",
+      "implementationStatus": "experimental",
+      "references": [
+        {
+          "id": "dds.standard.storage-binding",
+          "relation": "requires"
+        }
+      ],
+      "provenance": "Unified Studio 1.4.1 — OS-managed lifetime writer leases; local Linux verification; review pending",
+      "sha256": "5bd05843c39abe40758d2eb024dcb3cf931f9eaa9f682c71da583d5d573c5105"
+    },
+    {
+      "id": "dds.verify.publisher-pilot",
+      "title": "Publisher & Simulation Lab — Verification",
+      "kind": "verification.report",
+      "summary": "Local module lifecycle, read-only deterministic scenarios, backward data compatibility.",
+      "path": "publisher-pilot.md",
+      "revision": 1,
+      "documentationStatus": "review",
+      "implementationStatus": "experimental",
+      "references": [
+        {
+          "id": "dds.standard.publisher",
+          "relation": "requires"
+        },
+        {
+          "id": "dds.spec.game-data-event-platform",
+          "relation": "requires"
+        }
+      ],
+      "provenance": "TTKM 1.5.0 disposable Linux verification; approval pending",
+      "sha256": "0d65704bce80f422b9b8a90a9a2c73325c2e453634b14e1e4c25c87b77cb1317"
+    },
+    {
+      "id": "dds.evidence.world-runtime-service",
+      "title": "World Runtime Service — Verification",
+      "kind": "verification.report",
+      "summary": "Linux test evidence for scheduler, separate persistence, SDK character entry and backup V2.",
+      "path": "world-runtime-service.md",
+      "revision": 1,
+      "documentationStatus": "review",
+      "implementationStatus": "experimental",
+      "references": [
+        {
+          "id": "dds.spec.world-runtime-service",
+          "relation": "requires"
+        }
+      ],
+      "provenance": "Unified Studio 1.6.0; local implementation/test; review pending",
+      "sha256": "1a564f7340d3803e6c007ca95549cda45bdaefc1589b0f47f175f7a6b3c9525b"
+    }
+  ]
+}

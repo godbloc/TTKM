@@ -1,0 +1,7 @@
+@echo off
+cd /d "%~dp0"
+echo Close ALL TTKM servers before migration. Run before first startup of the new Engine.
+set /p OLD_DATA=Old Project Data folder (contains core.sqlite): 
+if "%OLD_DATA%"=="" exit /b 1
+node "%~dp0app\migrate-data.cjs" "%OLD_DATA%"
+pause

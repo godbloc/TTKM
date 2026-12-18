@@ -1,0 +1,19 @@
+{
+  "featureId": "EXT-01",
+  "title": "Engine SDK Extension API",
+  "lifecycle": "specification",
+  "stages": {
+    "research": "dds.research.extensions",
+    "specification": "dds.spec.extensions",
+    "approval": null,
+    "implementation": null,
+    "verification": "dds.verify.extensions",
+    "stabilization": null,
+    "reference": null
+  },
+  "openQuestions": [
+    "Prototype implemented and tested experimentally; formal implementation gate awaits owner approval.",
+    "Review contract; approve architecture before production.",
+    "Specify world event host, state commits, replay, compatibility and graph integration."
+  ]
+}

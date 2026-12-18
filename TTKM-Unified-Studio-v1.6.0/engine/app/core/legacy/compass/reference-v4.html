@@ -1,0 +1,1063 @@
+<!DOCTYPE html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="color-scheme" content="dark"><title>Thôi Bối Bàn Nhân Định Thời · V4.0</title><style>/*! tailwindcss v4.1.10 | MIT License | https://tailwindcss.com */
+:root, :host {
+  --spacing: 0.25rem;
+}
+.mt-2 {
+  margin-top: calc(var(--spacing) * 2);
+}
+.mt-3 {
+  margin-top: calc(var(--spacing) * 3);
+}
+.mt-4 {
+  margin-top: calc(var(--spacing) * 4);
+}
+.mb-3 {
+  margin-bottom: calc(var(--spacing) * 3);
+}
+.flex {
+  display: flex;
+}
+.grid {
+  display: grid;
+}
+.w-full {
+  width: 100%;
+}
+.grid-cols-2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.grid-cols-4 {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+.flex-wrap {
+  flex-wrap: wrap;
+}
+.items-center {
+  align-items: center;
+}
+.items-end {
+  align-items: flex-end;
+}
+.gap-2 {
+  gap: calc(var(--spacing) * 2);
+}
+.gap-3 {
+  gap: calc(var(--spacing) * 3);
+}
+.gap-4 {
+  gap: calc(var(--spacing) * 4);
+}
+.py-4 {
+  padding-block: calc(var(--spacing) * 4);
+}
+.lg\:grid-cols-2 {
+  @media (width >= 64rem) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+.lg\:grid-cols-4 {
+  @media (width >= 64rem) {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+:root{color-scheme:dark;--bg:#101714;--card:#18231e;--edge:#36473c;--gold:#dec18a;--muted:#a9b8ab;--text:#e9eee7;--green:#79c6a5;--red:#f0a19b}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.55 system-ui,sans-serif}header{border-bottom:1px solid var(--edge);padding:24px 0 18px}h1,h2,h3,p{margin:0}h1{font:600 clamp(22px,4vw,34px)/1.25 Georgia,serif;letter-spacing:.015em;color:var(--gold)}h2{font-size:18px;color:var(--gold);margin-bottom:12px}h3{font-size:14px;color:var(--gold)}.wrap{max-width:1280px;margin:auto;padding:0 18px}.card{border:1px solid var(--edge);border-radius:14px;background:var(--card);padding:16px;min-width:0}.muted,small{color:var(--muted)}.label{font-size:12px;color:var(--muted)}.big{font-size:clamp(20px,3vw,30px);font-weight:650;color:var(--gold);font-variant-numeric:tabular-nums}.good{color:var(--green)}.bad{color:var(--red)}.neutral{color:#ded2b4}input,select,button{font:inherit;color:var(--text);border:1px solid #526254;border-radius:8px;padding:9px;background:#101b15;min-width:0}button{cursor:pointer}button:hover,button:focus-visible{border-color:var(--gold)}input:focus-visible,select:focus-visible{outline:2px solid var(--gold)}label{display:grid;gap:4px;font-size:13px;color:var(--muted)}input,select{width:100%}.matrix{display:grid;gap:6px}.matrix input{text-align:center;padding:9px 3px;font-variant-numeric:tabular-nums}.matrix input.core{border-color:#b9a06a;background:#302e20}.matrix input.diag{color:#f8d99e}.matrix input:disabled{opacity:1;color:var(--text);cursor:default}.table-wrap{overflow:auto}table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}td,th{padding:9px 10px;text-align:left;border-bottom:1px solid var(--edge);white-space:nowrap}th{font-size:12px;color:var(--muted);font-weight:600}tr.active{background:#324033}tr:last-child td{border-bottom:0}.bar{height:10px;background:#334339;border-radius:4px;overflow:hidden}.bar span{display:block;height:100%;background:var(--green)}.bar span.bad{background:#b56f65}.bar span.neutral{background:#b5a171}.line{display:grid;grid-template-columns:80px 1fr 45px;align-items:center;gap:10px;margin:9px 0}.nav{position:sticky;bottom:0;background:#101714f5;border-top:1px solid var(--edge);padding:8px;z-index:5;display:flex;gap:6px;overflow:auto;justify-content:center}.nav a{white-space:nowrap;color:var(--gold);text-decoration:none;padding:7px 10px;border-radius:7px;font-size:13px}.nav a:hover{background:#26352b}section{scroll-margin-top:15px}.pill{border:1px solid var(--edge);padding:3px 8px;border-radius:6px;font-size:12px;display:inline-block}.note{border-left:3px solid #a58b5c;padding:8px 12px;color:var(--muted);background:#202a21;font-size:13px}.hex{font-size:70px;line-height:1.1;color:var(--gold)}.err{color:var(--red);white-space:pre-wrap}.empty{opacity:.6}details summary{cursor:pointer;color:var(--gold)}@media(max-width:640px){.wrap{padding:0 10px}.card{padding:12px}.nav{justify-content:flex-start}td,th{padding:8px}.line{grid-template-columns:72px 1fr 35px}}@media(max-width:480px){.controls label:has(#time),.controls label:has(#mode){grid-column:1/-1}.controls select{font-size:14px}}@media print{.nav,.controls{display:none}body{background:white;color:black}.card{background:white;break-inside:avoid}.muted,.label,small,h1,h2,.big{color:black}}
+
+#clockBoard{padding:18px;background:linear-gradient(140deg,#1b2821,#101916);border-color:#746346}.clock-layout{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);gap:20px;align-items:start}.dial-face{min-width:0}#dial svg{display:block;width:100%;height:auto;max-height:min(700px, max(430px, calc(100vh - 330px)));margin:auto}.dial-hit{cursor:pointer;outline:none}.dial-hit:hover path,.dial-hit:focus-visible path{stroke:#fff0be;stroke-width:2;fill-opacity:.4}.dial-hit text{pointer-events:none}.dial-legend{display:flex;flex-wrap:wrap;gap:8px 16px;justify-content:center;font-size:12px;color:var(--muted);margin:8px 0}.dial-legend i{display:inline-block;width:12px;height:4px;margin-right:5px;vertical-align:middle}.dial-readouts{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:14px 0}.dial-readouts>div{background:#111b17;border:1px solid #39483c;border-radius:9px;padding:10px;min-width:0}.dial-readouts strong,.dial-readouts span{display:block;overflow-wrap:anywhere}.dial-readouts strong{font-size:15px;color:#e9d6ae;margin:3px 0}.dial-readouts span{font-size:12px;color:var(--muted)}.dial-axes{margin:10px 0 14px;font-size:12px}.dial-axes>div{display:grid;grid-template-columns:82px 1fr 26px;align-items:center;gap:8px;margin:4px 0}.dial-axes i{height:5px;background:#36473c;border-radius:3px;overflow:hidden}.dial-axes b{display:block;height:100%}.dial-axes strong{text-align:right}.dial-kicker{font-size:12px;color:var(--muted);letter-spacing:.06em;margin-bottom:8px}.dial-score{font-size:44px;font-weight:700;line-height:1.1}.dial-score small{font-size:14px;font-weight:500;margin-left:6px}.dial-actions{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}.dial-actions button{flex:1}.dial-detail{border-top:1px solid var(--edge);padding:12px 0 0;font-size:14px;min-height:72px}.dial-detail strong{color:var(--gold)}.dial-detail p{color:var(--muted)}.clock-title{display:flex;justify-content:space-between;align-items:center;gap:8px}.clock-title h2{margin:0}.clock-full #clockBoard{position:fixed;inset:0;z-index:20;overflow:auto;border-radius:0}.clock-full #clockBoard .clock-layout{max-width:1400px;margin:auto}.clock-full #dial svg{max-height:calc(100vh - 155px)}@media(max-width:850px){#dial svg{max-height:none}.clock-layout{grid-template-columns:1fr}.clock-full #dial svg{max-height:none}#clockBoard{padding:10px}.dial-readouts{grid-template-columns:1fr 1fr}}@media(max-width:450px){#clockBoard{margin:0 -4px;padding:7px}.dial-legend{font-size:11px;gap:4px 8px}.dial-readouts>div{padding:8px}.dial-readouts strong{font-size:14px}.dial-actions button{font-size:12px;padding:8px 5px}}
+</style></head><body><header><div class="wrap"><p class="label">HỆ LUẬN GIẢI KHÔNG GIAN · THỜI GIAN · NHÂN MỆNH</p><h1>THÔI BỐI BÀN NHÂN ĐỊNH THỜI <span class="pill">V4.0</span></h1><p class="muted mt-2">Đồng hồ la bàn · Tính toán mô hình Dịch học, không phải dự báo đã được kiểm chứng.</p></div></header><main class="wrap grid gap-4 py-4"><section class="card" id="clockBoard"><div class="clock-title"><h2>NHÂN ĐỊNH THỜI · Đồng hồ la bàn</h2><button id="expandDial" aria-pressed="false">Toàn màn hình</button></div><div class="dial-actions"><button id="prevChi">− 1 thời thần</button><button id="liveDial">● Theo giờ thực</button><button id="nextChi">+ 1 thời thần</button></div><div class="clock-layout"><div class="dial-face"><div id="dial"></div><div class="dial-legend"><span><i style="background:#d9ae63"></i>Kim thời</span><span><i style="background:#78d5b5"></i>Kim phương</span><span><i style="background:#c2a7ef"></i>Chỉ tượng</span><span>△ xanh: giờ chủ cục</span></div><div class="dial-legend">Ngoài → trong: 60 Tượng · 12 Chi · 8 Hướng/Bát Trạch · Hậu Thiên · Tiên Thiên</div><div id="dialDetail" class="dial-detail" aria-live="polite"></div></div><aside id="dialStats"></aside></div><p class="label mt-2">Bắc ở trên; kim phương là hướng theo mô hình, không phải cảm biến la bàn vật lý. Nhấn vòng giờ để khảo sát giờ đó, nhấn hướng hoặc tượng để xem chi tiết. Cát/Hung là điểm quy ước.</p></section><section class="card controls" id="inputs"><h2>01 · Thiết lập bàn</h2><div class="grid grid-cols-2 lg:grid-cols-4 gap-3"><label>Ngày sinh (dương lịch)<input id="birth" type="date" min="1900-01-01" max="2100-12-31" value="1990-01-01"></label><label>Giới tính theo quy ước TTKM<select id="gender"><option value="nam">Nam</option><option value="nu">Nữ</option></select></label><label>Giờ khảo sát (UTC+7)<input id="time" type="datetime-local"></label><label>Thiên Can ngày (UTC+7)<select id="can"></select></label><label>Nguồn ma trận<select id="mode"><option value="base">TTKM v5.0 · nguyên bản</option><option value="time">Vận thời V3 · thử nghiệm</option><option value="manual">Nhập ma trận đối chiếu</option></select></label><label>Thang năng lượng ô (0–max)<input id="scale" type="number" min="1" max="10000" step="any" value="9" disabled></label><label>Chế độ thời gian<select id="clock"><option value="manual">Thời điểm đã chọn</option><option value="live">Theo đồng hồ UTC+7</option></select></label><div class="flex items-end"><button id="now" class="w-full">Lấy giờ hiện tại</button></div></div><p class="note mt-3">TTKM tạo ma trận nền theo ngày sinh. Vận thời V3 tạo ma trận dẫn xuất theo giờ, không sửa ma trận nền. Can ngày có chế độ tự tính theo lịch dương (đổi ngày lúc 00:00 UTC+7) hoặc chọn thủ công. Nhập tay dùng để đối chiếu với bàn khác.</p><p class="err mt-2" id="error" role="alert"></p></section>
+<section id="dashboard" class="grid gap-3 grid-cols-2 lg:grid-cols-4"></section>
+<section class="grid gap-4 lg:grid-cols-2" id="space"><div class="card"><h2>02 · Bát Quái Tiên–Hậu / Bát Trạch</h2><div id="compass"></div><p id="center" class="note"></p><p class="muted mt-2" id="natal"></p></div><div class="card"><h2>03 · Ma trận Không Gian 4×4</h2><div id="m4" class="matrix grid-cols-4"></div><p class="label mt-2">Viền vàng: lõi M22, M23, M32, M33 · chữ vàng: đường chéo chính.</p><div class="grid grid-cols-2 gap-3 mt-3" id="core"></div><h2 class="mt-4">04 · Ma trận Âm Dương 2×2</h2><div class="grid grid-cols-2 gap-3"><div id="m2" class="matrix grid-cols-2"></div><div id="phase"></div></div></div></section>
+<section class="grid gap-4 lg:grid-cols-2" id="energy"><div class="card"><h2>05 · Biểu đồ năng lượng phương vị</h2><div id="bars"></div></div><div class="card"><h2>06 · Thiên Khí / Địa Khí</h2><div id="earth"></div></div></section>
+<section class="card" id="hours"><h2>07 · Thời Thần 12 Địa Chi</h2><div id="timeleader" class="note mb-3"></div><div id="timeTable" class="table-wrap"></div></section>
+<section class="card" id="directions"><h2>08 · Bảng Cát Hung phương vị</h2><div id="dirTable" class="table-wrap"></div><p class="label mt-2">Cát/Hung % là chỉ số quy ước, không phải xác suất xảy ra sự kiện.</p></section>
+<section id="cuc" class="grid gap-4 lg:grid-cols-2"><div class="card"><h2>09 · Bát Cục Khí Vận</h2><div id="cucMain"></div></div><div class="card"><h2>10 · Bát Cục Vị Số</h2><div id="viTable" class="table-wrap"></div></div></section>
+<section class="grid gap-4 lg:grid-cols-2" id="tuong"><div class="card"><h2>11 · Tượng Số Thôi Bối</h2><div id="tuongCurrent"></div></div><div class="card"><h2>12 · Chồng Quẻ tự động</h2><div id="hex"></div></div></section>
+<section class="card" id="summary"><h2>13 · Luận giải tự động</h2><div id="summaryText" class="grid gap-2"></div><p class="note mt-3">AI Summary ở đây là bộ tạo văn bản theo quy tắc cục bộ, không gọi AI/API bên ngoài. Không dùng kết quả Cát/Hung thay cho đánh giá thực tế, y tế, tài chính hoặc an toàn.</p><div class="flex flex-wrap gap-2 mt-3"><button id="export">Xuất JSON kết quả</button><button id="print">In luận giải</button></div></section>
+<section class="card" id="catalog"><h2>14 · Bảng tra 60 tượng</h2><label>Tìm theo số, tên quẻ, cặp nhận thức<input id="search" type="search" placeholder="Ví dụ: 34 hoặc Càn"></label><div id="catalogTable" class="table-wrap mt-3"></div></section>
+<section class="card"><details><summary>15 · Quy ước tính toán và giới hạn</summary><div class="grid gap-2 mt-3"><p>ΣM = tổng 16 ô; Tr(M) = tổng đường chéo; Địa khí = ΣM − Tr(M). Lõi = bốn ô giữa. Tỷ số Tr(M)/Địa khí khác với tỷ phần Tr(M)/ΣM; nếu mẫu bằng 0, hiển thị vô hạn hoặc không xác định.</p><p>Định thức Δ = ad − bc là đại lượng có dấu; θ = atan2(c − b, a − d), dùng radian trong Tượng Số và độ khi hiển thị. Nếu vector bằng 0, pha không xác định; lấy 0 để tính chỉ số quy ước. Tượng Số = ((round(ΣM + Δ + θ) − 1) mod 60 + 60) mod 60 + 1.</p><p>Điểm hướng = 60% năng lượng ô biên chuẩn hóa + 25% thang Bát Trạch + 15% tương hợp Can ngày. Điểm giờ = 80% nội suy điểm hướng tại góc 30° của Chi + 20% tương hợp Can giờ và hành phương vị. Can giờ = (2 × (Can ngày mod 5) + Chi) mod 10; Can ngày tự tính từ (JDN + 9) mod 10 hoặc chọn thủ công. Giờ Tý quy ước 23h–01h, Can ngày đổi lúc 00:00 UTC+7.</p><p>Khí vận tổng hợp = 35% thiên khí chuẩn hóa + 25% định thức chuẩn hóa + 15% cos pha chuẩn hóa + 25% tỷ lệ lõi (nhân 200, chặn 0–100). Chia 8 khoảng điểm nguyên đều gần bằng nhau. Bát Cục Vị Số sử dụng trung bình nhóm hàng/cột, lõi, Âm Dương và điểm giờ đang chọn. Các hệ số là thiết kế V4.0, không phải công thức Dịch học kinh điển.</p><p class="label">Tham chiếu lịch Can Chi và bảng Văn Vương: <a href="https://ytliu0.github.io/ChineseCalendar/sexagenary.html" style="color:var(--gold)">Y.T. Liu</a> · <a href="https://yiatlas.com/en/hexagrams" style="color:var(--gold)">YiAtlas</a>. Chỉ cần mạng khi mở các liên kết tham chiếu.</p><p>Chồng quẻ: ba bit lấy từ so sánh tổng hàng dưới với hàng trên, cột phải với cột trái, đường chéo chính với chéo phụ; hòa chọn Âm. Ngoại quái từ lõi 4×4, nội quái từ V. Số quẻ theo thứ tự Văn Vương; Tượng Số là chỉ mục 60 bản ghi dự án, không phải số quẻ Văn Vương. Thoán/Tượng hiển thị diễn giải mô hình, không gán là kinh văn nguyên gốc.</p><p>Vận thời V3: bốn cột được quy ước lần lượt là Bắc–Đông Bắc, Đông–Đông Nam, Nam–Tây Nam, Tây–Tây Bắc. Nhân từng cột nền với 0,8 + 0,3 × độ gần góc của giờ + 0,2 × tương hợp hành Can giờ; làm tròn 2 chữ số, dùng thang 12. V vẫn lấy từ TTKM gốc và chuẩn hóa riêng theo thang 9. TTKM v5.0 dùng số 1–9 làm mã tượng; việc coi chúng là cường độ là quy ước mô hình mới. V4 giữ nguyên Engine V3.0; bản HTML v2.4 gốc được lưu riêng trong ZIP để đối chiếu, không tự động trộn công thức. Bản dựng này không sửa TTKM v5.0.</p></div></details></section></main>
+<nav class="nav"><a href="#clockBoard">La bàn</a><a href="#inputs">Thiết lập</a><a href="#dashboard">Dashboard</a><a href="#space">Ma trận</a><a href="#hours">Thời thần</a><a href="#directions">Cát Hung</a><a href="#cuc">Bát Cục</a><a href="#tuong">Tượng/Quẻ</a><a href="#summary">Luận giải</a></nav><script>
+/* combat-module.js */
+(function (global) {
+  "use strict";
+  // Each row and column sums to 100: no additional innate power is created.
+  const ELEMENTS = Object.freeze(["Kim", "Mộc", "Thủy", "Hỏa", "Thổ"]);
+  const defs = [
+    ["WPN", "Binh khí", "Kim", [70,0,0,15,15], "Vận dụng vũ khí, xuyên giáp, chính xác"],
+    ["PWR", "Lực chiến", "Mộc", [20,65,0,15,0], "Phát lực vật lý, trọng kích, sức bền"],
+    ["RES", "Kháng phép", "Thổ", [0,10,35,0,55], "Kháng nội công, kháng hiệu ứng"],
+    ["SPD", "Tốc độ", "Hỏa", [0,15,20,65,0], "Di chuyển, ra chiêu, thân pháp"],
+    ["LCK", "May mắn", "Thủy", [10,10,45,5,30], "Xác suất bạo kích, rơi đồ, luyện hóa, kích hoạt"]
+  ];
+  const DEFINITIONS = Object.freeze(defs.map(([key,label,element,weights,desc])=>Object.freeze({key,label,element,weights:Object.freeze(weights),desc})));
+  const BUDGET=120, NEUTRAL=24;
+  function multiplier(score) {
+    if (!Number.isFinite(score) || score<0 || score>BUDGET) throw new RangeError("Invalid combat score");
+    return Math.max(.8,Math.min(1.2,1+.2*(score-NEUTRAL)/NEUTRAL));
+  }
+  // Input/output probabilities are fractions 0..1, not percentages.
+  function adjustProbability(base, luckScore) {
+    if (!Number.isFinite(base)||base<0||base>1) throw new RangeError("Probability must be in [0,1]");
+    return Math.min(1,base*multiplier(luckScore));
+  }
+  function compute(pointMap) {
+    const input=ELEMENTS.map(e=>pointMap[e]);
+    if(input.some(v=>!Number.isInteger(v)||v<0)||input.reduce((a,b)=>a+b,0)!==BUDGET) throw new Error("Ngũ Hành phải có tổng 120 điểm nguyên");
+    // Integer hundredths avoid floating point ties during largest-remainder rounding.
+    const raw=DEFINITIONS.map(d=>d.weights.reduce((s,w,i)=>s+w*input[i],0));
+    const points=global.TienThienEngine.allocate(raw,BUDGET);
+    const pct=global.TienThienEngine.percentages(points);
+    const attributes=DEFINITIONS.map((d,i)=>({ ...d,raw:raw[i]/100,score:points[i],pct:pct[i],state:points[i]===0?"Khuyết":points[i]<NEUTRAL?"Thiếu":points[i]===NEUTRAL?"Bình":"Vượng",multiplier:multiplier(points[i]) }));
+    const luck=attributes.find(a=>a.key==="LCK");
+    return {version:"3.0",budget:BUDGET,neutral:NEUTRAL,totalScore:points.reduce((a,b)=>a+b,0),elementOrder:ELEMENTS,attributes,modifiers:Object.fromEntries(attributes.map(a=>[a.key,a.multiplier])),probability:{unit:"fraction",formula:"min(1, base * LCK multiplier)",luckMultiplier:luck.multiplier},note:"Hệ số tiềm năng tiên thiên; không cộng điểm vào Bát Đồ hoặc tự động nhân chồng với Tinh Thần Biến."};
+  }
+  global.TienThienCombat=Object.freeze({ELEMENTS,DEFINITIONS,BUDGET,NEUTRAL,compute,multiplier,adjustProbability});
+})(window);
+
+
+/* matrix-engine.js */
+(function (global) {
+  const LANG = "vi";
+  const iso = (s) => String(s);
+  const nf = (o) => new Intl.NumberFormat(LANG, { ...o, numberingSystem: "latn" });
+  const fmt = (v, digits = 0, unit = "") => {
+    const n = nf({ minimumFractionDigits: digits, maximumFractionDigits: digits })
+      .format(Math.abs(v) < 0.5 * Math.pow(10, -digits) ? 0 : v);
+    return iso(n + unit);
+  };
+  const fmtPct = (ratio, digits = 0) =>
+    iso(nf({ style: "percent", maximumFractionDigits: digits }).format(ratio));
+
+  const THIEN_MACH_DATA = {
+    1: { id: 1, name: "Thiên Mạch Nhất Thủy", element: "Thủy", star: "Tham Lang", tuViStar: "Thiên Cơ · Thái Âm", tuViPalace: "Khảm Cung · Trí Mưu", thienTu: "Trí Tuệ Cơ Biến", thienTuTrait: "Thâm trầm, mưu lược, linh hoạt ứng biến", trigram: "Khảm", trigramSymbol: "☵", group: "Đông Tứ Mệnh", direction: "Bắc", color: "#38bdf8" },
+    2: { id: 2, name: "Thiên Mạch Nhị Thổ", element: "Thổ", star: "Cự Môn", tuViStar: "Thiên Phủ · Thái Âm", tuViPalace: "Khôn Cung · Hậu Đức", thienTu: "Khoan Hậu Dung Nạp", thienTuTrait: "Điềm tĩnh, bao dung, tích lũy bền vững", trigram: "Khôn", trigramSymbol: "☷", group: "Tây Tứ Mệnh", direction: "Tây Nam", color: "#f59e0b" },
+    3: { id: 3, name: "Thiên Mạch Tam Mộc", element: "Mộc", star: "Lộc Tồn", tuViStar: "Thất Sát · Thiên Tướng", tuViPalace: "Chấn Cung · Khai Phá", thienTu: "Chính Trực Tiên Phong", thienTuTrait: "Quyết đoán, khai mở, khí phách hành động", trigram: "Chấn", trigramSymbol: "☳", group: "Đông Tứ Mệnh", direction: "Đông", color: "#34d399" },
+    4: { id: 4, name: "Thiên Mạch Tứ Mộc", element: "Mộc", star: "Văn Khúc", tuViStar: "Thiên Lương · Văn Khúc", tuViPalace: "Tốn Cung · Văn Chương", thienTu: "Văn Nhã Tinh Tế", thienTuTrait: "Thanh tao, cảm thụ sâu, khéo giao hòa", trigram: "Tốn", trigramSymbol: "☴", group: "Đông Tứ Mệnh", direction: "Đông Nam", color: "#2dd4bf" },
+    5: { id: 5, name: "Thiên Mạch Ngũ Trung", element: "Thổ", star: "Liêm Trinh", tuViStar: "Tử Vi Đế Tinh", tuViPalace: "Trung Cung · Đế Tọa", thienTu: "Đế Tọa Thống Lĩnh", thienTuTrait: "Tự chủ, quy tụ muôn phương, định trục trung tâm", trigram: "Trung Cung", trigramSymbol: "☯", group: "Tây Tứ Mệnh", direction: "Trung Tâm", color: "#fbbf24" },
+    6: { id: 6, name: "Thiên Mạch Lục Kim", element: "Kim", star: "Vũ Khúc", tuViStar: "Vũ Khúc · Thiên Phủ", tuViPalace: "Càn Cung · Cương Kiện", thienTu: "Cương Nghị Quyết Đoán", thienTuTrait: "Bản lĩnh, kỷ luật, thực thi chuẩn xác", trigram: "Càn", trigramSymbol: "☰", group: "Tây Tứ Mệnh", direction: "Tây Bắc", color: "#e2e8f0" },
+    7: { id: 7, name: "Thiên Mạch Thất Kim", element: "Kim", star: "Phá Quân", tuViStar: "Phá Quân · Cự Môn", tuViPalace: "Đoài Cung · Biện Thuyết", thienTu: "Sắc Bén Đột Phá", thienTuTrait: "Nhạy bén, hùng biện, dám phá cách đổi mới", trigram: "Đoài", trigramSymbol: "☱", group: "Tây Tứ Mệnh", direction: "Tây", color: "#cbd5e1" },
+    8: { id: 8, name: "Thiên Mạch Bát Thổ", element: "Thổ", star: "Tả Phụ", tuViStar: "Thiên Đồng · Tả Phụ", tuViPalace: "Cấn Cung · Thủ Thành", thienTu: "Trầm Ổn Kiên Định", thienTuTrait: "Vững vàng, nội lực sâu, giữ trọn nền tảng", trigram: "Cấn", trigramSymbol: "☶", group: "Tây Tứ Mệnh", direction: "Đông Bắc", color: "#fb923c" },
+    9: { id: 9, name: "Thiên Mạch Cửu Hỏa", element: "Hỏa", star: "Hữu Bật", tuViStar: "Thái Dương · Liêm Trinh", tuViPalace: "Ly Cung · Quang Minh", thienTu: "Quang Minh Sáng Tạo", thienTuTrait: "Nhiệt huyết, trực giác mạnh, lan tỏa hào quang", trigram: "Ly", trigramSymbol: "☲", group: "Đông Tứ Mệnh", direction: "Nam", color: "#f87171" }
+  };
+
+  const ELEMENT_META = {
+    Kim: { color: "#e2e8f0", barColor: "#94a3b8", stat: "STR", role: "Cương Nghị · Xuyên Phá", sect: "Kiếm Tu / Phá Quân Chiến Sĩ", focus: "Ưu tiên sát thương vật lý trực diện, xuyên giáp, kết liễu nhanh và trang bị tăng STR/Bạo phá." },
+    Mộc: { color: "#34d399", barColor: "#10b981", stat: "VIT / HP", role: "Sinh Sinh · Trường Cửu", sect: "Linh Mộc Đạo Sư / Chiến Binh Bền Bỉ", focus: "Phát triển sinh lực dồi dào, hồi phục theo nhịp giao tranh, đánh càng lâu càng chiếm ưu thế." },
+    Thổ: { color: "#fbbf24", barColor: "#f59e0b", stat: "DEF", role: "Trấn Thủ · Hậu Đức", sect: "Hộ Vệ Trấn Sơn / Khí Tông", focus: "Xây dựng phòng ngự kiên cố, kháng khống chế, làm trụ cột chắn đòn và tích lũy nội kình." },
+    Thủy: { color: "#38bdf8", barColor: "#0ea5e9", stat: "INT / MP", role: "Mưu Lược · Huyền Thuật", sect: "Thuật Sĩ / Quân Sư Điều Khiển", focus: "Tập trung vào nội công, kỹ năng diện rộng, khống chế nhịp độ và tối đa hóa lượng MP." },
+    Hỏa: { color: "#f87171", barColor: "#ef4444", stat: "DEX / SP", role: "Bộc Phát · Thần Tốc", sect: "Thích Khách / Kiếm Khách Thần Tốc", focus: "Đẩy cao thân pháp, tốc độ ra chiêu, né tránh và chuỗi đòn bạo kích dồn sát thương trong tích tắc." }
+  };
+
+  const ELEMENT_RELATIONS = {
+    Thủy: { Thủy: { score: 88, label: "Tỷ Hòa (Đồng Khí)" }, Mộc: { score: 94, label: "Tương Sinh (Thủy Sinh Mộc)" }, Kim: { score: 92, label: "Được Sinh (Kim Sinh Thủy)" }, Hỏa: { score: 66, label: "Chế Khắc (Thủy Khắc Hỏa)" }, Thổ: { score: 58, label: "Tiết Khí (Thổ Khắc Thủy)" } },
+    Mộc: { Mộc: { score: 88, label: "Tỷ Hòa (Đồng Khí)" }, Hỏa: { score: 95, label: "Tương Sinh (Mộc Sinh Hỏa)" }, Thủy: { score: 92, label: "Được Sinh (Thủy Sinh Mộc)" }, Thổ: { score: 68, label: "Chế Khắc (Mộc Khắc Thổ)" }, Kim: { score: 56, label: "Tiết Khí (Kim Khắc Mộc)" } },
+    Hỏa: { Hỏa: { score: 88, label: "Tỷ Hòa (Đồng Khí)" }, Thổ: { score: 94, label: "Tương Sinh (Hỏa Sinh Thổ)" }, Mộc: { score: 93, label: "Được Sinh (Mộc Sinh Hỏa)" }, Kim: { score: 65, label: "Chế Khắc (Hỏa Khắc Kim)" }, Thủy: { score: 57, label: "Tiết Khí (Thủy Khắc Hỏa)" } },
+    Thổ: { Thổ: { score: 89, label: "Tỷ Hòa (Đồng Khí)" }, Kim: { score: 95, label: "Tương Sinh (Thổ Sinh Kim)" }, Hỏa: { score: 92, label: "Được Sinh (Hỏa Sinh Thổ)" }, Thủy: { score: 67, label: "Chế Khắc (Thổ Khắc Thủy)" }, Mộc: { score: 59, label: "Tiết Khí (Mộc Khắc Thổ)" } },
+    Kim: { Kim: { score: 88, label: "Tỷ Hòa (Đồng Khí)" }, Thủy: { score: 94, label: "Tương Sinh (Kim Sinh Thủy)" }, Thổ: { score: 93, label: "Được Sinh (Thổ Sinh Kim)" }, Mộc: { score: 66, label: "Chế Khắc (Kim Khắc Mộc)" }, Hỏa: { score: 58, label: "Tiết Khí (Hỏa Khắc Kim)" } }
+  };
+
+  const BAT_PHAN_NAMES = ["Sinh Khí", "Thiên Y", "Diên Niên", "Phục Vị", "Tuyệt Mệnh", "Ngũ Quỷ", "Lục Sát", "Họa Hại"];
+  const BAT_PHAN_AUSPICIOUS = [true, true, true, true, false, false, false, false];
+  const COMPASS_SECTORS = [
+    { dir: "Bắc", trigram: "Khảm", symbol: "☵", gua: 1, angleDeg: -90 },
+    { dir: "Đông Bắc", trigram: "Cấn", symbol: "☶", gua: 8, angleDeg: -45 },
+    { dir: "Đông", trigram: "Chấn", symbol: "☳", gua: 3, angleDeg: 0 },
+    { dir: "Đông Nam", trigram: "Tốn", symbol: "☴", gua: 4, angleDeg: 45 },
+    { dir: "Nam", trigram: "Ly", symbol: "☲", gua: 9, angleDeg: 90 },
+    { dir: "Tây Nam", trigram: "Khôn", symbol: "☷", gua: 2, angleDeg: 135 },
+    { dir: "Tây", trigram: "Đoài", symbol: "☱", gua: 7, angleDeg: 180 },
+    { dir: "Tây Bắc", trigram: "Càn", symbol: "☰", gua: 6, angleDeg: -135 }
+  ];
+  const BAT_TRACH_TABLE = {
+    1: { 4: 0, 3: 1, 9: 2, 1: 3, 2: 4, 8: 5, 7: 6, 6: 7 },
+    2: { 8: 0, 7: 1, 6: 2, 2: 3, 1: 4, 9: 5, 3: 6, 4: 7 },
+    3: { 9: 0, 1: 1, 4: 2, 3: 3, 7: 4, 6: 5, 8: 6, 2: 7 },
+    4: { 1: 0, 9: 1, 3: 2, 4: 3, 8: 4, 2: 5, 6: 6, 7: 7 },
+    6: { 7: 0, 8: 1, 2: 2, 6: 3, 9: 4, 3: 5, 1: 6, 4: 7 },
+    7: { 6: 0, 2: 1, 8: 2, 7: 3, 3: 4, 9: 5, 4: 6, 1: 7 },
+    8: { 2: 0, 6: 1, 7: 2, 8: 3, 4: 4, 1: 5, 9: 6, 3: 7 },
+    9: { 3: 0, 4: 1, 1: 2, 9: 3, 6: 4, 2: 5, 8: 6, 7: 7 }
+  };
+  const CAN_LIST = ["Canh", "Tân", "Nhâm", "Quý", "Giáp", "Ất", "Bính", "Đinh", "Mậu", "Kỷ"];
+  const CHI_LIST = ["Thân", "Dậu", "Tuất", "Hợi", "Tý", "Sửu", "Dần", "Mão", "Thìn", "Tỵ", "Ngọ", "Mùi"];
+
+  const DIA_SAT_12 = [
+    "Kiếp Sát", "Tai Sát", "Thiên Sát", "Địa Sát", "Niên Sát", "Nguyệt Sát",
+    "Vong Thần Sát", "Tướng Tinh Sát", "Phục Binh Sát", "Quan Phù Sát", "Bạch Hổ Sát", "Điếu Khách Sát"
+  ];
+
+  function reduceToNine(n) {
+    const v = Math.abs(Math.floor(n));
+    if (v === 0) return 9;
+    const r = v % 9;
+    return r === 0 ? 9 : r;
+  }
+
+  function daysInMonth(year, month) {
+    return new Date(year, month, 0).getDate();
+  }
+
+  // Largest remainder: integer points and hundredths of a percent close exactly.
+  const BUDGET = 120;
+  function allocate(weights, budget = BUDGET) {
+    const total = weights.reduce((a,b)=>a+b,0);
+    if (!(total > 0) || weights.some(w=>!Number.isFinite(w)||w<0)) throw new Error("Invalid allocation weights");
+    const exact = weights.map(w=>w/total*budget);
+    const result = exact.map(Math.floor);
+    let left = budget-result.reduce((a,b)=>a+b,0);
+    const order = exact.map((_,i)=>i).sort((a,b)=>(exact[b]-result[b])-(exact[a]-result[a])||weights[b]-weights[a]||a-b);
+    for (const i of order) if(left>0 && weights[i]>0){result[i]++;left--;}
+    if(left!==0) throw new Error("Allocation did not close");
+    return result;
+  }
+  const percentages = points => allocate(points,10000).map(v=>v/100);
+  const elementState = n => n===0?"Khuyết hành":n<12?"Suy":n<24?"Nhược":n<36?"Bình":n<48?"Vượng":"Cực vượng";
+
+  function calculateCharacterAstro(numDay, numMonth, numYear, gender) {
+    const digitSum = (n) => String(n).split("").reduce((acc, c) => acc + parseInt(c, 10), 0);
+    const yearSum = digitSum(numYear);
+    const thienMachId = reduceToNine(yearSum + numMonth + numDay);
+    const thienMach = THIEN_MACH_DATA[thienMachId];
+    const yDigitRed = reduceToNine(yearSum);
+    const rawKua = gender === "nam" ? reduceToNine(11 - yDigitRed) : reduceToNine(4 + yDigitRed);
+    const kuaNumber = rawKua === 5 ? (gender === "nam" ? 2 : 8) : rawKua;
+    const cungBanMenh = THIEN_MACH_DATA[kuaNumber];
+    const saoBanSo = THIEN_MACH_DATA[reduceToNine(thienMachId + kuaNumber)];
+    const tuViTrungCung = THIEN_MACH_DATA[reduceToNine(thienMachId * 2 + kuaNumber)];
+
+    const elemRel = ELEMENT_RELATIONS[thienMach.element]?.[cungBanMenh.element] || { score: 80, label: "Hòa Hợp" };
+    const sameGroupBonus = thienMach.group === cungBanMenh.group ? 4 : -3;
+    const exactMatchBonus = thienMachId === kuaNumber ? 3 : 0;
+    const thienTuResonanceScore = Math.min(99, Math.max(45, elemRel.score + sameGroupBonus + exactMatchBonus));
+    const thienTuResonanceLabel = thienTuResonanceScore >= 90 ? "Đại Cộng Hưởng" : thienTuResonanceScore >= 75 ? "Tương Trợ Thuận" : "Tương Khắc Rèn Luyện";
+    const canChi = `${CAN_LIST[numYear % 10]} ${CHI_LIST[numYear % 12]}`;
+
+    const mapping = BAT_TRACH_TABLE[kuaNumber] || BAT_TRACH_TABLE[1];
+    const batPhan = COMPASS_SECTORS.map((sec, idx) => {
+      const bpIdx = mapping[sec.gua] ?? 0;
+      return {
+        ...sec,
+        bpIdx,
+        bpName: BAT_PHAN_NAMES[bpIdx],
+        isGood: BAT_PHAN_AUSPICIOUS[bpIdx],
+        energy: reduceToNine(thienMachId + sec.gua + idx + (gender === "nam" ? 1 : 2))
+      };
+    });
+
+    const matrix4x4 = Array.from({ length: 4 }, (_, r) =>
+      Array.from({ length: 4 }, (_, c) => {
+        const seed = thienMachId * (r + 1) + kuaNumber * (c + 1) + (numDay % 9) + (numMonth % 9) + (gender === "nam" ? r + c : r * 2 + c);
+        return reduceToNine(seed);
+      })
+    );
+
+    const v00 = reduceToNine(matrix4x4[0][0] + matrix4x4[1][1] + thienMachId);
+    const v01 = reduceToNine(matrix4x4[0][2] + matrix4x4[1][3] + numMonth);
+    const v10 = reduceToNine(matrix4x4[2][0] + matrix4x4[3][1] + numDay);
+    const v11 = reduceToNine(matrix4x4[2][2] + matrix4x4[3][3] + kuaNumber);
+    const matrix2x2 = [[v00, v01], [v10, v11]];
+    const det = v00 * v11 - v01 * v10;
+    const trace = v00 + v11;
+    const cross = v01 + v10;
+
+    // 12 ô viền tuần thiên (12 Địa Sát)
+    const perimeterCoords = [
+      [0,0],[0,1],[0,2],[0,3],
+      [1,3],[2,3],[3,3],[3,2],
+      [3,1],[3,0],[2,0],[1,0]
+    ];
+    const diaSat12 = perimeterCoords.map(([r, c], idx) => ({
+      index: idx + 1,
+      name: DIA_SAT_12[idx],
+      coord: `[${r},${c}]`,
+      value: matrix4x4[r][c],
+      element: THIEN_MACH_DATA[matrix4x4[r][c]].element,
+      trigram: THIEN_MACH_DATA[matrix4x4[r][c]].trigram
+    }));
+
+    // 10 Thiên Khởi: 4 ô chéo + 6 ô góc/trục biên
+    const diagonalCoords = [[0,0],[1,1],[2,2],[3,3]];
+    const cornerCoords = [[0,0],[0,3],[1,0],[2,3],[3,0],[3,3]];
+    const thienKhoi10 = {
+      diagonals: diagonalCoords.map(([r, c]) => ({
+        coord: `[${r},${c}]`,
+        value: matrix4x4[r][c],
+        star: THIEN_MACH_DATA[matrix4x4[r][c]].star,
+        trigram: THIEN_MACH_DATA[matrix4x4[r][c]].trigram
+      })),
+      corners: cornerCoords.map(([r, c]) => ({
+        coord: `[${r},${c}]`,
+        value: matrix4x4[r][c],
+        star: THIEN_MACH_DATA[matrix4x4[r][c]].star,
+        trigram: THIEN_MACH_DATA[matrix4x4[r][c]].trigram
+      }))
+    };
+
+    // Symbol IDs are labels, not strength. Correct unequal symbol multiplicity.
+    const counts = { Kim: 0, Mộc: 0, Thủy: 0, Hỏa: 0, Thổ: 0 };
+    const multiplicity = { Kim: 2, Mộc: 2, Thủy: 1, Hỏa: 1, Thổ: 3 };
+    matrix4x4.flat().forEach(v=>counts[THIEN_MACH_DATA[v].element]+=1);
+    matrix2x2.flat().forEach(v=>counts[THIEN_MACH_DATA[v].element]+=1.5);
+    counts[thienMach.element]+=2;
+    counts[cungBanMenh.element]+=2;
+    const elements = Object.keys(counts);
+    const weights = elements.map(e=>counts[e]/multiplicity[e]);
+    const elementPoints = allocate(weights);
+    const elementPct = percentages(elementPoints);
+    const elementChart = elements.map((element,i)=>({element, raw:counts[element], weight:weights[i], points:elementPoints[i], pct:elementPct[i], state:elementState(elementPoints[i]), ...ELEMENT_META[element]})).sort((a,b)=>b.points-a.points||b.weight-a.weight);
+    const pctMap = Object.fromEntries(elementChart.map(e=>[e.element,e.pct]));
+    const pointMap = Object.fromEntries(elementChart.map(e=>[e.element,e.points]));
+    const {Kim:K,Mộc:M,Thủy:T,Hỏa:H,Thổ:D} = pointMap;
+    // Rows sum to 1: equal elements give equal stat weights. No flat floor.
+    // Resources share elemental affinities, without copying points as additive power.
+    const statDefs = [
+      ["HP","Sinh Mệnh",0.8*M+0.2*D,"80% Mộc + 20% Thổ"],
+      ["STR","Sức Mạnh",K,"Kim"],
+      ["VIT","Thể Phách",0.7*M+0.3*D,"70% Mộc + 30% Thổ"],
+      ["SP","Thể Lực",0.5*K+0.5*H,"50% Kim + 50% Hỏa"],
+      ["DEF","Phòng Thủ",D,"Thổ"],
+      ["DEX","Thân Pháp",0.85*H+0.15*K,"85% Hỏa + 15% Kim"],
+      ["MP","Pháp Lực",0.8*T+0.2*M,"80% Thủy + 20% Mộc"],
+      ["INT","Trí Tuệ",T,"Thủy"]
+    ];
+    const statPoints = allocate(statDefs.map(v=>v[2]));
+    const statPct = percentages(statPoints);
+    const octagonVertices = statDefs.map(([key,label,weight,desc],i)=>({key,label,weight,desc,value:statPoints[i],pct:statPct[i],state:statPoints[i]===0?"Khuyết":statPoints[i]<15?"Thiếu":statPoints[i]===15?"Bình":"Vượng"}));
+    const {HP,MP,SP} = Object.fromEntries(octagonVertices.map(v=>[v.key,v.value]));
+
+    const combatSystem = global.TienThienCombat.compute(pointMap);
+
+    const top1 = elementChart[0];
+    const top2 = elementChart[1];
+    const lowest = elementChart[elementChart.length - 1];
+
+    const devPathTitle = `${top1.element} Chủ Tu (${top1.pct}%) · ${top2.element} Kiêm Tu (${top2.pct}%)`;
+    const devPathSummary = `Cung mệnh ngũ hành nổi trội nhất là ${top1.element} (${top1.pct}%), kết hợp cùng ${top2.element} (${top2.pct}%) và bản mệnh ${cungBanMenh.trigram} (${cungBanMenh.element}) định hình con đường "${top1.sect}".`;
+    const devPathSteps = [
+      `1. Trục Mũi Nhọn (${top1.element} - ${top1.stat}): ${top1.focus}`,
+      `2. Trục Bổ Trợ (${top2.element} - ${top2.stat}): Kết hợp ${top2.role.toLowerCase()} để mở khóa combo kỹ năng kép và tối ưu cụm tài nguyên ${HP >= MP && HP >= SP ? "HP/VIT" : SP >= MP ? "SP/DEX" : "MP/INT"}.`,
+      `3. Bù ${lowest.points === 0 ? "Khuyết Mạch" : "Hành Yếu"} (${lowest.element} - ${lowest.pct}%): Dùng tâm pháp hoặc trang bị kháng/bổ trợ hệ ${lowest.element} (${lowest.stat}) để tránh bị khắc chế điểm yếu.`
+    ];
+
+    // Tính toán Ngũ Đạo Thiên Phú (BINH · VĂN · THƯƠNG · VÕ · ĐẠO) từ Ma trận 2x2
+    const talentSystem = global.TienThienTalent
+      ? global.TienThienTalent.computeFivePaths({
+          matrix2x2,
+          det,
+          trace,
+          cross,
+          pctMap,
+          thienTuResonanceScore,
+          thienMach,
+          cungBanMenh
+        })
+      : null;
+
+    return {
+      thienMachId, thienMach, kuaNumber, cungBanMenh, saoBanSo, tuViTrungCung,
+      elemRel, thienTuResonanceScore, thienTuResonanceLabel, canChi,
+      batPhan, matrix4x4, matrix2x2, det, trace, cross,
+      diaSat12, thienKhoi10,
+      elementChart, pctMap, pointMap, octagonVertices, top1, top2, lowest,
+      budgets: { element: BUDGET, stats: BUDGET, talent: BUDGET, combat: BUDGET },
+      combatSystem,
+      devPathTitle, devPathSummary, devPathSteps,
+      talentSystem
+    };
+  }
+
+  global.TienThienEngine = {
+    iso,
+    fmt,
+    fmtPct,
+    THIEN_MACH_DATA,
+    daysInMonth,
+    calculateCharacterAstro, allocate, percentages, BUDGET
+  };
+})(window);
+
+
+/* tuong-data.js */
+const TUONG_DATA = [
+  {
+    "so": 1,
+    "tenTuong": "Thuần Càn",
+    "kinhVan": "Mang mang thiên địa, bất tri sở chỉ, nhật nguyệt tuần hoàn, chu nhi phục thủy",
+    "qCode": "Q01",
+    "yNghia": "Khai Nguyên – Hỗn Mang",
+    "ketQua": "Càn Nguyên Tuần Hoàn Thức",
+    "loiKhuyen": "Dẫn khí xoay tròn theo chu kỳ nhật nguyệt rồi quay về gốc để lập nền móng khí hải.",
+    "canChi": "Giáp Tý"
+  },
+  {
+    "so": 2,
+    "tenTuong": "Thiên Phong Cấu",
+    "kinhVan": "Lũy lũy thạc quả, quả vô kỳ thực, nhất đại bất như nhất đại, bát thập nhất",
+    "qCode": "Q44",
+    "yNghia": "Khai Nguyên – Hỗn Mang",
+    "ketQua": "Lũy Quả Cố Bản Thức",
+    "loiKhuyen": "Tích lũy từng tầng tinh khí như kết quả trên cành, tầng sau nâng đỡ tầng trước.",
+    "canChi": "Ất Sửu"
+  },
+  {
+    "so": 3,
+    "tenTuong": "Thiên Sơn Độn",
+    "kinhVan": "Nhật nguyệt đương không, chiếu lâm hạ thổ, phác sóc mê ly, bất biện thư hùng",
+    "qCode": "Q33",
+    "yNghia": "Sinh Trưởng – Tiêu Tán",
+    "ketQua": "Nhật Nguyệt Tàng Phong Thức",
+    "loiKhuyen": "Thu nhiếp hào quang vào hạ thổ, giữ tâm tĩnh tại giữa luồng khí rối ren.",
+    "canChi": "Bính Dần"
+  },
+  {
+    "so": 4,
+    "tenTuong": "Thiên Địa Bĩ",
+    "kinhVan": "Phi giả bất phi, tẩu giả bất tẩu, chấn ngã càn khôn, nhất tam cửu ngũ",
+    "qCode": "Q12",
+    "yNghia": "Sinh Trưởng – Tiêu Tán",
+    "ketQua": "Càn Khôn Bất Động Thức",
+    "loiKhuyen": "Giữ khí mạch ngưng tụ dù ngoại lực xao động, dùng nhịp chấn động phá thế bế tắc.",
+    "canChi": "Đinh Mão"
+  },
+  {
+    "so": 5,
+    "tenTuong": "Phong Địa Quan",
+    "kinhVan": "Dương hoa phân phân, tiễn thủy ly ly, thảo mộc hữu tâm, hà hồ bất tri",
+    "qCode": "Q20",
+    "yNghia": "Quang Minh – U Ám",
+    "ketQua": "Thảo Mộc Quan Vi Thức",
+    "loiKhuyen": "Quan sát sự tán tụ của khí như hoa rơi nước chảy; nuôi tâm mạch cảm nhận biến đổi vi tế.",
+    "canChi": "Mậu Thìn"
+  },
+  {
+    "so": 6,
+    "tenTuong": "Sơn Địa Bác",
+    "kinhVan": "Phi phi phi, mao bất mao, nguyệt minh trung thiên, vạn quốc lai triều",
+    "qCode": "Q23",
+    "yNghia": "Quang Minh – U Ám",
+    "ketQua": "Trung Thiên Minh Nguyệt Thức",
+    "loiKhuyen": "Gạn lọc tạp khí và hư vọng, đưa tâm thần lên điểm sáng trung tâm để vạn khí quy phục.",
+    "canChi": "Kỷ Tỵ"
+  },
+  {
+    "so": 7,
+    "tenTuong": "Hỏa Địa Tấn",
+    "kinhVan": "Vân vụ ế nhật, nhật sắc thảm đạm, tự thử chi hậu, thiên hạ đại loạn",
+    "qCode": "Q35",
+    "yNghia": "Cương Kiện – Nhu Thuận",
+    "ketQua": "Hóa Vụ Khai Quang Thức",
+    "loiKhuyen": "Xuyên qua lớp sương mù tạp khí, giữ ngọn lửa chân hỏa không suy khi thời thế biến động.",
+    "canChi": "Canh Ngọ"
+  },
+  {
+    "so": 8,
+    "tenTuong": "Hỏa Thiên Đại Hữu",
+    "kinhVan": "Tương tương bất tương, vương bất vương, thành thành bất thành, hoàng bất hoàng",
+    "qCode": "Q14",
+    "yNghia": "Cương Kiện – Nhu Thuận",
+    "ketQua": "Chân Giả Biện Tức Thức",
+    "loiKhuyen": "Phân định rõ hư – thực, chủ – khách trong khí hải, không bị hào quang giả làm dao động.",
+    "canChi": "Tân Mùi"
+  },
+  {
+    "so": 9,
+    "tenTuong": "Thuần Khảm",
+    "kinhVan": "Phi y phi thường, phi đế phi vương, kỳ danh viết hoàng, kỳ nhân viết lương",
+    "qCode": "Q29",
+    "yNghia": "Tiến Bước – Thoái Lui",
+    "ketQua": "Huyền Thủy Quy Lương Thức",
+    "loiKhuyen": "Luyện khí qua vùng hiểm trở Khảm thủy, lấy sự điều hòa và chính tâm làm trục dẫn khí.",
+    "canChi": "Nhâm Thân"
+  },
+  {
+    "so": 10,
+    "tenTuong": "Thủy Trạch Tiết",
+    "kinhVan": "Trĩ thỏ tòng hoành, hoàng hoa thỉ thịnh, túc túc mưu du, bất như nhất định",
+    "qCode": "Q60",
+    "yNghia": "Tiến Bước – Thoái Lui",
+    "ketQua": "Tiết Khí Nhất Định Thức",
+    "loiKhuyen": "Tiết chế sự dao động tản mát của khí lực; khi khí sung mãn, giữ một niệm an định.",
+    "canChi": "Quý Dậu"
+  },
+  {
+    "so": 11,
+    "tenTuong": "Thủy Lôi Truân",
+    "kinhVan": "Ngũ nhân tranh nhất thỏ, nhất thỏ cánh triệt đầu, thỏ tử nhân diệc tử, thỏ tận nhất thiết hưu",
+    "qCode": "Q03",
+    "yNghia": "Đầy Đặn – Khuyết Thiếu",
+    "ketQua": "Truân Khí Quy Nhất Thức",
+    "loiKhuyen": "Quy tụ ngũ hành về một mối, tránh tranh giành tiêu hao vô ích khiến linh khí cạn kiệt.",
+    "canChi": "Giáp Tuất"
+  },
+  {
+    "so": 12,
+    "tenTuong": "Thủy Hỏa Ký Tế",
+    "kinhVan": "Phủ bất phủ, thành bất thành, hoàn thị Cù Đàm gia, y nhiên bất đắc bình",
+    "qCode": "Q63",
+    "yNghia": "Đầy Đặn – Khuyết Thiếu",
+    "ketQua": "Ký Tế Điều Hòa Thức",
+    "loiKhuyen": "Dẫn thủy hỏa giao thoa nhưng giữ tâm cảnh giác, không chủ quan khi cân bằng còn mong manh.",
+    "canChi": "Ất Hợi"
+  },
+  {
+    "so": 13,
+    "tenTuong": "Trạch Hỏa Cách",
+    "kinhVan": "Hán thủy vô thanh, thủy thiên nhất sắc, thất thập nhị niên, Hà Nam tặc tức",
+    "qCode": "Q49",
+    "yNghia": "Nhanh Chóng – Chậm Rãi",
+    "ketQua": "Tĩnh Thủy Cách Tà Thức",
+    "loiKhuyen": "Nuôi dưỡng khí tĩnh lặng bao trùm như nước hòa trời, rèn giũa bền bỉ để dập tắt tà niệm.",
+    "canChi": "Bính Tý"
+  },
+  {
+    "so": 14,
+    "tenTuong": "Lôi Hỏa Phong",
+    "kinhVan": "Lý hoa khai, hạnh hoa lạc, thùy tri thử trung, hữu nhân đắc lạc",
+    "qCode": "Q55",
+    "yNghia": "Nhanh Chóng – Chậm Rãi",
+    "ketQua": "Hoa Khai Hoa Lạc Tâm Thức",
+    "loiKhuyen": "Thấy rõ quy luật nở rộ rồi tàn phai của trạng thái công phu; giữ niềm vui an nhiên nội tại.",
+    "canChi": "Đinh Sửu"
+  },
+  {
+    "so": 15,
+    "tenTuong": "Địa Hỏa Minh Di",
+    "kinhVan": "Tẩu đầu vô lộ, bạng duật tương trì, thiên hạ đại loạn, cánh hữu thùy tri",
+    "qCode": "Q36",
+    "yNghia": "Rõ Ràng – Ẩn Tàng",
+    "ketQua": "Minh Di Tàng Hỏa Thức",
+    "loiKhuyen": "Khi hai luồng lực giằng co bế tắc, giấu minh hỏa vào sâu trong đại địa để giữ sáng suốt.",
+    "canChi": "Mậu Dần"
+  },
+  {
+    "so": 16,
+    "tenTuong": "Địa Thủy Sư",
+    "kinhVan": "Thiên hạ vô chủ, thảo khấu phân phân, nhất nhân xuất thế, thiên hạ thái bình",
+    "qCode": "Q07",
+    "yNghia": "Rõ Ràng – Ẩn Tàng",
+    "ketQua": "Sư Đạo Thống Khí Thức",
+    "loiKhuyen": "Trấn áp các tạp niệm và tán khí phân tán bằng ý chí chủ đạo thống nhất, lập trật tự toàn thân.",
+    "canChi": "Kỷ Mão"
+  },
+  {
+    "so": 17,
+    "tenTuong": "Thuần Cấn",
+    "kinhVan": "Sơn dương hắc hắc, nhập ngã đường thất, thủ bả đao thương, bất kiến thiên nhật",
+    "qCode": "Q52",
+    "yNghia": "Hòa Hợp – Xung Đột",
+    "ketQua": "Cấn Sơn Thủ Đạo Thức",
+    "loiKhuyen": "Cảnh giác bóng tối xâm nhập vào nội thất; thủ vững giới hạn và binh khí tâm pháp.",
+    "canChi": "Canh Thìn"
+  },
+  {
+    "so": 18,
+    "tenTuong": "Sơn Hỏa Bí",
+    "kinhVan": "Thiên hạ chi mẫu, mẫu nghi thiên hạ, vương đạo chi thành, tự thử nhi thủy",
+    "qCode": "Q22",
+    "yNghia": "Hòa Hợp – Xung Đột",
+    "ketQua": "Văn Minh Dưỡng Mẫu Thức",
+    "loiKhuyen": "Lấy đạo sinh dưỡng làm gốc khai mở công pháp; hun đúc khí chất ôn hòa, vững bền.",
+    "canChi": "Tân Tỵ"
+  },
+  {
+    "so": 19,
+    "tenTuong": "Sơn Thiên Đại Súc",
+    "kinhVan": "Thập nhị thập nhị, thập nhị thập nhị, hữu nhất nhân xuất, thiên hạ đại trị",
+    "qCode": "Q26",
+    "yNghia": "Vô Thủy – Vô Chung",
+    "ketQua": "Đại Súc Tụ Tinh Thức",
+    "loiKhuyen": "Dồn tích khí lực theo chu kỳ; khi tích trữ đủ độ, một luồng chân khí xuất hiện điều hòa toàn cục.",
+    "canChi": "Nhâm Ngọ"
+  },
+  {
+    "so": 20,
+    "tenTuong": "Sơn Trạch Tổn",
+    "kinhVan": "Triêu triêu mộ mộ, mộ mộ triêu triêu, thiên hạ chi sự, bất khả thăng ngôn",
+    "qCode": "Q41",
+    "yNghia": "Vô Thủy – Vô Chung",
+    "ketQua": "Tổn Khí Quy Chân Thức",
+    "loiKhuyen": "Sáng chiều luân chuyển không ngừng; bớt đi ham muốn và chấp niệm dư thừa để mở Quyển 2.",
+    "canChi": "Quý Mùi"
+  },
+  {
+    "so": 21,
+    "tenTuong": "Hỏa Trạch Khuê",
+    "kinhVan": "Chung nhật càn càn, chung tịch dịch dịch, kỳ đạo đại quang, kỳ đức bất thắc",
+    "qCode": "Q38",
+    "yNghia": "Sum Họp – Chia Lìa",
+    "ketQua": "Nhật Càn Tịch Dịch Thức",
+    "loiKhuyen": "Ban ngày tinh tấn không lơi, ban đêm tự soi rọi điều chỉnh; dùng chính đạo soi tỏ dị biệt.",
+    "canChi": "Giáp Thân"
+  },
+  {
+    "so": 22,
+    "tenTuong": "Thiên Trạch Lý",
+    "kinhVan": "Tỉnh để oa, nhất giang thủy, thủy lý hữu long, long lý hữu quỷ",
+    "qCode": "Q10",
+    "yNghia": "Sum Họp – Chia Lìa",
+    "ketQua": "Thâm Uyên Tiềm Long Thức",
+    "loiKhuyen": "Phá tầm nhìn hạn hẹp để thấy dòng sông lớn; nhận diện cả tiềm năng lẫn hiểm họa ẩn giấu.",
+    "canChi": "Ất Dậu"
+  },
+  {
+    "so": 23,
+    "tenTuong": "Phong Trạch Trung Phu",
+    "kinhVan": "Tự thượng nhi hạ, tự hạ nhi thượng, thiên địa giao thái, vạn vật hàm sướng",
+    "qCode": "Q61",
+    "yNghia": "Hanh Thông – Bế Tắc",
+    "ketQua": "Thượng Hạ Giao Thái Thức",
+    "loiKhuyen": "Dẫn thần thức và chân khí thông suốt trên – dưới; tạo thế giao hòa âm dương hưng thịnh.",
+    "canChi": "Bính Tuất"
+  },
+  {
+    "so": 24,
+    "tenTuong": "Phong Sơn Tiệm",
+    "kinhVan": "Sơn trung hữu quỷ, thủy trung hữu long, long quỷ tương tranh, thiên hạ đại hung",
+    "qCode": "Q53",
+    "yNghia": "Hanh Thông – Bế Tắc",
+    "ketQua": "Long Quỷ Phân Minh Thức",
+    "loiKhuyen": "Tiệm tiến từng bước phân biệt ảo ảnh/chướng khí và chân linh/động lực, hóa giải xung đột.",
+    "canChi": "Đinh Hợi"
+  },
+  {
+    "so": 25,
+    "tenTuong": "Thuần Chấn",
+    "kinhVan": "Bắc đẩu thất tinh, minh minh tại thiên, hữu nhất nhân xuất, thiên hạ an nhiên",
+    "qCode": "Q51",
+    "yNghia": "Vinh Hoa – Khốn Khó",
+    "ketQua": "Bắc Đẩu Định Vị Thức",
+    "loiKhuyen": "Lấy tâm thần làm ngôi sao Bắc Đẩu sáng tỏ giữa biến động; chủ thức vững thì vạn biến an nhiên.",
+    "canChi": "Mậu Tý"
+  },
+  {
+    "so": 26,
+    "tenTuong": "Lôi Địa Dự",
+    "kinhVan": "Mộc hỏa tương sinh, thổ kim tương khắc, ngũ hành tuần hoàn, bất khả trắc thức",
+    "qCode": "Q16",
+    "yNghia": "Vinh Hoa – Khốn Khó",
+    "ketQua": "Ngũ Hành Sinh Khắc Thức",
+    "loiKhuyen": "Thấu triệt quy luật tương sinh/tương khắc; không dùng ý chí cứng nhắc ép buộc chu kỳ.",
+    "canChi": "Kỷ Sửu"
+  },
+  {
+    "so": 27,
+    "tenTuong": "Lôi Thủy Giải",
+    "kinhVan": "Duy nhật dữ nguyệt, hữu minh hữu hối, nhất trị nhất loạn, tự cổ nhi nhiên",
+    "qCode": "Q40",
+    "yNghia": "Cho Đi – Nhận Lại",
+    "ketQua": "Nhật Nguyệt Minh Hối Thức",
+    "loiKhuyen": "Xem sáng tối, trật tự và hỗn loạn như nhật nguyệt luân chuyển tự nhiên; giải tỏa lo âu.",
+    "canChi": "Canh Dần"
+  },
+  {
+    "so": 28,
+    "tenTuong": "Lôi Phong Hằng",
+    "kinhVan": "Thảo đầu thập bát, bất tri sở chi, thiên hạ đại loạn, dân bất liêu sinh",
+    "qCode": "Q32",
+    "yNghia": "Cho Đi – Nhận Lại",
+    "ketQua": "Hằng Tâm Định Hướng Thức",
+    "loiKhuyen": "Giữ định hướng rõ ràng giữa thời kỳ biến động, duy trì sức sống và nhịp điệu bền bỉ.",
+    "canChi": "Tân Mão"
+  },
+  {
+    "so": 29,
+    "tenTuong": "Địa Phong Thăng",
+    "kinhVan": "Chi qua phân phân, tử bạch bất phân, nhất nhân xuất thế, thiên hạ hàm ninh",
+    "qCode": "Q46",
+    "yNghia": "Xây Dựng – Đổ Vỡ",
+    "ketQua": "Thăng Hoa Quy Nhất Thức",
+    "loiKhuyen": "Vượt qua sự phân tán, rẽ nhánh và lẫn lộn đen trắng; lấy một tâm niệm thăng hoa dẫn dắt toàn cục.",
+    "canChi": "Nhâm Thìn"
+  },
+  {
+    "so": 30,
+    "tenTuong": "Thủy Phong Tỉnh",
+    "kinhVan": "Bán tiêu bán hồng, bán bạch bán hắc, nhất nhân độc bộ, thiên hạ vô địch",
+    "qCode": "Q48",
+    "yNghia": "Xây Dựng – Đổ Vỡ",
+    "ketQua": "Độc Bộ Quy Chân Thức",
+    "loiKhuyen": "Giữa sắc thái đan xen, giữ bước chân độc lập, sâu lắng như giếng ngọc không cạn nguồn.",
+    "canChi": "Quý Tỵ"
+  },
+  {
+    "so": 31,
+    "tenTuong": "Trạch Phong Đại Quá",
+    "kinhVan": "Đương đồ hữu hổ, nhập thất hữu lang, thiên hạ đại loạn, bách tính tao ương",
+    "qCode": "Q28",
+    "yNghia": "Gắn Kết – Độc Lập",
+    "ketQua": "Đại Quá Phá Chướng Thức",
+    "loiKhuyen": "Đối diện nghịch cảnh lớn bằng bản lĩnh vượt ngưỡng của quẻ Đại Quá, giữ thần trí tỉnh táo.",
+    "canChi": "Giáp Ngọ"
+  },
+  {
+    "so": 32,
+    "tenTuong": "Trạch Lôi Tùy",
+    "kinhVan": "Mã khiêu tường, khuyển phệ nguyệt, thiên hạ đại loạn, vô nhân khả yết",
+    "qCode": "Q17",
+    "yNghia": "Gắn Kết – Độc Lập",
+    "ketQua": "Tùy Thời Thuận Thế Thức",
+    "loiKhuyen": "Không cưỡng lại biến động cuồng loạn của ngoại cảnh; nương theo thời thế để giữ chủ động.",
+    "canChi": "Ất Mùi"
+  },
+  {
+    "so": 33,
+    "tenTuong": "Thuần Tốn",
+    "kinhVan": "Hoàng Hà thủy thanh, thánh nhân xuất thế, thiên hạ thái bình, vạn dân an lạc",
+    "qCode": "Q57",
+    "yNghia": "Được Mất – Còn Mãi",
+    "ketQua": "Hoàng Hà Tịnh Thủy Thức",
+    "loiKhuyen": "Lắng lọc dòng khí đục ngầu trở nên trong trẻo; khi tâm khí trong sáng, đạo tâm tự nhiên hiển lộ.",
+    "canChi": "Bính Thân"
+  },
+  {
+    "so": 34,
+    "tenTuong": "Phong Thiên Tiểu Súc",
+    "kinhVan": "Đầu hữu giác, túc hữu lân, phi long phi hổ, lai tự tây tân",
+    "qCode": "Q09",
+    "yNghia": "Được Mất – Còn Mãi",
+    "ketQua": "Tiểu Súc Dưỡng Linh Thức",
+    "loiKhuyen": "Tích lũy từng chút linh khí vi tế; nhận ra lực lượng mới hình thành từ biến chuyển.",
+    "canChi": "Đinh Dậu"
+  },
+  {
+    "so": 35,
+    "tenTuong": "Phong Hỏa Gia Nhân",
+    "kinhVan": "Tây phương hữu thánh nhân, bất ngôn nhi tự tín, bất hóa nhi tự hành",
+    "qCode": "Q37",
+    "yNghia": "Thuận Cảnh – Nghịch Cảnh",
+    "ketQua": "Bất Ngôn Tự Tín Thức",
+    "loiKhuyen": "Thần thức thấu triệt đến mức không cần lời nói vẫn tạo tin cậy, không cần ép buộc vẫn tự vận hành.",
+    "canChi": "Mậu Tuất"
+  },
+  {
+    "so": 36,
+    "tenTuong": "Phong Lôi Ích",
+    "kinhVan": "Tiêm nhân đương đạo, trung lương bị hại, thiên hạ đại loạn, tự thử nhi thủy",
+    "qCode": "Q42",
+    "yNghia": "Thuận Cảnh – Nghịch Cảnh",
+    "ketQua": "Ích Khí Hộ Chính Thức",
+    "loiKhuyen": "Bảo vệ chính khí và chân tâm trước tạp niệm lấn lướt; mượn lực quẻ Ích củng cố phần cốt lõi.",
+    "canChi": "Kỷ Hợi"
+  },
+  {
+    "so": 37,
+    "tenTuong": "Thiên Lôi Vô Vọng",
+    "kinhVan": "Hán thủy mang mang, bất tri kỳ nguyên, hữu nhất nhân xuất, thiên hạ đại an",
+    "qCode": "Q25",
+    "yNghia": "Khen Ngợi – Chê Bai",
+    "ketQua": "Vô Vọng Truy Nguyên Thức",
+    "loiKhuyen": "Hành động thuận theo lẽ tự nhiên, không vọng cầu; truy tìm cội nguồn dòng chảy lập đại an.",
+    "canChi": "Canh Tý"
+  },
+  {
+    "so": 38,
+    "tenTuong": "Hỏa Lôi Phệ Hạp",
+    "kinhVan": "Môn ngoại nhất bả đao, môn nội nhất điều thương, thương đao tương kiến, thiên hạ đại thương",
+    "qCode": "Q21",
+    "yNghia": "Khen Ngợi – Chê Bai",
+    "ketQua": "Phệ Hạp Phá Chấp Thức",
+    "loiKhuyen": "Phá vỡ đối đầu giằng co giữa nội lực và ngoại lực; cắn đứt chướng ngại khai thông dòng chảy.",
+    "canChi": "Tân Sửu"
+  },
+  {
+    "so": 39,
+    "tenTuong": "Sơn Lôi Di",
+    "kinhVan": "Điểu vô túc, sơn hữu nguyệt, húc nhật sơ thăng, thiên hạ đại duyệt",
+    "qCode": "Q27",
+    "yNghia": "Giới Hạn – Tự Do",
+    "ketQua": "Húc Nhật Khai Minh Thức",
+    "loiKhuyen": "Nuôi dưỡng thần thức như quẻ Di; đón ánh mặt trời mọc rạng rỡ trên núi cao, thông suốt.",
+    "canChi": "Nhâm Dần"
+  },
+  {
+    "so": 40,
+    "tenTuong": "Sơn Phong Cổ",
+    "kinhVan": "Nhất nhị tam tứ, vô thổ hữu chủ, tiểu tiểu thiên cương, thùy năng dữ ngự",
+    "qCode": "Q18",
+    "yNghia": "Giới Hạn – Tự Do",
+    "ketQua": "Cổ Pháp Đổi Mới Thức",
+    "loiKhuyen": "Sắp xếp lại các tầng bậc và làm mới phần trì trệ trên nền tảng vững chắc khép Quyển 2.",
+    "canChi": "Quý Mão"
+  },
+  {
+    "so": 41,
+    "tenTuong": "Thuần Ly",
+    "kinhVan": "Thiên địa hối minh, thảo mộc phồn sinh, âm dương phản bội, thổ bất sinh kim",
+    "qCode": "Q30",
+    "yNghia": "Nắm Giữ – Buông Xả",
+    "ketQua": "Ly Minh Tri Biến Thức",
+    "loiKhuyen": "Sáng tỏ luân phiên tối – sáng và sinh trưởng; nhận diện âm dương nghịch chuyển để điều chỉnh.",
+    "canChi": "Giáp Thìn"
+  },
+  {
+    "so": 42,
+    "tenTuong": "Hỏa Sơn Lữ",
+    "kinhVan": "Mỹ nhân tự tây lai, triêu đình tịnh phân phân, vãn tử hồng nhan lão, bất như tảo hoàn hương",
+    "qCode": "Q56",
+    "yNghia": "Nắm Giữ – Buông Xả",
+    "ketQua": "Quy Hương Tĩnh Tâm Thức",
+    "loiKhuyen": "Không mải mê đuổi theo sắc tướng hay phồn hoa phù du; sớm quay về cội nguồn tĩnh lặng.",
+    "canChi": "Ất Tỵ"
+  },
+  {
+    "so": 43,
+    "tenTuong": "Hỏa Phong Đỉnh",
+    "kinhVan": "Quân phi quân, thần phi thần, thủy gian nguy, chung cát khánh",
+    "qCode": "Q50",
+    "yNghia": "Mê Lầm – Tỉnh Thức",
+    "ketQua": "Luyện Đỉnh Định Cương Thức",
+    "loiKhuyen": "Lập lại trật tự vị trí chủ – thứ trong thần thức; dùng lò luyện quẻ Đỉnh qua gian nguy đạt cát khánh.",
+    "canChi": "Bính Ngọ"
+  },
+  {
+    "so": 44,
+    "tenTuong": "Hỏa Thủy Vị Tế",
+    "kinhVan": "Nhật nguyệt lệ thiên, quần âm nhiếp phục, bách linh lai triều, song vũ tứ túc",
+    "qCode": "Q64",
+    "yNghia": "Mê Lầm – Tỉnh Thức",
+    "ketQua": "Nhật Nguyệt Tề Minh Thức",
+    "loiKhuyen": "Treo sáng nhật nguyệt trên bầu trời tâm thức, nhiếp phục tà khí âm u; vận hành đồng bộ các tầng khí.",
+    "canChi": "Đinh Mùi"
+  },
+  {
+    "so": 45,
+    "tenTuong": "Sơn Thủy Mông",
+    "kinhVan": "Hữu khách tự tây lai, chí đông nhi chỉ, mộc hỏa kim thủy, tẩy thử đại sỉ",
+    "qCode": "Q04",
+    "yNghia": "Bản Ngã – Vô Ngã",
+    "ketQua": "Tứ Hành Tẩy Trần Thức",
+    "loiKhuyen": "Hợp nhất khí mạch từ tây sang đông, dung hòa đủ Mộc – Hỏa – Kim – Thủy gột rửa tì vết.",
+    "canChi": "Mậu Thân"
+  },
+  {
+    "so": 46,
+    "tenTuong": "Phong Thủy Hoán",
+    "kinhVan": "Ảm ảm âm mai, sát khí trùng tiêu, vạn nhân bất tử, nhất nhân nan đào",
+    "qCode": "Q59",
+    "yNghia": "Bản Ngã – Vô Ngã",
+    "ketQua": "Hoán Khí Tan Sát Thức",
+    "loiKhuyen": "Dùng pháp độ 'Hoán' phân tán ngưng kết, làm tan sát khí, biến điểm nghẽn thành dòng chảy thông suốt.",
+    "canChi": "Kỷ Dậu"
+  },
+  {
+    "so": 47,
+    "tenTuong": "Thiên Thủy Tụng",
+    "kinhVan": "Yển vũ tu văn, tử vi tinh minh, thất phu hữu trách, hoạn xuất khuê vi",
+    "qCode": "Q06",
+    "yNghia": "Nghi Ngờ – Tin Tưởng",
+    "ketQua": "Tử Vi Minh Đạo Thức",
+    "loiKhuyen": "Giữ đạo văn minh và ánh sao Tử Vi sáng tỏ trong tâm thức; nhận rõ trách nhiệm tự thân.",
+    "canChi": "Canh Tuất"
+  },
+  {
+    "so": 48,
+    "tenTuong": "Thiên Hỏa Đồng Nhân",
+    "kinhVan": "Mão đầu đao, nguyệt lý qua, hưu đạo mộc nhân bất hảo, thanh thanh hồng hồng chung thị không",
+    "qCode": "Q13",
+    "yNghia": "Nghi Ngờ – Tin Tưởng",
+    "ketQua": "Đồng Nhân Vô Chấp Thức",
+    "loiKhuyen": "Vượt qua sắc màu và ẩn dụ xung khắc; thấu triệt tính 'không' và sự tương thông đạt đồng nhất.",
+    "canChi": "Tân Hợi"
+  },
+  {
+    "so": 49,
+    "tenTuong": "Thuần Khôn",
+    "kinhVan": "Sơn cốc thiểu nhân hành, lộ bàng đa quỷ khóc, nhất phân nhi vi tứ, băng tiêu nhi ngõa giải",
+    "qCode": "Q02",
+    "yNghia": "Khổ Đau – An Lạc",
+    "ketQua": "Hậu Đức Tán Vọng Thức",
+    "loiKhuyen": "Vào vùng tĩnh lặng sâu thẳm không bị hư ảnh lay động; mọi chia tách đều quy về tính dung chứa.",
+    "canChi": "Nhâm Tý"
+  },
+  {
+    "so": 50,
+    "tenTuong": "Địa Lôi Phục",
+    "kinhVan": "Thủy hỏa tương khắc, hổ lang đương đạo, cửu cửu quy chân, thượng thiên hữu hảo",
+    "qCode": "Q24",
+    "yNghia": "Khổ Đau – An Lạc",
+    "ketQua": "Cửu Cửu Quy Chân Thức",
+    "loiKhuyen": "Trải qua thử thách tương khắc và hiểm trở, đưa dương khí cực đại quay về chân nguyên thuần khiết.",
+    "canChi": "Quý Sửu"
+  },
+  {
+    "so": 51,
+    "tenTuong": "Địa Trạch Lâm",
+    "kinhVan": "Âm dương hòa, hóa dĩ thành, tử viết quân, phụ viết thần",
+    "qCode": "Q19",
+    "yNghia": "Hữu Vi – Vô Vi",
+    "ketQua": "Âm Dương Hòa Hợp Thức",
+    "loiKhuyen": "Đạt sự hòa hợp viên mãn giữa âm và dương, để vạn hóa tự thành tựu và trật tự vận hành thuận lý.",
+    "canChi": "Giáp Dần"
+  },
+  {
+    "so": 52,
+    "tenTuong": "Địa Thiên Thái",
+    "kinhVan": "Tuệ tinh sơ hiện, quang mang tứ xạ, đông nam tây bắc, bất tri sở giá",
+    "qCode": "Q11",
+    "yNghia": "Hữu Vi – Vô Vi",
+    "ketQua": "Thái Hòa Tứ Phương Thức",
+    "loiKhuyen": "Ánh sáng trí tuệ bừng nở lan tỏa khắp bốn phương tám hướng, giữ tâm rỗng lặng không chấp hướng.",
+    "canChi": "Ất Mão"
+  },
+  {
+    "so": 53,
+    "tenTuong": "Lôi Thiên Đại Tráng",
+    "kinhVan": "Quan trung thiên tử khí, bất tại trường an thành, cửu cửu quy chân chủ, thiên hạ tự thái bình",
+    "qCode": "Q34",
+    "yNghia": "Tĩnh Lặng – Xao Động",
+    "ketQua": "Chân Chủ Quy Nguyên Thức",
+    "loiKhuyen": "Nhận ra chân khí không bị giam giữ trong một hình tướng cố định; khi chân nguyên làm chủ, toàn cục thái bình.",
+    "canChi": "Bính Thìn"
+  },
+  {
+    "so": 54,
+    "tenTuong": "Trạch Thiên Quải",
+    "kinhVan": "Bất phân ngưu mã, bất biện nam nữ, nhất nhân xuất thế, thiên hạ hàm dữ",
+    "qCode": "Q43",
+    "yNghia": "Tĩnh Lặng – Xao Động",
+    "ketQua": "Quải Khí Siêu Phân Thức",
+    "loiKhuyen": "Vượt qua mọi phân biệt nhị nguyên đối lập; lấy sự quyết đoán sáng suốt đưa tâm thức vào hòa đồng.",
+    "canChi": "Đinh Tỵ"
+  },
+  {
+    "so": 55,
+    "tenTuong": "Thủy Thiên Nhu",
+    "kinhVan": "Cụ cụ mục mục, nhất nhân đương quốc, bất khả ưu lự, tự nhiên đắc phúc",
+    "qCode": "Q05",
+    "yNghia": "Hữu Hạn – Vô Hạn",
+    "ketQua": "Nhu Dưỡng Tự Phúc Thức",
+    "loiKhuyen": "Từng phần khí mạch rõ ràng, quy về một mối chủ đạo; giữ tâm thảnh thơi tự nhiên đắc phúc.",
+    "canChi": "Mậu Ngọ"
+  },
+  {
+    "so": 56,
+    "tenTuong": "Thủy Địa Tỷ",
+    "kinhVan": "Phi giả phi điểu, tiềm giả phi ngư, chiến bất tại binh, tạo hóa hữu cơ",
+    "qCode": "Q08",
+    "yNghia": "Hữu Hạn – Vô Hạn",
+    "ketQua": "Tạo Hóa Vô Hình Thức",
+    "loiKhuyen": "Không chấp hình tướng bay cao hay lặn sâu; hiểu sự chuyển hóa tối cao nằm ở cơ chế tạo hóa.",
+    "canChi": "Kỷ Mùi"
+  },
+  {
+    "so": 57,
+    "tenTuong": "Thuần Đoài",
+    "kinhVan": "Vật cực tất phản, dĩ độc công độc, sinh ngã giả hầu, tử ngã giả bộc",
+    "qCode": "Q58",
+    "yNghia": "Ký Ức – Hiện Tại",
+    "ketQua": "Cực Phản Quy Cân Bằng Thức",
+    "loiKhuyen": "Nắm vững quy luật vật cực tất phản và chuyển hóa nghịch thành thuận; điều phối mọi lực lượng cân bằng.",
+    "canChi": "Canh Thân"
+  },
+  {
+    "so": 58,
+    "tenTuong": "Trạch Thủy Khốn",
+    "kinhVan": "Đại loạn bình, tứ di phục, xưng huynh đệ, lục thất quốc",
+    "qCode": "Q47",
+    "yNghia": "Ký Ức – Hiện Tại",
+    "ketQua": "Khốn Cảnh Tịnh Hóa Thức",
+    "loiKhuyen": "Giữ vững đạo lý và sự hòa hiếu ngay cả khi qua thử thách siết chặt; biến áp lực thành ổn định mới.",
+    "canChi": "Tân Dậu"
+  },
+  {
+    "so": 59,
+    "tenTuong": "Trạch Địa Tụy",
+    "kinhVan": "Vô thành vô phủ, vô nhĩ vô ngã, thiên vi nhất gia, trị hóa đại hạ",
+    "qCode": "Q45",
+    "yNghia": "Hoàn Tất – Vị Tế (Chưa Xong)",
+    "ketQua": "Vô Ngã Hợp Thiên Thức",
+    "loiKhuyen": "Buông bỏ ranh giới 'ngươi – ta' và chấp niệm thành quách; hòa thần thức vào trời đất bao la.",
+    "canChi": "Nhâm Tuất"
+  },
+  {
+    "so": 60,
+    "tenTuong": "Thủy Hỏa Ký Tế",
+    "kinhVan": "Vật cực tất phản, dĩ độc công độc, sinh ngã giả hầu, tử ngã giả bộc",
+    "qCode": "Q63",
+    "yNghia": "Hoàn Tất – Vị Tế (Chưa Xong)",
+    "ketQua": "Thôi Bối Quy Tức Thức",
+    "loiKhuyen": "Khép trọn vòng 60 tầng như đẩy lưng dừng bước trước thiên cơ; thu toàn bộ công pháp về tĩnh lặng vô vi.",
+    "canChi": "Quý Hợi"
+  }
+];
+
+
+/* engine.js */
+(function(g){'use strict';
+const clamp=(x,a=0,b=100)=>Math.min(b,Math.max(a,x)),sum=a=>a.reduce((s,v)=>s+v,0),avg=a=>sum(a)/a.length,mod=(x,n)=>((x%n)+n)%n;
+const DIR=['Bắc','Đông Bắc','Đông','Đông Nam','Nam','Tây Nam','Tây','Tây Bắc'];
+const CHI=['Tý','Sửu','Dần','Mão','Thìn','Tỵ','Ngọ','Mùi','Thân','Dậu','Tuất','Hợi'];
+const CAN=['Giáp','Ất','Bính','Đinh','Mậu','Kỷ','Canh','Tân','Nhâm','Quý'];
+const E=['Mộc','Hỏa','Thổ','Kim','Thủy'];
+const dirE=['Thủy','Thổ','Mộc','Mộc','Hỏa','Thổ','Kim','Kim'];
+const tt=['Khôn','Chấn','Ly','Đoài','Càn','Tốn','Khảm','Cấn']; // compass N clockwise
+const ht=['Khảm','Cấn','Chấn','Tốn','Ly','Khôn','Đoài','Càn'];
+const symbols={'Càn':'☰','Đoài':'☱','Ly':'☲','Chấn':'☳','Tốn':'☴','Khảm':'☵','Cấn':'☶','Khôn':'☷'};
+const bits=['Khôn','Chấn','Khảm','Đoài','Cấn','Ly','Tốn','Càn'];
+const order=['Càn','Đoài','Ly','Chấn','Tốn','Khảm','Cấn','Khôn'];
+const kw=[[1,10,13,25,44,6,33,12],[43,58,49,17,28,47,31,45],[14,38,30,21,50,64,56,35],[34,54,55,51,32,40,62,16],[9,61,37,42,57,59,53,20],[5,60,63,3,48,29,39,8],[26,41,22,27,18,4,52,23],[11,19,36,24,46,7,15,2]];
+const names='Thuần Càn|Thuần Khôn|Thủy Lôi Truân|Sơn Thủy Mông|Thủy Thiên Nhu|Thiên Thủy Tụng|Địa Thủy Sư|Thủy Địa Tỷ|Phong Thiên Tiểu Súc|Thiên Trạch Lý|Địa Thiên Thái|Thiên Địa Bĩ|Thiên Hỏa Đồng Nhân|Hỏa Thiên Đại Hữu|Địa Sơn Khiêm|Lôi Địa Dự|Trạch Lôi Tùy|Sơn Phong Cổ|Địa Trạch Lâm|Phong Địa Quan|Hỏa Lôi Phệ Hạp|Sơn Hỏa Bí|Sơn Địa Bác|Địa Lôi Phục|Thiên Lôi Vô Vọng|Sơn Thiên Đại Súc|Sơn Lôi Di|Trạch Phong Đại Quá|Thuần Khảm|Thuần Ly|Trạch Sơn Hàm|Lôi Phong Hằng|Thiên Sơn Độn|Lôi Thiên Đại Tráng|Hỏa Địa Tấn|Địa Hỏa Minh Di|Phong Hỏa Gia Nhân|Hỏa Trạch Khuê|Thủy Sơn Kiển|Lôi Thủy Giải|Sơn Trạch Tổn|Phong Lôi Ích|Trạch Thiên Quải|Thiên Phong Cấu|Trạch Địa Tụy|Địa Phong Thăng|Trạch Thủy Khốn|Thủy Phong Tỉnh|Trạch Hỏa Cách|Hỏa Phong Đỉnh|Thuần Chấn|Thuần Cấn|Phong Sơn Tiệm|Lôi Trạch Quy Muội|Lôi Hỏa Phong|Hỏa Sơn Lữ|Thuần Tốn|Thuần Đoài|Phong Thủy Hoán|Thủy Trạch Tiết|Phong Trạch Trung Phu|Lôi Sơn Tiểu Quá|Thủy Hỏa Ký Tế|Hỏa Thủy Vị Tế'.split('|');
+const imageMeaning={'Càn':'trời, kiện','Khôn':'đất, thuận','Chấn':'sấm, động','Tốn':'gió, nhập','Khảm':'nước, hiểm','Ly':'lửa, sáng','Cấn':'núi, dừng','Đoài':'đầm, vui'};
+const cucNames=['Tuyệt Mạch Cục','Phá Khí Cục','Trở Lực Cục','Bình Hành Cục','Tàng Long Cục','Thuận Lưu Cục','Hưng Thịnh Cục','Khai Thiên Cục'];
+const advice=['Thu hẹp phạm vi, ưu tiên nghỉ và rà soát.','Kiểm tra điểm đứt gãy trước khi tiến.','Giảm nhịp, xử lý trở lực từng bước.','Giữ nhịp và cân bằng nguồn lực.','Tích lũy, chuẩn bị trước khi hành động.','Tiến theo nhịp hiện có, tránh quá sức.','Có thể khảo sát cơ hội mở rộng.','Ưu tiên thử nghiệm có kiểm soát và khai mở.'];
+const desc=['Điểm tổng hợp rất thấp','Khí vận phân tán mạnh','Chỉ số tổng hợp thấp','Các trục ở mức trung gian thấp','Các trục ở mức trung gian cao','Tương quan tương đối thuận','Chỉ số tổng hợp cao','Chỉ số tổng hợp rất cao'];
+const grade=x=>x<=20?'Đại Hung':x<=40?'Hung':x<=60?'Bình':x<=80?'Cát':'Đại Cát';
+const strength=x=>x<=25?'Yếu':x<=50?'Trung Bình':x<=75?'Mạnh':'Cực Mạnh';
+const relation=(a,b)=>{let d=mod(E.indexOf(b)-E.indexOf(a),5);return [85,95,35,25,75][d]};
+const period=i=>`${String(mod(23+2*i,24)).padStart(2,'0')}:00 – ${String(mod(1+2*i,24)).padStart(2,'0')}:00`;
+const chiAt=h=>mod(Math.floor((h+1)/2),12);
+function civilCan(date){const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(date);if(!m)throw Error('Ngày khảo sát không hợp lệ.');const t=Date.UTC(+m[1],+m[2]-1,+m[3]),dt=new Date(t);if(dt.getUTCFullYear()!==+m[1]||dt.getUTCMonth()!==+m[2]-1||dt.getUTCDate()!==+m[3])throw Error('Ngày khảo sát không hợp lệ.');return mod(Math.floor(t/86400000)+2440588+9,10);}
+function temporalMatrix(base,dayCan,hour){const chi=chiAt(hour),stem=mod(2*(dayCan%5)+chi,10),el=E[Math.floor(stem/2)];return base.map(row=>row.map((v,j)=>{const p=j*2,angle=(p+.5)*45,dist=Math.abs(mod(chi*30-angle+180,360)-180),affinity=(1-dist/180),compat=avg([relation(el,dirE[p]),relation(el,dirE[p+1])])/100;return Math.round(v*(.8+.3*affinity+.2*compat)*100)/100;}));}
+const makeScore=x=>Math.round(clamp(x));
+const keywords='Khởi phát bằng kỷ luật|Tiếp nhận và bồi dưỡng|Khởi đầu gặp trở ngại|Học hỏi trước khi tiến|Chờ thời và tích lực|Giải quyết tranh chấp thận trọng|Tổ chức lực lượng|Xây dựng sự gắn kết|Tích lũy từng bước nhỏ|Giữ chừng mực khi tiến|Giao hòa và thông đạt|Nhận diện sự bế tắc|Tìm đồng thuận|Quản trị thành quả|Khiêm nhường và điều hòa|Tạo động lực đúng lúc|Thích ứng với hoàn cảnh|Sửa chữa điều đã suy|Tiếp cận có trách nhiệm|Quan sát trước khi quyết|Xử lý trở ngại dứt khoát|Chú ý hình thức và thực chất|Giảm tải khi nền tảng suy yếu|Trở lại căn cơ|Giữ sự chân thực|Tích lũy và tự chủ|Nuôi dưỡng đúng cách|Giảm gánh nặng quá mức|Thận trọng trước hiểm trở|Giữ sự sáng suốt|Tạo tương tác hài hòa|Duy trì điều bền vững|Biết lùi đúng lúc|Điều tiết sức mạnh|Tiến triển có kiểm soát|Bảo toàn ánh sáng nội tại|Điều hòa trật tự gia đình|Tôn trọng khác biệt|Tìm đường khác trước trở ngại|Tháo gỡ áp lực|Giảm bớt để cân bằng|Bổ trợ điều cần thiết|Quyết đoán có căn cứ|Nhận diện cuộc gặp bất ngờ|Quy tụ nguồn lực|Tiến từng bước|Giữ vững khi bị giới hạn|Bảo dưỡng nguồn lực lâu dài|Đổi mới đúng thời điểm|Chuyển hóa và nuôi dưỡng|Giữ định lực trước biến động|Biết dừng và tĩnh lại|Tiến dần theo trình tự|Nhận diện vai trò và giới hạn|Điều tiết lúc sung thịnh|Cẩn trọng khi xa nền tảng|Ảnh hưởng mềm và bền|Giao tiếp vui hòa|Giải tán bế kết|Đặt giới hạn thích hợp|Giữ lòng thành thực|Ưu tiên việc nhỏ và chính xác|Giữ cân bằng sau thành tựu|Chuẩn bị cho việc chưa hoàn tất'.split('|');
+function hex(out,inn){let n=kw[order.indexOf(out)][order.indexOf(inn)];return {outer:out,inner:inn,so:n,name:names[n-1],symbol:String.fromCodePoint(0x4dc0+n-1),thoan:`Chủ đề ứng dụng: ${keywords[n-1]}. Kết hợp tính ${imageMeaning[out]} ở ngoại cảnh và tính ${imageMeaning[inn]} ở nội lực.`,tuong:`Ngoại ${out} (${imageMeaning[out]}) trên Nội ${inn} (${imageMeaning[inn]}). Đây là mô tả tượng quái, không phải nguyên văn Đại Tượng.`}}
+function validate(M,n,s){if(!Array.isArray(M)||M.length!==n||M.some(r=>!Array.isArray(r)||r.length!==n||r.some(x=>!Number.isFinite(x)||x<0||x>s)))throw Error(`Ma trận ${n}×${n} phải chứa số hữu hạn trong 0–${s}.`)}
+function compute({M,V,astro,dayCan=0,hour=12,scale=9,vScale=scale}){
+if(!Number.isFinite(scale)||scale<=0||scale>10000)throw Error('Thang năng lượng phải lớn hơn 0, tối đa 10.000.');if(!Number.isFinite(vScale)||vScale<=0||vScale>10000)throw Error("Thang Âm Dương không hợp lệ.");validate(M,4,scale);validate(V,2,vScale);if(!Number.isInteger(dayCan)||dayCan<0||dayCan>9||!Number.isFinite(hour)||hour<0||hour>=24)throw Error('Can ngày hoặc giờ không hợp lệ.');
+let total=sum(M.flat()),heaven=sum(M.map((r,i)=>r[i])),earth=total-heaven,core=[[M[1][1],M[1][2]],[M[2][1],M[2][2]]],coreEnergy=sum(core.flat()),coreRate=total?coreEnergy/total:null,ratio=earth?heaven/earth:heaven?Infinity:null;
+let [[a,b],[c,d]]=V,delta=a*d-b*c,xx=a-d,yy=c-b,defined=xx!==0||yy!==0,theta=defined?Math.atan2(yy,xx):0;
+let raw=[avg([M[0][1],M[0][2]]),M[0][3],avg([M[1][3],M[2][3]]),M[3][3],avg([M[3][1],M[3][2]]),M[3][0],avg([M[1][0],M[2][0]]),M[0][0]];
+let bt=[95,85,75,65,5,15,25,35];
+let directions=DIR.map((name,i)=>{let sec=astro.batPhan[i],energy=raw[i]/scale*100,score=makeScore(.60*energy+.25*bt[sec.bpIdx]+.15*relation(E[Math.floor(dayCan/2)],dirE[i]));return {i,name,tt:tt[i],ht:ht[i],element:dirE[i],raw:raw[i],energy,bp:sec.bpName,score,grade:grade(score)}});
+let times=CHI.map((name,i)=>{let x=i*2/3,l=Math.floor(x),w=x-l,r=(l+1)%8,anchor=Math.round(x)%8,stem=mod(2*(dayCan%5)+i,10),interpolated=(1-w)*directions[l].score+w*directions[r].score,score=makeScore(.8*interpolated+.2*relation(E[Math.floor(stem/2)],dirE[anchor]));return {i,name,dir:DIR[anchor],period:period(i),stem:CAN[stem],element:E[Math.floor(stem/2)],score,grade:grade(score),cat:score,hung:100-score,interpolated}});
+let sorted=a=>[...a].sort((a,b)=>b.score-a.score||a.i-b.i),ranked=sorted(times),dr=sorted(directions);let active=times[chiAt(hour)],coreState=coreRate===null?'Không có dữ liệu khí':coreRate>.25?'Khí Hội Tụ':coreRate>=.20?'Khí Cân Bằng':'Khí Phân Tán';let ratioState=ratio===null?'Không xác định':ratio>.6?'Thiên dẫn Địa':ratio>=.4?'Thiên Địa Cân Bằng':'Địa dẫn Thiên';
+let hScore=heaven/(4*scale)*100,dScore=(delta/(vScale*vScale)+1)*50,phaseScore=defined?(Math.cos(theta)+1)*50:50,cScore=coreRate===null?0:clamp(coreRate*200),score=makeScore(.35*hScore+.25*dScore+.15*phaseScore+.25*cScore),ci=Math.min(7,Math.floor(score*8/101));if(total===0){score=0;ci=0;}
+let cc=[a+b,c+d,a+c,b+d].map(x=>x/(2*vScale)*100),row=M.map(r=>avg(r)/scale*100),col=M[0].map((_,i)=>avg(M.map(r=>r[i]))/scale*100);
+let vi=[avg(row.slice(0,2)),avg(col.slice(2)),avg(cc.slice(0,2)),active.score,avg([row[0],col[0]]),avg([row[1],col[1],cc[2]]),avg([row[2],col[2],cc[3]]),coreEnergy/(4*scale)*100].map((x,i)=>({name:['Thiên Cục','Địa Cục','Nhân Cục','Thời Cục','Khai Cục','Hợp Cục','Biến Cục','Trung Cục'][i],score:makeScore(x),strength:strength(makeScore(x)),grade:grade(makeScore(x))}));
+// bits bottom-up: row balance, column balance, diagonal balance; tie selects yin.
+const tri=([[a,b],[c,d]])=>bits[(c+d>a+b?1:0)|(b+d>a+c?2:0)|(a+d>b+c?4:0)];let qu=hex(tri(core),tri(V));let ts=mod(Math.round(total+delta+theta)-1,60)+1;
+return {total,heaven,earth,core,coreEnergy,coreRate,ratio,coreState,ratioState,delta,theta,defined,phaseDeg:theta*180/Math.PI,directions,times,ranked,dr,active,cuc:{name:cucNames[ci],score,grade:grade(score),desc:desc[ci],advice:advice[ci]},vi,tuongSo:ts,hex:qu,center:astro.tuViTrungCung,dayCan:CAN[dayCan],dayElement:E[Math.floor(dayCan/2)]};}
+g.TBNDT={compute,hex,grade,chiAt,civilCan,temporalMatrix,DIR,CAN,CHI,tt,ht,symbols};if(typeof module!=='undefined')module.exports=g.TBNDT;
+})(typeof window==='undefined'?globalThis:window);
+
+
+/* clock.js */
+(()=>{'use strict';
+const $=id=>document.getElementById(id), C=500, colors=['#c77a78','#d7a080','#b7ad8c','#7abda8','#a0dfbd'], grade=x=>colors[Math.min(4,Math.max(0,Math.ceil(x/20)-1))], f=(x,d=1)=>x==null?'—':x===Infinity?'∞':Number(x).toLocaleString('vi-VN',{maximumFractionDigits:d}), esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])), p=(r,a)=>[C+r*Math.sin(a*Math.PI/180),C-r*Math.cos(a*Math.PI/180)], coord=a=>a.map(x=>x.toFixed(2)).join(' '), ring=(ri,ro,a,b)=>`M ${coord(p(ro,a))} A ${ro} ${ro} 0 0 1 ${coord(p(ro,b))} L ${coord(p(ri,b))} A ${ri} ${ri} 0 0 0 ${coord(p(ri,a))} Z`, text=(r,a,s,size=18,fill='#e8e1cd',dy=0,weight=500)=>{let [x,y]=p(r,a);return `<text x="${x}" y="${y+dy}" text-anchor="middle" dominant-baseline="central" font-size="${size}" font-weight="${weight}" fill="${fill}">${esc(s)}</text>`}, tangent=(r,a,s,size=18,fill='#e8e1cd',weight=500)=>{let [x,y]=p(r,a),rot=((a+90)%360+360)%360-90;if(rot>90)rot-=180;if(rot<-90)rot+=180;return `<g transform="rotate(${rot} ${x} ${y})">${text(r,a,s,size,fill,0,weight)}</g>`}, circle=(r,stroke='#756649',fill='none')=>`<circle cx="500" cy="500" r="${r}" stroke="${stroke}" fill="${fill}"/>`, seg=(ri,ro,a,b,col,opacity=.12)=>`<path d="${ring(ri,ro,a,b)}" fill="${col}" fill-opacity="${opacity}" stroke="${col}" stroke-opacity=".55"/>`, marker=(r,a,col,label)=>`<g transform="rotate(${a} 500 500)"><path d="M 500 ${500-r-8} l -8 15 h 16 Z" fill="${col}" stroke="#101714" stroke-width="2"/></g>${text(r-17,a,label,13,col,0,800)}`, hand=(r,a,col,w,label)=>`<g transform="rotate(${a} 500 500)"><path d="M ${500-w} 375 L ${500-w/2} ${500-r+25} L 500 ${500-r} L ${500+w/2} ${500-r+25} L ${500+w} 375 Z" fill="${col}" stroke="#101714" stroke-width="2" opacity=".9"/></g>`;
+let selected=0, selectedKind='dir', last=null;
+function render(r,astro){last={r,astro};$('liveDial').textContent=$('clock').value==='live'?'● Đang chạy UTC+7':'▶ Theo giờ thực';const dt=$('time').value, hh=Number(dt.slice(11,13)),mm=Number(dt.slice(14,16)),angle=(hh+mm/60)*15;let svg=`<svg id="clockFace" viewBox="0 0 1000 1000" role="group" aria-label="Đồng hồ la bàn Thôi Bối, các vòng tương tác"><defs><radialGradient id="dialbg"><stop stop-color="#26352e"/><stop offset="1" stop-color="#111b18"/></radialGradient></defs>${circle(493,'#b99b62','url(#dialbg)')}${circle(486,'#63583d')}`;
+for(let i=0;i<60;i++){let a=i*6,active=i+1===r.tuongSo;svg+=`<g tabindex="0" role="button" aria-label="Tượng ${i+1}" data-kind="tuong" data-i="${i}" class="dial-hit">${seg(448,484,a-2.9,a+2.9,active?'#dfbd76':'#81765e',active?.7:.055)}${text(466,a,String(i+1).padStart(2,'0'),14,active?'#101714':'#d0c4a7',0,active?800:500)}</g>`;}
+for(const x of r.times){let a=x.i*30,col=grade(x.score),is=x.i===r.active.i,best=x.i===r.ranked[0].i;svg+=`<g tabindex="0" role="button" aria-label="Giờ ${x.name}, ${x.score} điểm" data-kind="time" data-i="${x.i}" class="dial-hit">${seg(352,444,a-14.7,a+14.7,col,is?.28:.12)}${tangent(425,a,x.stem+' '+x.name,19,col,700)}${tangent(401,a,x.period.replace(/:00/g,''),15,'#b8c4b9')}${tangent(379,a,x.score+' · '+x.grade,18,col,650)}${best?marker(447,a,'#a0dfbd','') : ''}</g>`;}
+for(const d of r.directions){let a=d.i*45,col=grade(d.score);svg+=`<g tabindex="0" role="button" aria-label="Phương ${d.name}, ${d.score} điểm" data-kind="dir" data-i="${d.i}" class="dial-hit">${seg(248,348,a-22.2,a+22.2,col,selectedKind==='dir'&&selected===d.i?.26:.10)}${tangent(327,a,d.name,20,col,700)}${tangent(302,a,d.bp,17,'#d7c9a7')}${tangent(276,a,d.score+' · '+d.grade,18,col,700)}</g>${seg(187,245,a-22.2,a+22.2,'#9e8962',.08)}${text(218,a,TBNDT.symbols[d.ht],30,'#e2c98f',-8)}${text(218,a,d.ht,15,'#e2c98f',18)}${seg(130,184,a-22.2,a+22.2,'#6c9f99',.08)}${text(158,a,TBNDT.symbols[d.tt],26,'#9cc7bb',-7)}${text(158,a,d.tt,14,'#9cc7bb',15)}`;}
+svg+=`<g pointer-events="none">${hand(440,angle,'#d9ae63',5,'THỜI')}${hand(347,r.dr[0].i*45,'#78d5b5',7,'PHƯƠNG')}${marker(492,(r.tuongSo-1)*6,'#c2a7ef','')}${circle(126,'#c1a36c','#17241e')}${circle(119,'#776749')}${text(0,0,'TỬ VI TRUNG CUNG',14,'#d9bc84',-91,700)}${text(0,0,`${String(hh).padStart(2,'0')}:${String(mm).padStart(2,'0')}`,43,'#f4ebd5',-56,650)}${text(0,0,r.active.stem+' '+r.active.name+' · '+r.active.score,18,grade(r.active.score),-20,700)}${text(0,0,r.cuc.name,20,'#e0c38a',9,700)}${text(0,0,'Tượng '+r.tuongSo+' · Quẻ '+r.hex.so,17,'#c2a7ef',39,600)}${text(0,0,'Thiên '+f(r.heaven)+' / Địa '+f(r.earth),15,'#b8c4b9',67)}${text(0,0,'Lõi '+f(r.coreRate===null?null:r.coreRate*100)+'%',14,'#b8c4b9',87)}</g></svg>`;
+$('dial').innerHTML=svg;$('dial').querySelectorAll('[data-kind]').forEach(el=>{const go=()=>{selected=+el.dataset.i;selectedKind=el.dataset.kind;if(selectedKind==='time'){let h=selected*2;$('clock').value='manual';$('time').value=dt.slice(0,10)+'T'+String(h).padStart(2,'0')+':00';$('time').dispatchEvent(new Event('input'));}else detail();};el.onclick=go;el.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go();}}});
+$('dialStats').innerHTML=`<div class="dial-kicker">${esc(dt.replace('T',' · '))} · UTC+7</div><h2>${esc(r.cuc.name)}</h2><div class="dial-score" style="color:${grade(r.cuc.score)}">${r.cuc.score}<small>/100 · ${esc(r.cuc.grade)}</small></div><div class="dial-readouts">${[['Thời thần hiện tại',r.active.stem+' '+r.active.name,r.active.score+' · '+r.active.grade],['Thời thần chủ cục',r.ranked[0].name,r.ranked[0].period+' · '+r.ranked[0].score],['Phương vận mạnh nhất',r.dr[0].name,r.dr[0].bp+' · '+r.dr[0].score],['Phương vận yếu nhất',r.dr[7].name,r.dr[7].bp+' · '+r.dr[7].score],['Tượng '+r.tuongSo,TUONG_DATA[r.tuongSo-1].tenTuong,TUONG_DATA[r.tuongSo-1].canChi],['Quẻ '+r.hex.so,r.hex.name,r.hex.outer+' / '+r.hex.inner],['Tử Vi Trung Cung',r.center.tuViStar,r.center.tuViPalace],['Thiên khí / Địa khí',f(r.heaven)+' / '+f(r.earth),r.ratioState],['Δ / θ',f(r.delta)+' / '+(r.defined?f(r.phaseDeg)+'°':'—'),r.coreState]].map(([l,v,s])=>`<div><small>${esc(l)}</small><strong>${esc(v)}</strong><span>${esc(s)}</span></div>`).join('')}</div><div class="dial-axes"><small>BÁT CỤC VỊ SỐ</small>${r.vi.map(v=>`<div><span>${esc(v.name)}</span><i><b style="width:${v.score}%;background:${grade(v.score)}"></b></i><strong style="color:${grade(v.score)}">${v.score}</strong></div>`).join('')}</div><p class="note">${esc(r.cuc.advice)}</p>`;detail();}
+function detail(){if(!last)return;let r=last.r,x=selectedKind==='dir'?r.directions[selected]:selectedKind==='time'?r.times[selected]:TUONG_DATA[selected];if(!x)return;$('dialDetail').innerHTML=selectedKind==='dir'?`<strong>${esc(x.name)} · ${esc(x.grade)} ${x.score}/100</strong><p>Tiên ${esc(x.tt)} · Hậu ${esc(x.ht)} · ${esc(x.element)} · ${esc(x.bp)} · năng lượng ${f(x.raw)}</p>`:selectedKind==='time'?`<strong>${esc(x.stem+' '+x.name)} · ${esc(x.grade)} ${x.score}/100</strong><p>${esc(x.period)} · ${esc(x.dir)} · ${esc(x.element)}</p>`:`<strong>Tượng ${x.so} · ${esc(x.canChi)} · ${esc(x.tenTuong)}</strong><p>${esc(x.kinhVan)}</p><p>${esc(x.yNghia)}</p>`;}
+window.TBClock={render};
+})();
+
+
+/* ui.js */
+(()=>{'use strict';const $=id=>document.getElementById(id),fmt=(x,d=2)=>x===null?'—':x===Infinity?'∞':Number(x).toLocaleString('vi-VN',{maximumFractionDigits:d}),esc=x=>String(x??'').replace(/[&<>"']/g,k=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[k])),tone=x=>x>=61?'good':x<=40?'bad':'neutral',score=x=>`<span class="${tone(x)}">${x} · ${TBNDT.grade(x)}</span>`,pct=x=>x===null?'—':fmt(x*100)+'%',stat=(label,val,sub='')=>`<div class="card"><p class="label">${label}</p><p class="big">${val}</p><p class="muted">${sub}</p></div>`,bar=x=>`<div class="bar"><span class="${tone(x)}" style="width:${x}%"></span></div>`;let result=null,lastAstro=null,manualM=null,manualV=null,lastMode='time';
+function nowICT(){return new Date(Date.now()+7*3600000).toISOString().slice(0,16)}$('time').value=nowICT();$('clock').value='live';$('mode').value='time';$('can').innerHTML='<option value="auto">Tự tính theo ngày</option>'+TBNDT.CAN.map((x,i)=>`<option value="${i}">${x}</option>`).join('');
+function matrix(id,values,manual){let root=$(id),n=values.length;root.innerHTML=values.flatMap((r,i)=>r.map((v,j)=>`<input aria-label="${id} hàng ${i+1}, cột ${j+1}" data-r="${i}" data-c="${j}" class="${i===j?'diag':''} ${n===4&&i>0&&i<3&&j>0&&j<3?'core':''}" type="number" step="any" min="0" max="${esc($('scale').value)}" value="${v}" ${manual?'':'disabled'}>`)).join('');}
+function table(headers,rows){return `<table><thead><tr>${headers.map(h=>`<th>${h}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr ${r.active?'class="active"':''}>${r.cells.map(v=>`<td>${v}</td>`).join('')}</tr>`).join('')}</tbody></table>`}
+function catalog(){const q=$('search').value.trim().toLocaleLowerCase('vi');$('catalogTable').innerHTML=table(['Tượng / Can Chi','Tên trong dự án','Cặp nhận thức','Kinh văn','Công pháp / diễn giải nguồn'],TUONG_DATA.filter(t=>!q||String(t.so)===q||`${t.tenTuong} ${t.yNghia} ${t.canChi}`.toLocaleLowerCase('vi').includes(q)).map(t=>({active:result?.tuongSo===t.so,cells:[t.so+' · '+esc(t.canChi),esc(t.tenTuong),esc(t.yNghia),`<span style="white-space:normal;display:block;min-width:240px">${esc(t.kinhVan)}</span>`,`<span style="white-space:normal;display:block;min-width:250px">${esc(t.ketQua)} · ${esc(t.loiKhuyen)}</span>`]})))}
+function render(r,astro){TBClock.render(r,astro);const t=TUONG_DATA[r.tuongSo-1];$('dashboard').innerHTML=[stat('ΣM · tổng năng lượng',fmt(r.total),r.coreState),stat('Thiên khí · Tr(M)',fmt(r.heaven),r.ratioState),stat('Địa khí',fmt(r.earth),'Trừ đường chéo chính'),stat('Thời thần chủ cục',r.ranked[0].name+' giờ',r.ranked[0].period+' · '+r.ranked[0].score),stat('Hướng mạnh nhất',r.dr[0].name,score(r.dr[0].score)),stat('Hướng yếu nhất',r.dr[7].name,score(r.dr[7].score)),stat('Bát Cục',r.cuc.name,score(r.cuc.score)),stat('Tượng số / Quẻ',r.tuongSo+' / '+r.hex.so,r.hex.name)].join('');
+let xy=(i,rad)=>[180+rad*Math.sin(i*Math.PI/4),180-rad*Math.cos(i*Math.PI/4)],circles=r.directions.map((d,i)=>{let [x,y]=xy(i,124),[x2,y2]=xy(i,83);let color=d.score>=61?'#79c6a5':d.score<=40?'#f0a19b':'#dec18a';return `<line x1="180" y1="180" x2="${x}" y2="${y}" stroke="${color}" stroke-opacity=".25"/><circle cx="${x}" cy="${y}" r="28" fill="#18231e" stroke="${color}"/><text x="${x}" y="${y-5}" text-anchor="middle" font-size="21" fill="${color}">${TBNDT.symbols[d.ht]}</text><text x="${x}" y="${y+12}" text-anchor="middle" font-size="11" fill="${color}">${d.name} ${d.score}</text><text x="${x2}" y="${y2+4}" text-anchor="middle" font-size="13" fill="#dec18a">${TBNDT.symbols[d.tt]}</text>`}).join('');$('compass').innerHTML=`<svg role="img" aria-label="Bát Quái Tiên Hậu, tám hướng" viewBox="0 0 360 360" style="width:100%;max-height:380px"><circle cx="180" cy="180" r="124" fill="none" stroke="#526254"/><circle cx="180" cy="180" r="83" fill="none" stroke="#526254"/>${circles}<circle cx="180" cy="180" r="47" fill="#101714" stroke="#dec18a"/><text x="180" y="171" fill="#dec18a" font-size="22" text-anchor="middle">☯</text><text x="180" y="190" fill="#e9eee7" font-size="12" text-anchor="middle">TRUNG CUNG</text><text x="180" y="206" fill="#a9b8ab" font-size="11" text-anchor="middle">${esc(r.center.trigram)}</text></svg>`;$('center').textContent=`Tử Vi Trung Cung (quy ước TTKM): ${r.center.tuViStar} · ${r.center.tuViPalace}. Chủ cục: ${r.ranked[0].name} giờ.`;$('natal').textContent=`Mệnh ${astro.cungBanMenh.trigram} · ${astro.cungBanMenh.group} · ${astro.canChi} · Thiên Can ngày khảo sát: ${r.dayCan} (${r.dayElement})`;
+$('core').innerHTML=`<div><p class="label">CoreEnergy</p><p class="big">${fmt(r.coreEnergy)}</p></div><div><p class="label">CoreRate</p><p class="big">${pct(r.coreRate)}</p><small>${r.coreState}</small></div>`;$('phase').innerHTML=`<p class="label">Δ · định thức có dấu</p><p class="big">${fmt(r.delta)}</p><p class="label">θ · góc pha</p><p class="big">${r.defined?fmt(r.phaseDeg)+'°':'—'}</p><small>${r.defined?fmt(r.theta,4)+' rad':'Vector bằng 0; quy ước θ=0 khi tính.'}</small>`;$('bars').innerHTML=r.directions.map(d=>`<div class="line"><span>${d.name}</span>${bar(d.score)}<span class="${tone(d.score)}">${d.score}</span></div>`).join('')+'<p class="label mt-2">Điểm tổng hợp 0–100 (thanh trên). Năng lượng ô biên chuẩn hóa (thanh dưới).</p>'+r.directions.map(d=>`<div class="line"><span>${d.name}</span><div class="bar"><span style="background:#b59a62;width:${d.energy}%"></span></div><span>${fmt(d.raw)}</span></div>`).join('')+'';$('earth').innerHTML=`<div class="grid grid-cols-2 gap-3"><div><p class="label">Thiên khí</p><p class="big">${fmt(r.heaven)}</p></div><div><p class="label">Địa khí</p><p class="big">${fmt(r.earth)}</p></div></div><div class="bar mt-3" style="height:22px"><span style="width:${r.total?r.heaven/r.total*100:0}%;background:#dec18a"></span></div><p class="muted mt-2">Tỷ phần thiên khí: ${pct(r.total?r.heaven/r.total:null)}</p><p class="label mt-3">HeavenEarthRatio = Tr(M)/EarthQi</p><p class="big">${fmt(r.ratio,4)}</p><p>${r.ratioState}</p>`;
+$('timeleader').textContent=`Chủ cục: ${r.ranked[0].name} (${r.ranked[0].score}) · Giờ yếu nhất: ${r.ranked[11].name} (${r.ranked[11].score}) · Giờ khảo sát: ${r.active.stem} ${r.active.name} · ${r.active.score} điểm.`;$('timeTable').innerHTML=table(['Chi','Khoảng giờ','Hướng','Can giờ / hành','Điểm / Cát Hung','Hạng','Cát %','Hung %'],r.times.map(x=>({active:x.i===r.active.i,cells:[x.name,x.period,x.dir,x.stem+' · '+x.element,score(x.score),1+r.times.filter(t=>t.score>x.score).length,`${x.cat}%`,`${x.hung}%`]})));$('dirTable').innerHTML=table(['Hướng','Tiên Thiên','Hậu Thiên','Bát Trạch','Năng lượng','Điểm','Cát %','Hung %'],r.directions.map(x=>({cells:[x.name,TBNDT.symbols[x.tt]+' '+x.tt,TBNDT.symbols[x.ht]+' '+x.ht,x.bp,fmt(x.raw),score(x.score),x.score+'%',(100-x.score)+'%']})));$('cucMain').innerHTML=`<p class="big">${r.cuc.name}</p><p>${score(r.cuc.score)}</p><p class="mt-2">${r.cuc.desc}.</p><p class="note mt-3">${r.cuc.advice}</p>`;$('viTable').innerHTML=table(['Cục','Điểm','Cường độ','Cát/Hung'],r.vi.map(x=>({cells:[x.name,x.score,x.strength,x.grade]})));$('tuongCurrent').innerHTML=`<p class="big">Tượng ${t.so} · ${esc(t.canChi)}</p><p class="muted">${esc(t.tenTuong)} · ${esc(t.yNghia)} · mã nguồn ${esc(t.qCode)}</p><p class="label mt-3">Kinh văn dự án (giữ nguyên)</p><p>${esc(t.kinhVan)}</p><p class="label mt-3">Công pháp / ý nghĩa ứng dụng trong nguồn</p><p>${esc(t.ketQua)}</p><p class="note mt-2">${esc(t.loiKhuyen)}</p>`;$('hex').innerHTML=`<div class="flex items-center gap-4"><span class="hex">${r.hex.symbol}</span><div><p class="big">${r.hex.so}. ${r.hex.name}</p><p>Ngoại ${TBNDT.symbols[r.hex.outer]} ${r.hex.outer} · Nội ${TBNDT.symbols[r.hex.inner]} ${r.hex.inner}</p></div></div><p class="label mt-3">Thoán · diễn giải mô hình</p><p>${r.hex.thoan}</p><p class="label mt-3">Tượng · mô tả mô hình</p><p>${r.hex.tuong}</p>`;
+$('summaryText').innerHTML=[`${r.dr[0].name} cung mạnh nhất (${r.dr[0].score}/100), ${r.dr[7].name} yếu nhất (${r.dr[7].score}/100).`,`Thời thần chủ cục: ${r.ranked[0].name} giờ (${r.ranked[0].period}); yếu nhất: ${r.ranked[11].name} giờ. Giờ đang xét: ${r.active.stem} ${r.active.name}, ${r.active.grade}.`,`${r.coreState}. Thiên khí ${fmt(r.heaven)}, Địa khí ${fmt(r.earth)}, ${r.ratioState}.`,`Bàn thuộc ${r.cuc.name} (${r.cuc.score}/100). Tượng số ${r.tuongSo} (${t.tenTuong}); quẻ hiện hành ${r.hex.name} (số ${r.hex.so}).`,r.cuc.advice].map(x=>`<p>${esc(x)}</p>`).join('');catalog();}
+function update(rebuild=false){try{let birth=$('birth').value;let [y,m,d]=birth.split('-').map(Number);if(!birth||y<1900||y>2100||!m||!d||d>new Date(y,m,0).getDate())throw Error('Ngày sinh không hợp lệ.');let astro=TienThienEngine.calculateCharacterAstro(d,m,y,$('gender').value),manual=$('mode').value==='manual',mode=$('mode').value;let dt=$('time').value;if(!dt||!dt.includes('T'))throw Error('Chọn thời điểm khảo sát.');let [hh,mm]=dt.split('T')[1].split(':').map(Number),hour=hh+mm/60,dayCan=$('can').value==='auto'?TBNDT.civilCan(dt.split('T')[0]):Number($('can').value);$('scale').disabled=!manual;if(!manual)$('scale').value=mode==='time'?12:9;if(!manualM||!manualV){manualM=astro.matrix4x4.map(r=>r.slice());manualV=astro.matrix2x2.map(r=>r.slice());}if(mode!==lastMode&&manual){manualM=astro.matrix4x4.map(r=>r.slice());manualV=astro.matrix2x2.map(r=>r.slice());$('scale').value=9;}let M=manual?manualM:mode==='time'?TBNDT.temporalMatrix(astro.matrix4x4,dayCan,hour):astro.matrix4x4,V=manual?manualV:astro.matrix2x2;if(rebuild||mode!==lastMode||!$('m4').children.length||mode==='time'){matrix('m4',M,manual);matrix('m2',V,manual);}lastMode=mode;let scale=Number($('scale').value);let r=TBNDT.compute({M,V,astro,dayCan,hour,scale,vScale:mode==='time'?9:scale});result={...r,input:{birth,gender:$('gender').value,datetimeICT:dt,mode,scale,vScale:mode==='time'?9:scale,M,V,baseM:astro.matrix4x4,baseV:astro.matrix2x2,dayCan,dayCanMode:$('can').value==='auto'?'auto':'manual'}};lastAstro=astro;$('error').textContent='';$('export').disabled=false;render(result,astro);}catch(e){result=null;$('export').disabled=true;$('error').textContent=e.message+' Kết quả bên dưới (nếu có) là lần tính hợp lệ trước đó.';}}
+for(const id of ['birth','gender','time','can','mode','scale','clock'])$(id).addEventListener('input',()=>{if(id==='time')$('clock').value='manual';if(id==='clock'&&$('clock').value==='live')$('time').value=nowICT();update(['birth','gender','mode','scale'].includes(id));});for(const [id,mat] of [['m4','M'],['m2','V']])$(id).addEventListener('input',e=>{let t=e.target;if(!t.matches('input'))return;(mat==='M'?manualM:manualV)[+t.dataset.r][+t.dataset.c]=t.value===''?NaN:Number(t.value);update();});$('now').onclick=()=>{$('time').value=nowICT();update()};$('search').oninput=catalog;$('print').onclick=()=>window.print();$('export').onclick=()=>{if(!result)return;let a=document.createElement('a'),url=URL.createObjectURL(new Blob([JSON.stringify(result,(k,v)=>v===Infinity?'Infinity':v,2)],{type:'application/json'}));a.href=url;a.download='NhanDinhThoi-V4.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)};setInterval(()=>{if($('clock').value==='live'&&$('time').value!==nowICT()){$('time').value=nowICT();update()}},1000);$('expandDial').onclick=()=>{let on=document.body.classList.toggle('clock-full');$('expandDial').textContent=on?'Thoát toàn màn hình':'Toàn màn hình';$('expandDial').setAttribute('aria-pressed',String(on));};document.addEventListener('keydown',e=>{if(e.key==='Escape'&&document.body.classList.contains('clock-full'))$('expandDial').click();});$('liveDial').onclick=()=>{$('clock').value='live';$('time').value=nowICT();update();};for(const [id,delta] of [['prevChi',-2],['nextChi',2]])$(id).onclick=()=>{let d=new Date($('time').value+'Z');if(!Number.isFinite(+d))return;d.setUTCHours(d.getUTCHours()+delta);$('clock').value='manual';$('time').value=d.toISOString().slice(0,16);update();};update(true);
+})();
+</script></body></html>

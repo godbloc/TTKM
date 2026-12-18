@@ -1,0 +1,128 @@
+{
+  "id": "ttkm.character.create",
+  "version": 1,
+  "category": "character",
+  "title": "Khởi tạo nhân vật",
+  "description": "Trả về hồ sơ ứng viên; không lưu và không cấp ID tự động.",
+  "engineFunction": "createCharacter",
+  "effect": "candidate-state",
+  "domainGuard": false,
+  "context": {
+    "required": [
+      "now",
+      "seed",
+      "id"
+    ],
+    "schema": {
+      "$ref": "../../types/Context.json"
+    }
+  },
+  "inputs": [
+    {
+      "id": "input",
+      "direction": "input",
+      "required": true,
+      "schema": {
+        "$ref": "../../types/CharacterInput.json"
+      },
+      "label": "Thông tin nhân vật",
+      "typeId": "ttkm.type.CharacterInput"
+    },
+    {
+      "id": "mode",
+      "direction": "input",
+      "required": false,
+      "schema": {
+        "type": "string",
+        "enum": [
+          "player",
+          "draft"
+        ],
+        "default": "player"
+      },
+      "label": "Chế độ",
+      "typeId": "json.string"
+    }
+  ],
+  "outputs": [
+    {
+      "id": "state",
+      "direction": "output",
+      "required": true,
+      "schema": {
+        "$ref": "../../types/CharacterState.json"
+      },
+      "label": "Trạng thái nhân vật",
+      "pointer": "/state",
+      "typeId": "ttkm.type.CharacterState"
+    },
+    {
+      "id": "profile",
+      "direction": "output",
+      "required": true,
+      "schema": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": true
+      },
+      "label": "Hồ sơ bao bọc",
+      "pointer": "",
+      "typeId": "json.object"
+    }
+  ],
+  "example": {
+    "input": {
+      "name": "Lý An",
+      "birthDate": "0600-01-01",
+      "gender": "nu"
+    }
+  },
+  "kind": "function",
+  "execution": {
+    "transport": "ttkm-sdk-registry",
+    "method": "POST",
+    "path": "/api/v1/execute",
+    "stateWrites": false,
+    "deterministic": true
+  },
+  "inputSchema": {
+    "type": "object",
+    "properties": {
+      "input": {
+        "$ref": "../../types/CharacterInput.json"
+      },
+      "mode": {
+        "type": "string",
+        "enum": [
+          "player",
+          "draft"
+        ],
+        "default": "player"
+      }
+    },
+    "required": [
+      "input"
+    ],
+    "additionalProperties": false
+  },
+  "outputSchema": {
+    "type": "object",
+    "properties": {
+      "state": {
+        "$ref": "../../types/CharacterState.json"
+      },
+      "profile": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": true
+      }
+    },
+    "required": [
+      "state",
+      "profile"
+    ],
+    "additionalProperties": false
+  }
+}

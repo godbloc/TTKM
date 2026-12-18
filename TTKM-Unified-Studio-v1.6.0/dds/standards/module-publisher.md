@@ -1,0 +1,8 @@
+# Publisher Module Contract v1
+Scope: local, trusted frontend packages only; Engine/SDK/World runtime code cannot be replaced by module install. File suffix .ttkm-module.zip; bounded normal ZIP; manifest.json lists exact ID, release, type frontend, title, description, entry, SDK/Platform/World compatibility, declared API names and every UI asset path, bytes and SHA-256. SDK builder derives exact contract from the current SDK Registry; no semver guesses. API names are declarative, not an authorization sandbox. Platform origin only, no Hub admin token. No executable backend path or package scripts. SHA-256 integrity is not publisher identity.
+
+Install immutable package by ID/release; reject replacement of different bytes. Activation atomically changes active registry pointer; pinned module URLs allow consistent asset versions and browser reload; no Engine/SDK/World restart. Disable -> original built-in editor/viewer fallback; simulation disabled has no menu target. Rollback chooses previous selection. Package repo beside storage profile, separate from gameplay data and backup. Export package for transfer. Only Hub writes registry under its OS profile lease. Retain packages; no destructive uninstall in pilot.
+
+Node Editor and Viewer are separate packages with own shared UI copies pinned per release. Native World semantic implementation hash unchanged. The single reviewed Platform transport adapter is normalized in game data fingerprint only at exact SHA; all other code retains strict checks. Module UI assets live outside runtime source tree.
+
+DDS gets generated installed module declarations on Hub startup and module operations, including active release and SDK contracts. No module implementation code is included.

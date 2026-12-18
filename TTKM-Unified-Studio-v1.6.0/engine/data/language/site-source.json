@@ -1,0 +1,12 @@
+{
+ "images":{"Phong Nguyệt":"gió đêm đưa ánh trăng qua khe đá","Hàn Giang":"dòng sông lạnh phủ sương","Bích Vân":"mây biếc vờn quanh sườn núi","Tịch Vũ":"mưa chiều rơi trên hiên vắng","Xích Hà":"ráng đỏ hắt lên vách đá","Kim Sa":"cát vàng cuộn trong gió","Mặc Vân":"mây đen như mực"},
+ "depths":{"U Minh":"cõi tối khuất ánh dương, gợi ranh giới âm dương","Tàng Chân":"chân tướng bị che giấu","Vọng Âm":"tiếng vọng đánh lạc hướng người nghe","Huyền Tịch":"khoảng lặng huyền bí","Lưu Ảnh":"bóng hình còn lưu lại sau khi người đã đi"},
+ "kinds":{
+ "Tàn Cổ Động":["Động","hang cổ còn dấu người xưa","vách đá","bản dập văn bia"],
+ "Thiên Các":["Thiên Các","lầu cao lưu giữ thư tịch","lan can tầng thượng","mục lục cổ thư"],
+ "Địa Khố":["Địa Khố","kho ngầm cất giữ di vật","cửa kho","sổ kiểm vật"],
+ "Di tích":["Cổ Tích","phế tích gắn với một biến cố","nền móng cũ","địa đồ thất lạc"]},
+ "terms":{"Tàn Cổ Động":"hang cổ hoang phế","Di tích":"dấu tích còn lại từ đời trước","Phong":"gió hoặc đỉnh núi tùy ngữ cảnh","Nguyệt":"trăng","U":"sâu kín","Minh":"sáng hoặc tối tùy chữ gốc"},
+ "fields":{"history":"Tích lịch, biến cố và dấu vết có thể kiểm chứng. Dừng trước quyết định.","v":"Hành động cụ thể bị vẻ ngoài chi phối, hợp Vọng của Uẩn.","c":"Hành động kiểm chứng dấu vết, hợp Chân của Uẩn.","result":"Hệ quả trực tiếp từ hành động hướng Chân, khép lại biến cố."},
+ "rules":["Viết tiếng Việt cổ phong Tùy–Đường dễ hiểu. Dùng hình tượng từ tên, không giảng từ điển.","Giữ nguyên tên, địa bàn, loại và Uẩn. Nối các phần bằng một chuỗi nhân quả, tôn trọng các phần đã giữ.","Không tự cấp vật phẩm, chỉ số, nhiệm vụ hay thay đổi lịch sử thế giới.","Chỉ trả một object JSON đúng các khóa yêu cầu, không Markdown. Mỗi giá trị là chuỗi không rỗng tối đa 1200 ký tự. Hai lựa chọn phải khác nhau."]
+}

@@ -1,0 +1,1599 @@
+[
+  {
+    "path": "app/core/addons/forge-combat.cjs",
+    "target": "Engine candidate / review",
+    "flags": [],
+    "requires": [
+      "./index.cjs",
+      "./library.cjs",
+      "../equipment.cjs",
+      "../database.cjs",
+      "../engine.cjs",
+      "node:crypto"
+    ],
+    "sha256": "7dfa45a0ed58ccd0f3833369bc383e694dbea09bee4c1b070832bb9a063998f0"
+  },
+  {
+    "path": "app/core/addons/forge-library.cjs",
+    "target": "Engine candidate / review",
+    "flags": [],
+    "requires": [
+      "./index.cjs",
+      "./library.cjs"
+    ],
+    "sha256": "10cc96cf465bd75696bf6a7c3c08b1cc3b3d8eae2dd0a42b328e34e85c4a2775"
+  },
+  {
+    "path": "app/core/addons/index.cjs",
+    "target": "Mixed / extract before Engine",
+    "flags": [
+      "filesystem",
+      "database",
+      "clock"
+    ],
+    "requires": [
+      "node:sqlite",
+      "node:fs",
+      "node:path",
+      "node:crypto",
+      "./status.cjs",
+      "../engine.cjs",
+      "../forge.cjs",
+      "../engine.cjs"
+    ],
+    "sha256": "8d73d3bbdba1376401096dba4dd9f4454bf03cfc2083daaad2b7c006d87ab454"
+  },
+  {
+    "path": "app/core/addons/lab.cjs",
+    "target": "Mixed / extract before Engine",
+    "flags": [
+      "database"
+    ],
+    "requires": [
+      "./index.cjs",
+      "../database.cjs"
+    ],
+    "sha256": "7f1b47fc6e92de2c482036ef53e5b06b88a910c3e9dd90652955ccf2f6494202"
+  },
+  {
+    "path": "app/core/addons/library.cjs",
+    "target": "Mixed / extract before Engine",
+    "flags": [
+      "filesystem",
+      "database"
+    ],
+    "requires": [
+      "./index.cjs",
+      "./status.cjs",
+      "node:fs",
+      "node:path",
+      "../effects/index.cjs"
+    ],
+    "sha256": "e1ee0e4d2e6eb9e694ec70a93384ae824e46d1ea9df436affd498dbb3722071b"
+  },
+  {
+    "path": "app/core/addons/status.cjs",
+    "target": "Engine candidate / review",
+    "flags": [],
+    "requires": [],
+    "sha256": "dfb63442db2c165c749c236bcc1b45fa74553c0b69a0a7008835c1518521ff64"
+  },
+  {
+    "path": "app/core/ai-provider.cjs",
+    "target": "SDK",
+    "flags": [
+      "database",
+      "network",
+      "clock",
+      "random"
+    ],
+    "requires": [
+      "node:crypto",
+      "./ai-settings.cjs",
+      "./db-layout.cjs",
+      "./engine.cjs",
+      "./character-engine.cjs",
+      "./database.cjs"
+    ],
+    "sha256": "318e437bd1d14b975c0e036b2c3a4353aef00dff27f05343b409f25e790a9dec"
+  },
+  {
+    "path": "app/core/ai-settings.cjs",
+    "target": "SDK",
+    "flags": [
+      "filesystem",
+      "random"
+    ],
+    "requires": [
+      "node:fs",
+      "node:path",
+      "node:crypto",
+      "./project-data.cjs",
+      "node:child_process",
+      "node:os"
+    ],
+    "sha256": "cd1b4aa3da774ea767d8160bb1757b260afbed51179340c01c148eb274a3a72b"
+  },
+  {
+    "path": "app/core/assets/appraisal.cjs",
+    "target": "Mixed / extract before Engine",
+    "flags": [
+      "filesystem"
+    ],
+    "requires": [
+      "node:fs",
+      "node:path"
+    ],
+    "sha256": "cf42ed524c077c2ca9106dbb121f5ed61ebe21fbdb32f3a479ae8665e9553243"
+  },
+  {
+    "path": "app/core/assets/catalog.cjs",
+    "target": "Engine candidate / review",
+    "flags": [],
+    "requires": [
+      "../../../data/assets/weapon-types.json"
+    ],
+    "sha256": "8216807070c5244d0cb3e3bcf43d630dafe16ef790cf8d11415e752983e7d235"
+  },
+  {
+    "path": "app/core/assets/economy.cjs",
+    "target": "Mixed / extract before Engine",
+    "flags": [
+      "database",
+      "clock"
+    ],
+    "requires": [
+      "./population.cjs",
+      "./insight.cjs"
+    ],
+    "sha256": "608b9d9f7169021f9615556f1caba1997666849ce13993fa010ee1aff09f9225"
+  },
+  {
+    "path": "app/core/assets/equipment-price.cjs",
+    "target": "Engine candidate / review",
+    "flags": [],
+    "requires": [
+      "./profiles.cjs",
+      "../../public/equipment-price.js",
+      "./appraisal.cjs"
+    ],
+    "sha256": "febc442ed43d1bbeedbd81558fb0be0aa11d20d59eeffb3735b047c0e57b04df"
+  },
+  {
+    "path": "app/core/assets/index.cjs",
+    "target": "Mixed / extract before Engine",
+    "flags": [
+      "database"
+    ],
+    "requires": [
+      "node:crypto",
+      "./catalog.cjs",
+      "../language/index.cjs",
+      "../language/composer.cjs",
+      "../addons/index.cjs",
+      "../addons/library.cjs",
+      "./profiles.cjs",
+      "../destiny/engine.cjs",
+      "./profiles.cjs",
+      "./appraisal.cjs"
+    ],
+    "sha256": "daefae081d3de76d3d2188504b6250cc6cc83cb9d340b6a0be0bbcf9a174c61b"
+  },
+  {
+    "path": "app/core/assets/insight.cjs",
+    "target": "Mixed / extract before Engine",
+    "flags": [
+      "database",
+      "clock"
+    ],
+    "requires": [
+      "./population.cjs",
+      "../database.cjs",
+      "../engine.cjs",
+      "../awakening.cjs",
+      "./rarity.cjs"
+    ],
+    "sha256": "e50bbe7fdf5aea53c8a63648aa229ab89bb4ca4cfcceabf8f5629e96ab59eb43"
+  },
+  {
+    "path": "app/core/assets/matrix-price.cjs",
+    "target": "Engine candidate / review",
+    "flags": [],
+    "requires": [],
+    "sha256": "3cc2b5b937d1a99539b016634f22bcc6a594c0fc9117de20b39f5d193451b200"
+  },
+  {
+    "path": "app/core/assets/population.cjs",
+    "target": "Mixed / extract before Engine",
+    "flags": [
+      "database",
+      "clock",
+      "random"
+    ],
+    "requires": [
+      "node:crypto",
+      "./index.cjs",
+      "../destiny/engine.cjs",
+      "../addons/index.cjs",
+      "../addons/library.cjs",
+      "./matrix-price.cjs"
+    ],
+    "sha256": "941fdf2ac5d1d1e78696f4153fd23430938e45691d53213bfd62a5b5cb2bef42"
+  },
+  {
+    "path": "app/core/assets/profiles.cjs",
+    "target": "Engine candidate / review",
+    "flags": [],
+    "requires": [
+      "./catalog.cjs",
+      "../equipment.cjs"
+    ],
+    "sha256": "8c9eabc56bcb62a284023c071edac1694744550738fbe7f9062d4657a7a1b001"
+  },
+  {
+    "path": "app/core/assets/rarity.cjs",
+    "target": "Engine candidate / review",
+    "flags": [],
+    "requires": [
+      "../../../data/assets/repeat-count.json"
+    ],
+    "sha256": "4aab3cf12ef1afaf5a78157fbad8b3731b72c041bdeb90f4bc19ff447fa7a7ff"
+  },
+  {
+    "path": "app/core/assets/score.cjs",
+    "target": "Engine candidate / review",
+    "flags": [],
+    "requires": [
+      "../../public/equipment-price.js",
+      "./profiles.cjs",
+      "./appraisal.cjs",
+      "./catalog.cjs"
+    ],
+    "sha256": "01ad3a48f01fe5643783c6ff6891e0cdce55449d8589d73ce26f95054415f898"
+  },
+  {
+    "path": "app/core/atlas-start.cjs",
+    "target": "SDK",
+    "flags": [
+      "network"
+    ],
+    "requires": [
+      "./server-settings.cjs",
+      "../package.json",
+      "./browser-launch.cjs",
+      "node:net",
+      "../server.cjs"
+    ],
+    "sha256": "d4e3fdbedc4c56ac28ccc5970e554013778532d1e29a0c8a3a21a710ef0aa5e0"
+  },
+  {
+    "path": "app/core/atlas.cjs",
+    "target": "Platform / split mixed logic",
+    "flags": [
+      "database",
+      "random"
+    ],
+    "requires": [
+      "./npc-registry.cjs",
+      "node:crypto",
+      "../../data/atlas/practice.json"
+    ],
+    "sha256": "b488bc4c282a70207dc78e263d829ff77a070c9c4616427047b8abf23f3e7f93"
+  },
+  {
+    "path": "app/core/awakening.cjs",
+    "target": "Mixed / extract before Engine",
+    "flags": [
+      "database"
+    ],
+    "requires": [
+      "./engine.cjs",
+      "node:crypto",
+      "./database.cjs",
+      "./database.cjs"
+    ],
+    "sha256": "8318e1f38aee8ec4a34366748074a597bebe98e7b6657a00eb48eae27442e2b5"
+  },
+  {
+    "path": "app/core/browser-launch.cjs",
+    "target": "SDK",
+    "flags": [],
+    "requires": [
+      "node:child_process"
+    ],
+    "sha256": "4482a09bdb2a3974455419a97e5c1812cca70259af17f4c91f2fd60516ae7d3e"
+  },
+  {
+    "path": "app/core/character-engine.cjs",
+    "target": "Platform / split mixed logic",
+    "flags": [
+      "database",
+      "random"
+    ],
+    "requires": [
+      "./engine.cjs",
+      "node:crypto",
+      "./database.cjs",
+      "./db-layout.cjs",
+      "./database.cjs",
+      "./database.cjs"
+    ],
+    "sha256": "62c8f7c58e57ddc3813aaca4d0e949386fec64f0e89621536e457056aa43ea26"
+  },
+  {
+    "path": "app/core/character-origin.cjs",
+    "target": "SDK",
+    "flags": [],
+    "requires": [],
+    "sha256": "8eba565365b3982eb37e4a7739c497957043d0b6251ee75eea126bdabd5f4134"
+  },
+  {
+    "path": "app/core/database-manager.cjs",
+    "target": "SDK",
+    "flags": [
+      "filesystem",
+      "database",
+      "clock",
+      "random"
+    ],
+    "requires": [
+      "node:fs",
+      "node:path",
+      "node:crypto",
+      "./db-layout.cjs",
+      "./engine.cjs",
+      "node:os",
+      "node:sqlite",
+      "node:os"
+    ],
+    "sha256": "07feb4e7c25abded06c1ca6729f2de61ac6bdf6ac7237180bfedd7cfc513f6ac"
+  },
+  {
+    "path": "app/core/database.cjs",
+    "target": "SDK",
+    "flags": [
+      "filesystem",
+      "database",
+      "clock",
+      "random"
+    ],
+    "requires": [
+      "node:sqlite",
+      "node:fs",
+      "node:path",
+      "node:crypto",
+      "./engine.cjs",
+      "./skill-profiles.cjs",
+      "./db-layout.cjs",
+      "./db-layout.cjs",
+      "./db-layout.cjs",
+      "./db-layout.cjs",
+      "./npc-registry.cjs",
+      "./db-layout.cjs",
+      "./npc-registry.cjs",
+      "./npc-registry.cjs",
+      "./db-layout.cjs",
+      "./awakening.cjs"
+    ],
+    "sha256": "933b952174b0694eb5947541a2b69f5207b6c5d9e4cccc158da586b9d53b9512"
+  },
+  {
+    "path": "app/core/db-layout.cjs",
+    "target": "SDK",
+    "flags": [
+      "filesystem",
+      "database",
+      "random"
+    ],
+    "requires": [
+      "node:fs",
+      "node:path",
+      "node:crypto",
+      "node:sqlite",
+      "./assets/population.cjs",
+      "./assets/population.cjs",
+      "./effects/index.cjs",
+      "./equipment.cjs",
+      "./forge.cjs",
+      "./ai-provider.cjs",
+      "./npc-registry.cjs",
+      "./engine.cjs",
+      "./engine.cjs",
+      "./database.cjs",
+      "./database.cjs"
+    ],
+    "sha256": "dd3c9fb01972b8d4160167b953330d24a5cd526ac6fdf524f5c7371004ba669a"
+  },
+  {
+    "path": "app/core/db-runtime.cjs",
+    "target": "SDK",
+    "flags": [
+      "filesystem",
+      "random"
+    ],
+    "requires": [
+      "node:fs",
+      "node:path",
+      "node:os",
+      "node:crypto",
+      "./db-layout.cjs",
+      "./database.cjs",
+      "./engine.cjs",
+      "./project-data.cjs",
+      "./npc-registry.cjs",
+      "./database-manager.cjs",
+      "./npc-registry.cjs"
+    ],
+    "sha256": "8770897d45bf9383d3ab1c044631139c7328593e7d5d243756cd7e6ed202b84e"
+  },
+  {
+    "path": "app/core/destiny/engine.cjs",
+    "target": "Engine candidate / review",
+    "flags": [],
+    "requires": [
+      "node:crypto",
+      "../../../conf/destiny/config.json"
+    ],
+    "sha256": "a72c8041b79d2b3a009e26c74e342bed63488199173a9da886a7f1a9c6a8fb28"
+  },
+  {
+    "path": "app/core/dialogue.cjs",
+    "target": "Platform / split mixed logic",
+    "flags": [],
+    "requires": [
+      "../../data/dialogue/intents.json",
+      "./narrative.cjs",
+      "./karma-store.cjs",
+      "./legacy/dao/registry.js",
+      "./npc-registry.cjs",
+      "./npc-registry.cjs"
+    ],
+    "sha256": "87f31f659689d72fa16a5b8fe80480adaec9868a3fbd17eb2fb0ec120e0a4d88"
+  },
+  {
+    "path": "app/core/effects/index.cjs",
+    "target": "Mixed / extract before Engine",
+    "flags": [
+      "database"
+    ],
+    "requires": [
+      "node:crypto",
+      "../equipment.cjs",
+      "../engine.cjs",
+      "../destiny/engine.cjs",
+      "../db-layout.cjs"
+    ],
+    "sha256": "190bd206ca3575ce1989bfe6b3b0c4439521c41b2e25a640d71521e24167d640"
+  },
+  {
+    "path": "app/core/engine.cjs",
+    "target": "Mixed / extract before Engine",
+    "flags": [
+      "filesystem",
+      "clock",
+      "random",
+      "vm"
+    ],
+    "requires": [
+      "node:vm",
+      "node:fs",
+      "node:path",
+      "node:crypto",
+      "./destiny/engine.cjs",
+      "./incarnation/engine.cjs",
+      "../../conf/destiny/config-v2.json"
+    ],
+    "sha256": "c8be68dc4bb6b373504c8ed61b938b6cef45c397b44b36bb832903f325951803"
+  },
+  {
+    "path": "app/core/equipment.cjs",
+    "target": "Mixed / extract before Engine",
+    "flags": [
+      "database",
+      "clock",
+      "random"
+    ],
+    "requires": [
+      "node:crypto",
+      "./engine.cjs",
+      "./database.cjs",
+      "./destiny/engine.cjs",
+      "./db-layout.cjs",
+      "./effects/index.cjs",
+      "./forge.cjs",
+      "./effects/index.cjs",
+      "./forge.cjs",
+      "./forge.cjs"
+    ],
+    "sha256": "a3f91ccfe2aef15e1741c83117b020b3bf0a24638b8a485cc50218feeae9c10a"
+  },
+  {
+    "path": "app/core/forge.cjs",
+    "target": "Platform / split mixed logic",
+    "flags": [
+      "database",
+      "clock",
+      "random"
+    ],
+    "requires": [
+      "node:crypto",
+      "./equipment.cjs",
+      "./db-layout.cjs",
+      "./addons/forge-combat.cjs",
+      "./effects/index.cjs",
+      "./addons/forge-combat.cjs",
+      "./language/index.cjs",
+      "./language/composer.cjs",
+      "./addons/forge-combat.cjs",
+      "./addons/index.cjs",
+      "./addons/forge-combat.cjs"
+    ],
+    "sha256": "52bee66f600605671779cd8cf32caf8dd9cee520c50fca0fe1b9bff54b0625d9"
+  },
+  {
+    "path": "app/core/huyen-editor.cjs",
+    "target": "Platform / split mixed logic",
+    "flags": [
+      "database",
+      "clock"
+    ],
+    "requires": [
+      "./engine.cjs",
+      "node:crypto",
+      "./db-layout.cjs"
+    ],
+    "sha256": "4b8838b259ed3d9d2ff3ea2505ad88171ff68a3cd3084bae5b3953770ff77262"
+  },
+  {
+    "path": "app/core/incarnation/engine.cjs",
+    "target": "Engine candidate / review",
+    "flags": [
+      "clock"
+    ],
+    "requires": [
+      "node:crypto",
+      "../../../conf/incarnation/config.json"
+    ],
+    "sha256": "c0f2a500de742e504f0a7a126886ffcfb24fbbf8b625bc2e4babb0b77ebce085"
+  },
+  {
+    "path": "app/core/karma-store.cjs",
+    "target": "SDK",
+    "flags": [
+      "database"
+    ],
+    "requires": [
+      "./karma.cjs",
+      "node:zlib",
+      "./assets/population.cjs",
+      "./npc-registry.cjs",
+      "./portraits.cjs"
+    ],
+    "sha256": "b4b5ee2363c6354788a12324ac015b54f07aa3f6982dccb62311712d063b3a85"
+  },
+  {
+    "path": "app/core/karma.cjs",
+    "target": "Engine candidate / review",
+    "flags": [],
+    "requires": [
+      "./assets/population.cjs",
+      "../../data/karma/rules.json",
+      "../../data/karma/sample.json",
+      "node:crypto"
+    ],
+    "sha256": "4b1701edd01737bb4d8a6ba6513a1a1544487477089578d4bd17fbacf46c8c3f"
+  },
+  {
+    "path": "app/core/language/ale.cjs",
+    "target": "Engine candidate / review",
+    "flags": [],
+    "requires": [
+      "../atlas.cjs",
+      "./index.cjs",
+      "../../../data/language/chi-dia.json",
+      "../../../data/language/lexicon.json",
+      "node:crypto"
+    ],
+    "sha256": "b1c7cc402a6d9cbf30d63b7714f8b2333165a9de3ac1fd025bc9e65519bbe5d5"
+  },
+  {
+    "path": "app/core/language/composer.cjs",
+    "target": "Engine candidate / review",
+    "flags": [],
+    "requires": [
+      "node:crypto",
+      "./index.cjs",
+      "./identity.cjs",
+      "../../../data/language/lexicon.json",
+      "../engine.cjs",
+      "../character-engine.cjs",
+      "../engine.cjs"
+    ],
+    "sha256": "b23507525faf408632300198e86bf6dd6e1f30f6f0032538cf8230cf05913ded"
+  },
+  {
+    "path": "app/core/language/identity.cjs",
+    "target": "Engine candidate / review",
+    "flags": [],
+    "requires": [
+      "node:crypto",
+      "../../../data/language/identity-data.json"
+    ],
+    "sha256": "e8132f4e7a9f3f857bcf8a1d3a3827a442de193e8f64c39513350c14f4c6cd36"
+  },
+  {
+    "path": "app/core/language/index.cjs",
+    "target": "Engine candidate / review",
+    "flags": [],
+    "requires": [
+      "node:crypto",
+      "../../../data/language/lexicon.json",
+      "../addons/forge-combat.cjs",
+      "./identity.cjs",
+      "./identity.cjs"
+    ],
+    "sha256": "fa9d8aec370329de3b536dcebd8af70bf09f8d70c42187c400b394806a774d97"
+  },
+  {
+    "path": "app/core/language/site.cjs",
+    "target": "Engine candidate / review",
+    "flags": [],
+    "requires": [
+      "../atlas.cjs",
+      "../ai-provider.cjs",
+      "../../../data/language/site-source.json",
+      "../../../data/language/chi-dia.json",
+      "../../../data/language/lexicon.json",
+      "node:crypto"
+    ],
+    "sha256": "1e707eb2cd615f468db3666162935cbd9e9bdee0530533cf32ce4e7ce89429a4"
+  },
+  {
+    "path": "app/core/legacy/app.js",
+    "target": "SDK Lab or Platform UI / review",
+    "flags": [
+      "network",
+      "dom",
+      "clock",
+      "random"
+    ],
+    "requires": [],
+    "sha256": "ade63d2c53c1e8e7bb0cef97b8656cf72fa1ec1b51a8692ba06136d0149d5a1d"
+  },
+  {
+    "path": "app/core/legacy/balance-engine.js",
+    "target": "Engine candidate / review",
+    "flags": [],
+    "requires": [],
+    "sha256": "ba47c52b971d38de6c2fb1c4add6d90e584a92768486d7825baa24bd29f6bd9a"
+  },
+  {
+    "path": "app/core/legacy/celestial-ui.js",
+    "target": "Engine candidate / review",
+    "flags": [],
+    "requires": [],
+    "sha256": "b844db0015e99f8bc972cc4ab119da524cffb8f384a7a4c043b9c6dc70fc7322"
+  },
+  {
+    "path": "app/core/legacy/celestial.js",
+    "target": "Engine candidate / review",
+    "flags": [],
+    "requires": [],
+    "sha256": "c1cd86647967937cae8362f76946bbfeeeaaf4112e71f1d561ff67154617ee44"
+  },
+  {
+    "path": "app/core/legacy/combat-module.js",
+    "target": "Engine candidate / review",
+    "flags": [],
+    "requires": [],
+    "sha256": "8457c5164133beb2e06e66724dd2cefbfd31536320a3253c8205e9fcb8c9786e"
+  },
+  {
+    "path": "app/core/legacy/compass/connector.js",
+    "target": "Engine candidate / review",
+    "flags": [],
+    "requires": [],
+    "sha256": "08ca6f3bacd6a2bbc7cc9788aa45b083511a5890b0afa3735c6a0ae45d71ed6e"
+  },
+  {
+    "path": "app/core/legacy/compass/engine.js",
+    "target": "Engine candidate / review",
+    "flags": [],
+    "requires": [],
+    "sha256": "0cd11d21d5ca379f2ad126a3d997798d9a5f0c76bb6e97587ae0c3fa8feb4ae3"
+  },
+  {
+    "path": "app/core/legacy/compass/reference-v4.html",
+    "target": "SDK Lab or Platform UI / review",
+    "flags": [
+      "dom",
+      "clock"
+    ],
+    "requires": [],
+    "sha256": "160ba9c58ac5412e47e499fbfdcfc6a21f5b69cc81285c163c38ab36112cefc9"
+  },
+  {
+    "path": "app/core/legacy/compass/style.css",
+    "target": "SDK Lab or Platform UI / review",
+    "flags": [],
+    "requires": [],
+    "sha256": "94f7d52875cb96d281557944d90b0631679949c5ed6fea63b6ac7711c14e8a5a"
+  },
+  {
+    "path": "app/core/legacy/compass/tuong-data.js",
+    "target": "Engine candidate / review",
+    "flags": [],
+    "requires": [],
+    "sha256": "32803f23b00d576ff21e2e9edd02230ba18af3590bc9ae10d57c56ba1438710d"
+  },
+  {
+    "path": "app/core/legacy/compass/ui.js",
+    "target": "Engine candidate / review",
+    "flags": [],
+    "requires": [],
+    "sha256": "bf7c1a6069825984694c46564a309e15485e75ef4e09ea2b82aacb27320c2599"
+  },
+  {
+    "path": "app/core/legacy/compass/world.js",
+    "target": "Engine candidate / review",
+    "flags": [],
+    "requires": [],
+    "sha256": "92ba08e73a19780dc8d2d2176358e80efcef588bba941dd671bf2c08b1d58953"
+  },
+  {
+    "path": "app/core/legacy/cultivation-effects-ui.js",
+    "target": "Engine candidate / review",
+    "flags": [],
+    "requires": [],
+    "sha256": "f5c0e97c7b5cca25bad4b430d3106bf2653cda3087ad98f54511a491169ba4f8"
+  },
+  {
+    "path": "app/core/legacy/cultivation-effects.js",
+    "target": "Engine candidate / review",
+    "flags": [],
+    "requires": [],
+    "sha256": "6a885b0908ca801554775b780c162b24e1174600cce12f0d976bd22ac2ffcafc"
+  },
+  {
+    "path": "app/core/legacy/dao/engine.js",
+    "target": "Engine candidate / review",
+    "flags": [
+      "clock"
+    ],
+    "requires": [],
+    "sha256": "5b043a299eefdc70d6ca9079a4eb93e4073c268f9679e1554dbda0ebe0ecf378"
+  },
+  {
+    "path": "app/core/legacy/dao/registry.js",
+    "target": "Engine candidate / review",
+    "flags": [],
+    "requires": [],
+    "sha256": "9474ed642fcd2471ae3b69657ecfd947771aed16886d1999e58776bcab785873"
+  },
+  {
+    "path": "app/core/legacy/dao/ui.js",
+    "target": "Engine candidate / review",
+    "flags": [],
+    "requires": [],
+    "sha256": "e4f4c8fd46ce54353cb514b7ec40a0459323a05fbf67e49a7aefcc8231abfcc3"
+  },
+  {
+    "path": "app/core/legacy/destiny-resolver.js",
+    "target": "Engine candidate / review",
+    "flags": [],
+    "requires": [],
+    "sha256": "f4675dcfe6f89fb19c4a54f252c0b50d05449518d4d90439b727b8e4a7c0e503"
+  },
+  {
+    "path": "app/core/legacy/destiny-ui.js",
+    "target": "Mixed / extract before Engine",
+    "flags": [
+      "network",
+      "clock"
+    ],
+    "requires": [],
+    "sha256": "07f79095384f125835c791e41ecc5b24d32a7080b2c32971ae58f7066c6d7549"
+  },
+  {
+    "path": "app/core/legacy/entry-ui.js",
+    "target": "SDK Lab or Platform UI / review",
+    "flags": [
+      "network",
+      "dom",
+      "random"
+    ],
+    "requires": [],
+    "sha256": "cd308b7e4619fccbd4445265ada363180d973b8c596f0d6aa19b1ef70f8aa2aa"
+  },
+  {
+    "path": "app/core/legacy/index.html",
+    "target": "SDK Lab or Platform UI / review",
+    "flags": [],
+    "requires": [],
+    "sha256": "1b7be1f63943c41f9ff394895fe96f8218be10651849a33738058259c9fc53e5"
+  },
+  {
+    "path": "app/core/legacy/koan/config.js",
+    "target": "Engine candidate / review",
+    "flags": [],
+    "requires": [],
+    "sha256": "29b8027ba1cb6fc5d260b80485b4eb8b879076081ff760e2172e0671b4a1996f"
+  },
+  {
+    "path": "app/core/legacy/koan/engine.js",
+    "target": "Engine candidate / review",
+    "flags": [],
+    "requires": [],
+    "sha256": "bd28c933d80777c3d959cd8f597592c265aa0a8070e842dca768e7e7eee1f72a"
+  },
+  {
+    "path": "app/core/legacy/koan/reference.js",
+    "target": "Engine candidate / review",
+    "flags": [],
+    "requires": [],
+    "sha256": "a61ecc402dc97b8fc2edddfe70db7b7c27955bb4bd043438190f5e7b6cbd3c17"
+  },
+  {
+    "path": "app/core/legacy/koan/ui.js",
+    "target": "Engine candidate / review",
+    "flags": [],
+    "requires": [],
+    "sha256": "18397d7106c5ba2d50f5ecdf5c9a94f5c1d64d6eaf6936f35f3ef68d7a36bfbb"
+  },
+  {
+    "path": "app/core/legacy/labs-ui.js",
+    "target": "Mixed / extract before Engine",
+    "flags": [
+      "network"
+    ],
+    "requires": [],
+    "sha256": "9c366084bb7810f07e44f25e991d4fce038724b39fa0b8817d2e94635c1a93e3"
+  },
+  {
+    "path": "app/core/legacy/matrix-engine.js",
+    "target": "Engine candidate / review",
+    "flags": [],
+    "requires": [],
+    "sha256": "9be3f22f66385cd643cfa0ed1e32e0a7ebaeea22bd8683ac91aa3e43244bca03"
+  },
+  {
+    "path": "app/core/legacy/mind/config.js",
+    "target": "Engine candidate / review",
+    "flags": [],
+    "requires": [],
+    "sha256": "63654c640a44e48019ec4f94fae785f12f6899225231860f00d1ab99e0f26817"
+  },
+  {
+    "path": "app/core/legacy/mind/engine.js",
+    "target": "Engine candidate / review",
+    "flags": [],
+    "requires": [],
+    "sha256": "c597bf5f0e4cd8d6c49fc9080f3a77cf876434c5ba19ef714fd7d7e0da9ae4f4"
+  },
+  {
+    "path": "app/core/legacy/mind/ui.js",
+    "target": "Engine candidate / review",
+    "flags": [],
+    "requires": [],
+    "sha256": "0eacd3a559170d5f8d1e8d9dc665e2350e1bd38281717b20e48f316474934af6"
+  },
+  {
+    "path": "app/core/legacy/profile/draft-store.js",
+    "target": "SDK Lab or Platform UI / review",
+    "flags": [
+      "dom"
+    ],
+    "requires": [],
+    "sha256": "46a15789d0a3dcf20b9169d626acb03046ad672972ca2a853048b8dbe26a07da"
+  },
+  {
+    "path": "app/core/legacy/profile/engine.js",
+    "target": "SDK Lab or Platform UI / review",
+    "flags": [
+      "dom",
+      "clock"
+    ],
+    "requires": [
+      "../tuvi/engine.js"
+    ],
+    "sha256": "98509c8ded2f61cf47921c2786ade4c69ccae651b14328b190137829e9c9a8e3"
+  },
+  {
+    "path": "app/core/legacy/profile/ui.js",
+    "target": "Engine candidate / review",
+    "flags": [],
+    "requires": [],
+    "sha256": "a8f917c48c2eee0052f02c72f9ee2dc6d65980d9c1715e7328becaa6a936858e"
+  },
+  {
+    "path": "app/core/legacy/runtime-stats.js",
+    "target": "Engine candidate / review",
+    "flags": [],
+    "requires": [],
+    "sha256": "9d246574650789a809efc329a14fdb55d7ed74fff35daf5c2348f0b6319fd9cc"
+  },
+  {
+    "path": "app/core/legacy/server-bridge.js",
+    "target": "Mixed / extract before Engine",
+    "flags": [
+      "network"
+    ],
+    "requires": [],
+    "sha256": "afe3cf105b5df835084394a3ed5398a5f070bdd99ee2a6a213d8945c625fe9fd"
+  },
+  {
+    "path": "app/core/legacy/skill-engine.js",
+    "target": "Engine candidate / review",
+    "flags": [],
+    "requires": [],
+    "sha256": "5ed4e3fc1ec72390c1ff2ff35724a5cc807566e2f32da5f30937ee27a132d33b"
+  },
+  {
+    "path": "app/core/legacy/skill-profiles.js",
+    "target": "SDK",
+    "flags": [],
+    "requires": [],
+    "sha256": "3b3d8e3d25e271e4b7b72d8180192a4f527ed708b31d34d05004ea181828c65e"
+  },
+  {
+    "path": "app/core/legacy/skill-registry.js",
+    "target": "Engine candidate / review",
+    "flags": [],
+    "requires": [],
+    "sha256": "84b2efa15c81f18c118db50438c4dffe732211e7cd8b60cd91f6ecae06dea70d"
+  },
+  {
+    "path": "app/core/legacy/spirit-shift-module.js",
+    "target": "Engine candidate / review",
+    "flags": [
+      "clock"
+    ],
+    "requires": [],
+    "sha256": "e33cb1d74c136beaefd37c01809179a28727eb5890b5cc7fd5b272da82845283"
+  },
+  {
+    "path": "app/core/legacy/styles.css",
+    "target": "SDK Lab or Platform UI / review",
+    "flags": [],
+    "requires": [],
+    "sha256": "9f5344fbdd0c31d310d4422ec0aa840d32c43d40ba12f93de5b0f031d4fe31fe"
+  },
+  {
+    "path": "app/core/legacy/talent-module.js",
+    "target": "Engine candidate / review",
+    "flags": [],
+    "requires": [],
+    "sha256": "b72eba19e98aafafbcedfc4e60417b18b80e145da4362709787ae644cee753c5"
+  },
+  {
+    "path": "app/core/legacy/thoi-boi/content.js",
+    "target": "Engine candidate / review",
+    "flags": [],
+    "requires": [],
+    "sha256": "f55335512afbb4a0845003aff1e1a3f2fb0cb12ff47250516d3977289edcaf91"
+  },
+  {
+    "path": "app/core/legacy/thoi-boi/data.js",
+    "target": "Engine candidate / review",
+    "flags": [],
+    "requires": [],
+    "sha256": "87f4ae3ef8b2c8c82805ce54bb36dfb392d75c213213a316354b310d02f90226"
+  },
+  {
+    "path": "app/core/legacy/thoi-boi/engine.js",
+    "target": "Engine candidate / review",
+    "flags": [],
+    "requires": [],
+    "sha256": "1f274d771c3d8bcd1e60977c7db6a65f016b519487908d7c73f3bc0e7611516f"
+  },
+  {
+    "path": "app/core/legacy/thoi-boi/growth-config.js",
+    "target": "Engine candidate / review",
+    "flags": [],
+    "requires": [],
+    "sha256": "a7cafc58099a626ccb68f917766d6d065da9a7c4cd041d40bbbdecdc6177b247"
+  },
+  {
+    "path": "app/core/legacy/thoi-boi/growth-engine.js",
+    "target": "Engine candidate / review",
+    "flags": [],
+    "requires": [],
+    "sha256": "82b96e5e07e132a5446fc910c56aa8f132a50df362cb85a03338f357994e41c1"
+  },
+  {
+    "path": "app/core/legacy/thoi-boi/viewer.html",
+    "target": "SDK Lab or Platform UI / review",
+    "flags": [
+      "dom",
+      "random"
+    ],
+    "requires": [],
+    "sha256": "2ea2f134c6f35dc568e4cf7ee26f637321f71e46f8fe750857a77a20ce5846ec"
+  },
+  {
+    "path": "app/core/legacy/trial-engine.js",
+    "target": "Engine candidate / review",
+    "flags": [],
+    "requires": [],
+    "sha256": "ec695b8b54d9d68dbb23c1efbf471670daee500832b05316ce4ba7c02c54a55c"
+  },
+  {
+    "path": "app/core/legacy/trial-pool.js",
+    "target": "Engine candidate / review",
+    "flags": [],
+    "requires": [],
+    "sha256": "94e56519cfd6a795d49f3c1bf1e21aeef59930696260b714707d240e8cffe3bd"
+  },
+  {
+    "path": "app/core/legacy/trial-ui.js",
+    "target": "SDK Lab or Platform UI / review",
+    "flags": [
+      "network",
+      "dom"
+    ],
+    "requires": [],
+    "sha256": "f9468260c3957d05d352df4dd69c9e2933a48bba602c3692a3325996e5a0aaac"
+  },
+  {
+    "path": "app/core/legacy/tuvi/engine.js",
+    "target": "Engine candidate / review",
+    "flags": [
+      "clock"
+    ],
+    "requires": [],
+    "sha256": "9e605dc5430280e0b2874100547b9ff21fee62b9b3330015f9aadfa90849c4b7"
+  },
+  {
+    "path": "app/core/legacy/tuvi/ui.js",
+    "target": "Engine candidate / review",
+    "flags": [],
+    "requires": [],
+    "sha256": "2d13f288869284bb673450fc9323ef3eab857e3f4e51dd89078d3c5425247397"
+  },
+  {
+    "path": "app/core/legacy/weapon-module.js",
+    "target": "Engine candidate / review",
+    "flags": [],
+    "requires": [
+      "./weapons-data.js"
+    ],
+    "sha256": "fed7c35c832c5971b84680fc3c75c131dd5173555903f88f5af94d49705c2b12"
+  },
+  {
+    "path": "app/core/legacy/weapons-data.js",
+    "target": "Engine candidate / review",
+    "flags": [],
+    "requires": [],
+    "sha256": "72ff4b39cdd7d9374cab4f6c924e8ebaca517bb0ef1a972cb323370b949e7fc6"
+  },
+  {
+    "path": "app/core/narrative.cjs",
+    "target": "Platform / split mixed logic",
+    "flags": [],
+    "requires": [
+      "../../data/narrative/layers.json",
+      "../../data/narrative/lan-thuan-tuong.json"
+    ],
+    "sha256": "01b8564e67613edd072a76a9deb93ea6a55bc09be6c0f0ab295136dc44e869e7"
+  },
+  {
+    "path": "app/core/npc-editor.cjs",
+    "target": "Platform / split mixed logic",
+    "flags": [
+      "random"
+    ],
+    "requires": [
+      "./npc-registry.cjs",
+      "./character-engine.cjs",
+      "./engine.cjs",
+      "./language/identity.cjs",
+      "node:crypto",
+      "./narrative.cjs",
+      "./narrative.cjs",
+      "./atlas.cjs",
+      "./narrative.cjs"
+    ],
+    "sha256": "622053694d20de4b13886600c4aaf9cdd68da1e115c796e5d68d7e587c3c56b2"
+  },
+  {
+    "path": "app/core/npc-registry.cjs",
+    "target": "Platform / split mixed logic",
+    "flags": [
+      "database"
+    ],
+    "requires": [],
+    "sha256": "d45d5fa68d3040a489bf14d9d20b8a3d1efcee51d66750f6e89a49f1f7919dee"
+  },
+  {
+    "path": "app/core/portraits.cjs",
+    "target": "Platform / split mixed logic",
+    "flags": [
+      "database"
+    ],
+    "requires": [
+      "./engine.cjs",
+      "./database.cjs",
+      "./npc-editor.cjs",
+      "./narrative.cjs"
+    ],
+    "sha256": "5317908a297998d780ef2564804718d428742fff7e7bcfbfc4c752f9b0aceeed"
+  },
+  {
+    "path": "app/core/project-data.cjs",
+    "target": "Platform / split mixed logic",
+    "flags": [
+      "filesystem",
+      "database",
+      "clock",
+      "random"
+    ],
+    "requires": [
+      "node:fs",
+      "node:path",
+      "node:crypto",
+      "node:sqlite",
+      "node:os",
+      "./npc-registry.cjs"
+    ],
+    "sha256": "0fd80195c765c86da815f367bacbf0dcb66ea94a563784d1920af301a0954b2f"
+  },
+  {
+    "path": "app/core/server-settings.cjs",
+    "target": "SDK",
+    "flags": [
+      "filesystem",
+      "random"
+    ],
+    "requires": [
+      "node:fs",
+      "node:path",
+      "node:os",
+      "node:crypto"
+    ],
+    "sha256": "918a86b047857fe44f67113dd8b5aa6d3a6d1aafaec46a5bd84eb107e62ad274"
+  },
+  {
+    "path": "app/core/skill-profiles.cjs",
+    "target": "SDK",
+    "flags": [
+      "database",
+      "clock",
+      "random"
+    ],
+    "requires": [
+      "node:crypto",
+      "./engine.cjs",
+      "./db-layout.cjs"
+    ],
+    "sha256": "45e04a0065816a9a0d18d601271a235de13fbd3ec0fbe49b93f4ec90a2f897d8"
+  },
+  {
+    "path": "app/core/web-api.cjs",
+    "target": "SDK",
+    "flags": [
+      "filesystem",
+      "random"
+    ],
+    "requires": [
+      "node:fs",
+      "node:path",
+      "node:crypto",
+      "./engine.cjs",
+      "./destiny/engine.cjs",
+      "./assets/population.cjs",
+      "./assets/matrix-price.cjs",
+      "./assets/score.cjs",
+      "../../conf/web.json",
+      "./assets/catalog.cjs",
+      "./assets/profiles.cjs",
+      "./npc-registry.cjs",
+      "./character-engine.cjs",
+      "../package.json",
+      "./assets/rarity.cjs"
+    ],
+    "sha256": "3dc30088cddac1b0713488d3f396bc64d34b014a196dea60f1d16e94587314a3"
+  },
+  {
+    "path": "app/public/addons.html",
+    "target": "SDK UI / review",
+    "flags": [
+      "ui"
+    ],
+    "requires": [],
+    "sha256": "4cdcfc56e1a90f7c92252a52c16b08cd8f510cb22c41caf56458c8ae4dd74a31"
+  },
+  {
+    "path": "app/public/ai-builder.html",
+    "target": "Platform UI",
+    "flags": [
+      "ui"
+    ],
+    "requires": [],
+    "sha256": "2ad60840efef54d328ec3beaac6ffcee6b912830bdb7d591ad4ffad67302756f"
+  },
+  {
+    "path": "app/public/ale-composer.html",
+    "target": "SDK UI / review",
+    "flags": [
+      "ui"
+    ],
+    "requires": [],
+    "sha256": "d41d5863a07403934657c0c58a816eff7477339f96f670371ecf0c2c9eb9da3b"
+  },
+  {
+    "path": "app/public/ale-panel.js",
+    "target": "SDK UI / review",
+    "flags": [
+      "ui"
+    ],
+    "requires": [],
+    "sha256": "b1fb4365fa61166909ebeb3805202de4a581e060ad762fd0758cd73d97e02363"
+  },
+  {
+    "path": "app/public/ale-studio.js",
+    "target": "SDK UI / review",
+    "flags": [
+      "ui"
+    ],
+    "requires": [],
+    "sha256": "828af806fdb8ebb02a299049f549696e7898521fed44b4b2766bf5fd791249e7"
+  },
+  {
+    "path": "app/public/ale.html",
+    "target": "SDK UI / review",
+    "flags": [
+      "ui"
+    ],
+    "requires": [],
+    "sha256": "e9043e50558468eaa249786bc74534668a47d2083ed741b986e83163909132e7"
+  },
+  {
+    "path": "app/public/assets-lab.html",
+    "target": "SDK UI / review",
+    "flags": [
+      "ui"
+    ],
+    "requires": [],
+    "sha256": "b420ada9c57cbd0859eff211cdba98692859c38ac66a7930fde97366a40a9f36"
+  },
+  {
+    "path": "app/public/assets-library.html",
+    "target": "SDK UI / review",
+    "flags": [
+      "ui"
+    ],
+    "requires": [],
+    "sha256": "5571229b714bbeb6bf40ee3d2c68a59cfefd576bc765f2e341bbdca9291ea2af"
+  },
+  {
+    "path": "app/public/assets-manager.html",
+    "target": "SDK UI / review",
+    "flags": [
+      "ui"
+    ],
+    "requires": [],
+    "sha256": "4f9a0cf9e0a412f84284b14be7d578dac102dac9819c9521054ff08c979881ca"
+  },
+  {
+    "path": "app/public/atlas.html",
+    "target": "Platform UI",
+    "flags": [
+      "ui"
+    ],
+    "requires": [],
+    "sha256": "09ce4713141e15b81855ee76950eb93f29081a382ac769d761cb05e2ce2670a2"
+  },
+  {
+    "path": "app/public/awakening.html",
+    "target": "SDK UI / review",
+    "flags": [
+      "ui"
+    ],
+    "requires": [],
+    "sha256": "7c38be7fb8d488027e1565f3b00240c005cffd7766f23520bd284f6ed099b8d1"
+  },
+  {
+    "path": "app/public/builder.html",
+    "target": "Platform UI",
+    "flags": [
+      "ui"
+    ],
+    "requires": [],
+    "sha256": "78d57b5af456e65f9094dd5178e391a87d42d4345e018886ec757f1b6bb4c0e0"
+  },
+  {
+    "path": "app/public/celestial.html",
+    "target": "SDK UI / review",
+    "flags": [
+      "ui"
+    ],
+    "requires": [],
+    "sha256": "a608f6229aab5738d6a56305ae46712f87d329fb3f24eac5a073316bbe7d961e"
+  },
+  {
+    "path": "app/public/chan-nhan.html",
+    "target": "Platform UI",
+    "flags": [
+      "ui"
+    ],
+    "requires": [],
+    "sha256": "f0b9ad72b4667c854f5275b4577ca00e8088fe1d36aefd170044c245949d46c7"
+  },
+  {
+    "path": "app/public/character-engine.html",
+    "target": "SDK UI / review",
+    "flags": [
+      "ui"
+    ],
+    "requires": [],
+    "sha256": "2a53e04296675eafd92d17c0bb349ce13d40bef6cb1e57b920ebe1e0abd4c6cf"
+  },
+  {
+    "path": "app/public/character-lab.html",
+    "target": "SDK UI / review",
+    "flags": [
+      "ui"
+    ],
+    "requires": [],
+    "sha256": "884b2e975b3b4c57ceb9052c9aad34ff9d9b0acef4cc3c53e35dbd44b3cc2408"
+  },
+  {
+    "path": "app/public/character-saves.html",
+    "target": "Platform UI",
+    "flags": [
+      "ui"
+    ],
+    "requires": [],
+    "sha256": "b1ef3f3cea23c08af076fc3571d1dd63610f24d59b8091041a30e6b5bcda0544"
+  },
+  {
+    "path": "app/public/database-manager.html",
+    "target": "SDK UI / review",
+    "flags": [
+      "ui"
+    ],
+    "requires": [],
+    "sha256": "7ea5d02c69bf053c267482a643c3eccdf1d14001d7d639e833a8c071aa7e569a"
+  },
+  {
+    "path": "app/public/destiny.html",
+    "target": "SDK UI / review",
+    "flags": [
+      "ui"
+    ],
+    "requires": [],
+    "sha256": "fe130728db28a26e0c08aecf5b7b6095d14710adf6c71b615aa9f6b80c9333fc"
+  },
+  {
+    "path": "app/public/dialogue.html",
+    "target": "Platform UI",
+    "flags": [
+      "ui"
+    ],
+    "requires": [],
+    "sha256": "91057564c6d7d17515b8b32357c3831911c227c8b410dd5e2b7e5b19b78e7edd"
+  },
+  {
+    "path": "app/public/economy.html",
+    "target": "SDK UI / review",
+    "flags": [
+      "ui"
+    ],
+    "requires": [],
+    "sha256": "140daaf10b93174b391f8f62093d8646b77aca180b22c6285fde36eff8c506f8"
+  },
+  {
+    "path": "app/public/effects.html",
+    "target": "SDK UI / review",
+    "flags": [
+      "ui"
+    ],
+    "requires": [],
+    "sha256": "de35b985ac15aa0f25124639a827636af94bb0c1149d8f2d226f155339b1f94e"
+  },
+  {
+    "path": "app/public/entry.html",
+    "target": "SDK UI / review",
+    "flags": [
+      "ui"
+    ],
+    "requires": [],
+    "sha256": "59bef4194d66c51706a2c3edf3a05daad18f36fd5848e9fe67b0d41e8d5a3fd0"
+  },
+  {
+    "path": "app/public/equipment-price.js",
+    "target": "SDK UI / review",
+    "flags": [
+      "ui"
+    ],
+    "requires": [],
+    "sha256": "2afb63127862bb21725e0d2de2e95ed20a83c978ec8546f3f494617588eaa1c8"
+  },
+  {
+    "path": "app/public/equipment.html",
+    "target": "SDK UI / review",
+    "flags": [
+      "ui"
+    ],
+    "requires": [],
+    "sha256": "5e8d437bdbe3f5c17b4fb841e226904976ccdc5d86363580af2d85ec3ab28cd5"
+  },
+  {
+    "path": "app/public/forge.html",
+    "target": "Platform UI",
+    "flags": [
+      "ui"
+    ],
+    "requires": [],
+    "sha256": "d0ce8508fe7e9361de45118e432b866ed40cba38dc3a41078a1f0673b1125c63"
+  },
+  {
+    "path": "app/public/huyen-dung-lab.html",
+    "target": "SDK UI / review",
+    "flags": [
+      "ui"
+    ],
+    "requires": [],
+    "sha256": "29170c8394eec59df5656e93476b9908bf10f52e06513c32546d272993ab38c7"
+  },
+  {
+    "path": "app/public/huyen-editor.html",
+    "target": "Platform UI",
+    "flags": [
+      "ui"
+    ],
+    "requires": [],
+    "sha256": "c0aa2f9aafc06f962e2c7c814d90fc64ded5dac6243f2615415efb11761e62a4"
+  },
+  {
+    "path": "app/public/identity-lab.html",
+    "target": "SDK UI / review",
+    "flags": [
+      "ui"
+    ],
+    "requires": [],
+    "sha256": "ecceafe27b83a129babb86db654974462e72aed060abf705fccdc79ac2dcdb85"
+  },
+  {
+    "path": "app/public/index.html",
+    "target": "SDK UI / review",
+    "flags": [
+      "ui"
+    ],
+    "requires": [],
+    "sha256": "d4d7083cb23f95ef2366dadc88e2260c983b63b8b3725afd22d5d74dc928d70b"
+  },
+  {
+    "path": "app/public/karma.html",
+    "target": "SDK UI / review",
+    "flags": [
+      "ui"
+    ],
+    "requires": [],
+    "sha256": "a74282390f2738b20b501cca9511b4631c4c25da49d9152ac832b062db7a0990"
+  },
+  {
+    "path": "app/public/landing.html",
+    "target": "SDK UI / review",
+    "flags": [
+      "ui"
+    ],
+    "requires": [],
+    "sha256": "7abd312d170348b69316e81320521539432d1735e881e2eb780e3ab1034bc86c"
+  },
+  {
+    "path": "app/public/language-lab.html",
+    "target": "SDK UI / review",
+    "flags": [
+      "ui"
+    ],
+    "requires": [],
+    "sha256": "bfc43f9d87c804155eeee6acb5c6c084459128127bb44baff4002c243697e0c2"
+  },
+  {
+    "path": "app/public/narrative.html",
+    "target": "Platform UI",
+    "flags": [
+      "ui"
+    ],
+    "requires": [],
+    "sha256": "c2e763aa2dafb5dca15002d35b78761068589840b9387315709a051e0c03ab65"
+  },
+  {
+    "path": "app/public/project-data.html",
+    "target": "Platform UI",
+    "flags": [
+      "ui"
+    ],
+    "requires": [],
+    "sha256": "8227c1034ec0e01999bee1731361c1f7489954d2c394683bc7a076e9912ccc61"
+  },
+  {
+    "path": "app/public/skills.html",
+    "target": "SDK UI / review",
+    "flags": [
+      "ui"
+    ],
+    "requires": [],
+    "sha256": "6a99cf4fe4acfeb6615c31785abc9cf0455c06bb7c8bce06add2eee1a57c6189"
+  },
+  {
+    "path": "app/public/status-lab.html",
+    "target": "SDK UI / review",
+    "flags": [
+      "ui"
+    ],
+    "requires": [],
+    "sha256": "36ba901699994be1a087ba70a81a5746b0d5e89f9e67639ec9a0223936efa066"
+  },
+  {
+    "path": "html/Ky_Cuc_19.html",
+    "target": "SDK UI / client",
+    "flags": [],
+    "requires": [],
+    "sha256": "be52839eadb028b58c66fc1da9e7fbcba2a01642d6436e7101d84dd597c6ef39"
+  },
+  {
+    "path": "html/game/index.html",
+    "target": "Platform example",
+    "flags": [],
+    "requires": [],
+    "sha256": "b0a3ba42a0bfa8d38a411e933da203b2353497ec9ec34bf537654faa0377e31d"
+  },
+  {
+    "path": "html/index.html",
+    "target": "SDK UI / client",
+    "flags": [],
+    "requires": [],
+    "sha256": "be68de4aaf32ee7df122d553c3775a80cffbd9d319530ca4f134f5f491406ce3"
+  },
+  {
+    "path": "html/lab/index.html",
+    "target": "SDK UI / client",
+    "flags": [],
+    "requires": [],
+    "sha256": "86addbfe248a0cbac24f764a977ca525fcccea0c9a071d06e8a4eaf062c44416"
+  },
+  {
+    "path": "html/library/index.html",
+    "target": "SDK UI / client",
+    "flags": [],
+    "requires": [],
+    "sha256": "1bc8877de60e99eb3a56f045a9c1f5ab2524467ac35307480130c82a159660b9"
+  },
+  {
+    "path": "html/sdk/game-sdk.js",
+    "target": "SDK UI / client",
+    "flags": [],
+    "requires": [],
+    "sha256": "73a5638c033ec1de739d3c41d42e8150c696454a5a079fecadd0484d1497f7d4"
+  },
+  {
+    "path": "html/sdk/ttkm.js",
+    "target": "SDK UI / client",
+    "flags": [],
+    "requires": [],
+    "sha256": "44dfe29b04ac6d737983067011eb324585715ca0198808540b80fa8e0ec9eeee"
+  },
+  {
+    "path": "html/sdk/ui.css",
+    "target": "SDK UI / client",
+    "flags": [],
+    "requires": [],
+    "sha256": "177a57043256935a1e83d87f210d8f17112be8b7b5ecaaf9e6aa75087db8cb72"
+  },
+  {
+    "path": "html/sdk-studio/index.html",
+    "target": "SDK UI / client",
+    "flags": [],
+    "requires": [],
+    "sha256": "6538459e4cfa5726723a7f62c0dd752b9dcf2c226a5f5624767d3e16cebb3a32"
+  },
+  {
+    "path": "html/starter/index.html",
+    "target": "Platform example",
+    "flags": [],
+    "requires": [],
+    "sha256": "d05e3dd050935ee6e59aa7dd096cdfe3367703e4478afc8e2d93ae76dbe24f1e"
+  }
+]

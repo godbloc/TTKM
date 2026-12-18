@@ -1,0 +1,211 @@
+{
+  "id": "ttkm.combat.trial",
+  "version": 1,
+  "category": "combat",
+  "title": "Thí luyện",
+  "description": "Mô phỏng hai nhân vật, tối đa 30 vòng. Không gọi addon.",
+  "engineFunction": "trial",
+  "effect": "read-only",
+  "domainGuard": true,
+  "context": {
+    "required": [
+      "now",
+      "seed"
+    ],
+    "schema": {
+      "$ref": "../../types/Context.json"
+    }
+  },
+  "inputs": [
+    {
+      "id": "left",
+      "direction": "input",
+      "required": true,
+      "schema": {
+        "$ref": "../../types/CharacterState.json"
+      },
+      "label": "Nhân vật trái",
+      "typeId": "ttkm.type.CharacterState"
+    },
+    {
+      "id": "right",
+      "direction": "input",
+      "required": true,
+      "schema": {
+        "$ref": "../../types/CharacterState.json"
+      },
+      "label": "Nhân vật phải",
+      "typeId": "ttkm.type.CharacterState"
+    },
+    {
+      "id": "maxRounds",
+      "direction": "input",
+      "required": false,
+      "schema": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 30,
+        "default": 10
+      },
+      "label": "Số vòng",
+      "typeId": "json.integer"
+    },
+    {
+      "id": "skillProfile",
+      "direction": "input",
+      "required": false,
+      "schema": {
+        "$ref": "../../types/SkillProfile.json"
+      },
+      "label": "Profile kỹ năng",
+      "optional": true,
+      "typeId": "ttkm.type.SkillProfile"
+    }
+  ],
+  "outputs": [
+    {
+      "id": "result",
+      "direction": "output",
+      "required": true,
+      "schema": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": true
+      },
+      "label": "Kết quả",
+      "pointer": "",
+      "typeId": "json.object"
+    },
+    {
+      "id": "rounds",
+      "direction": "output",
+      "required": true,
+      "schema": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 30
+      },
+      "label": "Số vòng",
+      "pointer": "/rounds",
+      "typeId": "json.integer"
+    },
+    {
+      "id": "winner",
+      "direction": "output",
+      "required": true,
+      "schema": {
+        "type": [
+          "integer",
+          "null"
+        ],
+        "enum": [
+          0,
+          1,
+          null
+        ]
+      },
+      "label": "Bên thắng (0 trái, 1 phải)",
+      "pointer": "/winner",
+      "typeId": "json.integer|null"
+    },
+    {
+      "id": "logs",
+      "direction": "output",
+      "required": true,
+      "schema": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {},
+          "required": [],
+          "additionalProperties": true
+        },
+        "minItems": 0,
+        "maxItems": 10000
+      },
+      "label": "Nhật ký",
+      "pointer": "/logs",
+      "typeId": "json.array[json.object]"
+    }
+  ],
+  "example": null,
+  "kind": "function",
+  "execution": {
+    "transport": "ttkm-sdk-registry",
+    "method": "POST",
+    "path": "/api/v1/execute",
+    "stateWrites": false,
+    "deterministic": true
+  },
+  "inputSchema": {
+    "type": "object",
+    "properties": {
+      "left": {
+        "$ref": "../../types/CharacterState.json"
+      },
+      "right": {
+        "$ref": "../../types/CharacterState.json"
+      },
+      "maxRounds": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 30,
+        "default": 10
+      },
+      "skillProfile": {
+        "$ref": "../../types/SkillProfile.json"
+      }
+    },
+    "required": [
+      "left",
+      "right"
+    ],
+    "additionalProperties": false
+  },
+  "outputSchema": {
+    "type": "object",
+    "properties": {
+      "result": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": true
+      },
+      "rounds": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 30
+      },
+      "winner": {
+        "type": [
+          "integer",
+          "null"
+        ],
+        "enum": [
+          0,
+          1,
+          null
+        ]
+      },
+      "logs": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {},
+          "required": [],
+          "additionalProperties": true
+        },
+        "minItems": 0,
+        "maxItems": 10000
+      }
+    },
+    "required": [
+      "result",
+      "rounds",
+      "winner",
+      "logs"
+    ],
+    "additionalProperties": false
+  }
+}

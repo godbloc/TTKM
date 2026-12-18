@@ -1,0 +1,4470 @@
+{
+  "version": "1.2.0",
+  "description": "Từ vựng Hán–Việt sáng tác cổ phong TTKM, nghĩa gợi hình; không phải từ điển khảo chứng chữ Hán.",
+  "types": {
+    "1": "Kiếm",
+    "2": "Đao",
+    "3": "Thương",
+    "4": "Côn",
+    "5": "Kích",
+    "6": "Tiên",
+    "7": "Chùy",
+    "8": "Ám Khí",
+    "9": "Huyền Cầm",
+    "10": "Xích Hoàn",
+    "11": "Đinh Thương",
+    "12": "La Bàn",
+    "13": "Chấn Cổ",
+    "14": "Đao Tiêu",
+    "15": "Hạc Cầm",
+    "16": "Huyền Chùy",
+    "17": "Cơ Chùy",
+    "18": "Song Xoa",
+    "19": "Phiến",
+    "20": "Huyền Kính",
+    "21": "Từ Hoàn",
+    "22": "Khí Tiên",
+    "23": "Thủ Giáp",
+    "24": "Trận Trượng"
+  },
+  "groups": {
+    "Kim": [
+      {
+        "term": "Kim Phong",
+        "meaning": "Mũi sắc ánh kim"
+      },
+      {
+        "term": "Huyền Kim",
+        "meaning": "Kim khí huyền sâu"
+      },
+      {
+        "term": "Bạch Kim",
+        "meaning": "Sắc kim trắng"
+      },
+      {
+        "term": "Ngân Quang",
+        "meaning": "Ánh bạc"
+      },
+      {
+        "term": "Kim Mang",
+        "meaning": "Tia sắc kim"
+      },
+      {
+        "term": "Bạch Mang",
+        "meaning": "Ánh sắc trắng"
+      },
+      {
+        "term": "Hàn Kim",
+        "meaning": "kim loại lạnh"
+      },
+      {
+        "term": "Ô Kim",
+        "meaning": "kim loại đen"
+      },
+      {
+        "term": "Xích Kim",
+        "meaning": "kim đỏ"
+      },
+      {
+        "term": "Tinh Kim",
+        "meaning": "kim loại tinh luyện"
+      },
+      {
+        "term": "Ngân Mang",
+        "meaning": "ánh bạc sắc"
+      },
+      {
+        "term": "Kim Ti",
+        "meaning": "chỉ vàng"
+      },
+      {
+        "term": "Bạch Nhận",
+        "meaning": "lưỡi trắng"
+      },
+      {
+        "term": "Kim Vũ",
+        "meaning": "lông ánh kim"
+      },
+      {
+        "term": "Kim Lân",
+        "meaning": "vảy ánh kim"
+      },
+      {
+        "term": "Ngân Nhận",
+        "meaning": "lưỡi bạc"
+      },
+      {
+        "term": "Kim Thạch",
+        "meaning": "kim thạch"
+      },
+      {
+        "term": "Kim Tuyến",
+        "meaning": "đường ánh kim"
+      }
+    ],
+    "Mộc": [
+      {
+        "term": "Thanh Linh",
+        "meaning": "Linh khí xanh"
+      },
+      {
+        "term": "Thanh Mộc",
+        "meaning": "Cây xanh"
+      },
+      {
+        "term": "Linh Mộc",
+        "meaning": "Mộc khí linh diệu"
+      },
+      {
+        "term": "Thương Mộc",
+        "meaning": "Mộc sắc xanh thẫm"
+      },
+      {
+        "term": "Thanh Diệp",
+        "meaning": "Lá xanh"
+      },
+      {
+        "term": "Bích Chi",
+        "meaning": "Cành xanh ngọc"
+      },
+      {
+        "term": "Bích Mộc",
+        "meaning": "gỗ xanh biếc"
+      },
+      {
+        "term": "Thanh Đằng",
+        "meaning": "dây leo xanh"
+      },
+      {
+        "term": "Lục Trúc",
+        "meaning": "trúc xanh"
+      },
+      {
+        "term": "Tùng Chi",
+        "meaning": "cành tùng"
+      },
+      {
+        "term": "Cổ Mộc",
+        "meaning": "cây lâu năm"
+      },
+      {
+        "term": "Linh Đằng",
+        "meaning": "dây leo linh"
+      },
+      {
+        "term": "Bích Trúc",
+        "meaning": "trúc biếc"
+      },
+      {
+        "term": "Thanh Hoa",
+        "meaning": "hoa xanh"
+      },
+      {
+        "term": "Mộc Tâm",
+        "meaning": "lõi gỗ"
+      },
+      {
+        "term": "Xuân Nha",
+        "meaning": "mầm xuân"
+      },
+      {
+        "term": "Lạc Diệp",
+        "meaning": "lá rơi"
+      },
+      {
+        "term": "Tùng Ảnh",
+        "meaning": "bóng tùng"
+      }
+    ],
+    "Thủy": [
+      {
+        "term": "Hàn Uyên",
+        "meaning": "Vực lạnh"
+      },
+      {
+        "term": "Huyền Thủy",
+        "meaning": "Thủy khí huyền sâu"
+      },
+      {
+        "term": "Bích Ba",
+        "meaning": "Sóng biếc"
+      },
+      {
+        "term": "Thanh Tuyền",
+        "meaning": "Suối trong"
+      },
+      {
+        "term": "Hàn Triều",
+        "meaning": "Triều lạnh"
+      },
+      {
+        "term": "Nguyệt Ba",
+        "meaning": "Sóng ánh trăng"
+      },
+      {
+        "term": "Lam Ba",
+        "meaning": "sóng lam"
+      },
+      {
+        "term": "Hàn Tuyền",
+        "meaning": "suối lạnh"
+      },
+      {
+        "term": "Băng Tâm",
+        "meaning": "tâm băng"
+      },
+      {
+        "term": "Bạch Lãng",
+        "meaning": "sóng trắng"
+      },
+      {
+        "term": "Huyền Uyên",
+        "meaning": "vực sâu"
+      },
+      {
+        "term": "Tĩnh Thủy",
+        "meaning": "nước lặng"
+      },
+      {
+        "term": "Hàn Vũ",
+        "meaning": "mưa lạnh"
+      },
+      {
+        "term": "Thanh Ba",
+        "meaning": "sóng trong"
+      },
+      {
+        "term": "Lưu Thủy",
+        "meaning": "nước chảy"
+      },
+      {
+        "term": "Băng Hà",
+        "meaning": "sông băng"
+      },
+      {
+        "term": "Thủy Kính",
+        "meaning": "gương nước"
+      },
+      {
+        "term": "Hàn Sương",
+        "meaning": "sương lạnh"
+      }
+    ],
+    "Hỏa": [
+      {
+        "term": "Xích Viêm",
+        "meaning": "Lửa đỏ"
+      },
+      {
+        "term": "Liệt Diễm",
+        "meaning": "Lửa mãnh liệt"
+      },
+      {
+        "term": "Đan Hỏa",
+        "meaning": "Lửa đỏ son"
+      },
+      {
+        "term": "Viêm Quang",
+        "meaning": "Ánh lửa"
+      },
+      {
+        "term": "Xích Dương",
+        "meaning": "Mặt trời đỏ"
+      },
+      {
+        "term": "Hỏa Vân",
+        "meaning": "Mây lửa"
+      },
+      {
+        "term": "Xích Hỏa",
+        "meaning": "lửa đỏ"
+      },
+      {
+        "term": "Chu Viêm",
+        "meaning": "lửa son"
+      },
+      {
+        "term": "Diễm Vũ",
+        "meaning": "mưa lửa"
+      },
+      {
+        "term": "Hỏa Luân",
+        "meaning": "vòng lửa"
+      },
+      {
+        "term": "Xích Hà",
+        "meaning": "mây đỏ"
+      },
+      {
+        "term": "Liệt Dương",
+        "meaning": "nắng dữ"
+      },
+      {
+        "term": "Viêm Tâm",
+        "meaning": "lõi lửa"
+      },
+      {
+        "term": "Đan Hà",
+        "meaning": "mây son"
+      },
+      {
+        "term": "Hỏa Liên",
+        "meaning": "sen lửa"
+      },
+      {
+        "term": "Xích Mang",
+        "meaning": "ánh đỏ"
+      },
+      {
+        "term": "Dương Viêm",
+        "meaning": "lửa dương"
+      },
+      {
+        "term": "Tinh Hỏa",
+        "meaning": "đốm lửa"
+      }
+    ],
+    "Thổ": [
+      {
+        "term": "Huyền Nham",
+        "meaning": "Đá sẫm"
+      },
+      {
+        "term": "Hoàng Thổ",
+        "meaning": "Đất vàng"
+      },
+      {
+        "term": "Sơn Nham",
+        "meaning": "Đá núi"
+      },
+      {
+        "term": "Thạch Phong",
+        "meaning": "Đỉnh đá"
+      },
+      {
+        "term": "Trầm Thạch",
+        "meaning": "Đá nặng"
+      },
+      {
+        "term": "Cương Nham",
+        "meaning": "Đá cứng"
+      },
+      {
+        "term": "Hậu Thổ",
+        "meaning": "đất dày"
+      },
+      {
+        "term": "Trấn Nhạc",
+        "meaning": "giữ núi"
+      },
+      {
+        "term": "Hoàng Nham",
+        "meaning": "đá vàng"
+      },
+      {
+        "term": "Cổ Nham",
+        "meaning": "đá cổ"
+      },
+      {
+        "term": "Thạch Tâm",
+        "meaning": "lõi đá"
+      },
+      {
+        "term": "Huyền Thạch",
+        "meaning": "đá huyền"
+      },
+      {
+        "term": "Sơn Cốt",
+        "meaning": "xương núi"
+      },
+      {
+        "term": "Địa Mạch",
+        "meaning": "mạch đất"
+      },
+      {
+        "term": "Nham Bích",
+        "meaning": "vách đá"
+      },
+      {
+        "term": "Hoàng Sa",
+        "meaning": "cát vàng"
+      },
+      {
+        "term": "Trầm Nham",
+        "meaning": "đá trầm"
+      },
+      {
+        "term": "Thạch Lân",
+        "meaning": "vảy đá"
+      }
+    ],
+    "Vô hành": [
+      {
+        "term": "Thanh Phong",
+        "meaning": "Gió trong"
+      },
+      {
+        "term": "Huyền Ảnh",
+        "meaning": "Bóng huyền"
+      },
+      {
+        "term": "Vân Ảnh",
+        "meaning": "Bóng mây"
+      },
+      {
+        "term": "Nguyệt Quang",
+        "meaning": "Ánh trăng"
+      },
+      {
+        "term": "Trường Phong",
+        "meaning": "Gió dài"
+      },
+      {
+        "term": "Tĩnh Vân",
+        "meaning": "Mây tĩnh"
+      },
+      {
+        "term": "Bạch Vân",
+        "meaning": "mây trắng"
+      },
+      {
+        "term": "Tịch Nguyệt",
+        "meaning": "trăng tĩnh"
+      },
+      {
+        "term": "Lạc Hà",
+        "meaning": "ráng chiều"
+      },
+      {
+        "term": "Tinh Mang",
+        "meaning": "ánh sao"
+      },
+      {
+        "term": "Vân Du",
+        "meaning": "mây trôi"
+      },
+      {
+        "term": "Dạ Vũ",
+        "meaning": "mưa đêm"
+      },
+      {
+        "term": "Cô Ảnh",
+        "meaning": "bóng đơn"
+      },
+      {
+        "term": "Tàn Nguyệt",
+        "meaning": "trăng khuyết"
+      },
+      {
+        "term": "Thanh Lam",
+        "meaning": "hơi núi xanh"
+      },
+      {
+        "term": "Bạch Lộ",
+        "meaning": "sương trắng"
+      },
+      {
+        "term": "Tịch Phong",
+        "meaning": "gió lặng"
+      },
+      {
+        "term": "Viễn Vân",
+        "meaning": "mây xa"
+      }
+    ],
+    "E": [
+      {
+        "term": "Thiết",
+        "meaning": "Sắt, hình tượng mộc mạc"
+      },
+      {
+        "term": "Thanh",
+        "meaning": "Trong sáng"
+      },
+      {
+        "term": "Trầm",
+        "meaning": "Trầm ổn"
+      },
+      {
+        "term": "Cổ",
+        "meaning": "Cổ kính"
+      },
+      {
+        "term": "Mộc",
+        "meaning": "gỗ"
+      },
+      {
+        "term": "Thạch",
+        "meaning": "đá"
+      },
+      {
+        "term": "Đồng",
+        "meaning": "đồng"
+      },
+      {
+        "term": "Phác",
+        "meaning": "mộc mạc"
+      },
+      {
+        "term": "Hôi",
+        "meaning": "sắc xám"
+      },
+      {
+        "term": "Hắc",
+        "meaning": "sắc đen"
+      }
+    ],
+    "D": [
+      {
+        "term": "Minh",
+        "meaning": "Sáng rõ"
+      },
+      {
+        "term": "Tĩnh",
+        "meaning": "Tĩnh lặng"
+      },
+      {
+        "term": "Lưu",
+        "meaning": "Lưu chuyển"
+      },
+      {
+        "term": "Thanh",
+        "meaning": "Trong sáng"
+      },
+      {
+        "term": "Bạch",
+        "meaning": "sắc trắng"
+      },
+      {
+        "term": "Hàn",
+        "meaning": "lạnh"
+      },
+      {
+        "term": "Tùng",
+        "meaning": "cây tùng"
+      },
+      {
+        "term": "Trúc",
+        "meaning": "cây trúc"
+      },
+      {
+        "term": "Vân",
+        "meaning": "mây"
+      },
+      {
+        "term": "Phong",
+        "meaning": "gió"
+      }
+    ],
+    "B": [
+      {
+        "term": "Huyền",
+        "meaning": "Huyền sâu"
+      },
+      {
+        "term": "Linh",
+        "meaning": "Linh diệu"
+      },
+      {
+        "term": "Cổ",
+        "meaning": "Cổ kính"
+      },
+      {
+        "term": "Nguyệt",
+        "meaning": "Trăng"
+      },
+      {
+        "term": "Tinh",
+        "meaning": "tinh luyện"
+      },
+      {
+        "term": "Ngọc",
+        "meaning": "ngọc"
+      },
+      {
+        "term": "Bích",
+        "meaning": "biếc"
+      },
+      {
+        "term": "U",
+        "meaning": "thâm sâu"
+      },
+      {
+        "term": "Minh Quang",
+        "meaning": "ánh sáng"
+      },
+      {
+        "term": "Thanh Huy",
+        "meaning": "ánh trong"
+      }
+    ],
+    "A": [
+      {
+        "term": "Thiên Vân",
+        "meaning": "Mây trời"
+      },
+      {
+        "term": "Thái Huyền",
+        "meaning": "Huyền sâu lớn"
+      },
+      {
+        "term": "Cửu Tiêu",
+        "meaning": "Chín tầng trời"
+      },
+      {
+        "term": "Tử Tiêu",
+        "meaning": "Trời tím"
+      },
+      {
+        "term": "Thái Thanh",
+        "meaning": "trời trong cao"
+      },
+      {
+        "term": "Huyền Tiêu",
+        "meaning": "tầng trời huyền"
+      },
+      {
+        "term": "Tinh Hà",
+        "meaning": "sông sao"
+      },
+      {
+        "term": "Ngọc Tiêu",
+        "meaning": "trời ngọc"
+      },
+      {
+        "term": "Cửu Hoa",
+        "meaning": "chín vẻ hoa"
+      },
+      {
+        "term": "Thiên Ảnh",
+        "meaning": "bóng trời"
+      },
+      {
+        "term": "Tử Huyền",
+        "meaning": "sắc tím huyền"
+      },
+      {
+        "term": "Vân Tiêu",
+        "meaning": "mây trời"
+      }
+    ],
+    "S": [
+      {
+        "term": "Thái Hư",
+        "meaning": "Hư không rộng lớn"
+      },
+      {
+        "term": "Càn Khôn",
+        "meaning": "Trời đất"
+      },
+      {
+        "term": "Vô Cực",
+        "meaning": "Không cùng cực"
+      },
+      {
+        "term": "Hồng Hoang",
+        "meaning": "Thời khai nguyên"
+      },
+      {
+        "term": "Cửu Thiên",
+        "meaning": "Chín tầng trời"
+      },
+      {
+        "term": "Thái Sơ",
+        "meaning": "thuở đầu"
+      },
+      {
+        "term": "Thái Cực",
+        "meaning": "cực lớn"
+      },
+      {
+        "term": "Hỗn Nguyên",
+        "meaning": "khí nguyên hòa hợp"
+      },
+      {
+        "term": "Huyền Hoàng",
+        "meaning": "trời đất huyền hoàng"
+      },
+      {
+        "term": "Vạn Tượng",
+        "meaning": "muôn hình"
+      },
+      {
+        "term": "Cửu Huyền",
+        "meaning": "chín tầng huyền"
+      },
+      {
+        "term": "Thiên Cương",
+        "meaning": "khí cương trời"
+      },
+      {
+        "term": "Nguyên Thủy",
+        "meaning": "khởi nguyên"
+      }
+    ],
+    "POWER": [
+      {
+        "term": "Trọng Kình",
+        "meaning": "Kình lực nặng"
+      },
+      {
+        "term": "Liệt Phong",
+        "meaning": "Xé gió"
+      },
+      {
+        "term": "Phá Không",
+        "meaning": "Phá không gian"
+      },
+      {
+        "term": "Phá Sơn",
+        "meaning": "phá núi"
+      },
+      {
+        "term": "Khai Nhạc",
+        "meaning": "mở núi"
+      },
+      {
+        "term": "Liệt Kình",
+        "meaning": "kình mạnh"
+      },
+      {
+        "term": "Trấn Hải",
+        "meaning": "trấn biển"
+      },
+      {
+        "term": "Toái Nham",
+        "meaning": "vỡ đá"
+      },
+      {
+        "term": "Xung Tiêu",
+        "meaning": "xông trời"
+      },
+      {
+        "term": "Phá Quân",
+        "meaning": "phá trận"
+      },
+      {
+        "term": "Băng Sơn",
+        "meaning": "đổ núi"
+      }
+    ],
+    "CRIT": [
+      {
+        "term": "Minh Mang",
+        "meaning": "Ánh sắc sáng"
+      },
+      {
+        "term": "Tật Phong",
+        "meaning": "Gió nhanh"
+      },
+      {
+        "term": "Đoạn Ảnh",
+        "meaning": "Cắt bóng"
+      },
+      {
+        "term": "Xuyên Vân",
+        "meaning": "xuyên mây"
+      },
+      {
+        "term": "Đoạt Phong",
+        "meaning": "đoạt mũi sắc"
+      },
+      {
+        "term": "Kinh Hồng",
+        "meaning": "thoáng bóng chim hồng"
+      },
+      {
+        "term": "Phá Mang",
+        "meaning": "phá ánh sắc"
+      },
+      {
+        "term": "Nhất Thiểm",
+        "meaning": "một chớp"
+      },
+      {
+        "term": "Trảm Ảnh",
+        "meaning": "chém bóng"
+      },
+      {
+        "term": "Tuyệt Phong",
+        "meaning": "mũi sắc tuyệt"
+      },
+      {
+        "term": "Điểm Tinh",
+        "meaning": "điểm sao"
+      }
+    ],
+    "GUARD": [
+      {
+        "term": "Hộ Tâm",
+        "meaning": "Bảo hộ tâm"
+      },
+      {
+        "term": "Ngự Kình",
+        "meaning": "Chống kình lực"
+      },
+      {
+        "term": "Trấn Sơn",
+        "meaning": "Trấn giữ núi"
+      },
+      {
+        "term": "Hộ Thể",
+        "meaning": "bảo hộ thân"
+      },
+      {
+        "term": "Kim Thành",
+        "meaning": "thành kiên cố"
+      },
+      {
+        "term": "Thủ Nguyên",
+        "meaning": "giữ nguyên khí"
+      },
+      {
+        "term": "Trấn Tâm",
+        "meaning": "giữ tâm"
+      },
+      {
+        "term": "Ngự Phong",
+        "meaning": "chống gió"
+      },
+      {
+        "term": "Hóa Lực",
+        "meaning": "hóa lực"
+      },
+      {
+        "term": "Bất Động",
+        "meaning": "không lay"
+      },
+      {
+        "term": "Hộ Mạch",
+        "meaning": "bảo hộ kinh mạch"
+      }
+    ],
+    "RESTORE": [
+      {
+        "term": "Quy Nguyên",
+        "meaning": "Trở về nguồn"
+      },
+      {
+        "term": "Sinh Tức",
+        "meaning": "Sinh cơ tiếp nối"
+      },
+      {
+        "term": "Tụ Linh",
+        "meaning": "Tụ linh khí"
+      },
+      {
+        "term": "Hồi Thiên",
+        "meaning": "hồi phục mạnh"
+      },
+      {
+        "term": "Dưỡng Sinh",
+        "meaning": "nuôi sinh khí"
+      },
+      {
+        "term": "Hồi Xuân",
+        "meaning": "hồi sức"
+      },
+      {
+        "term": "Tục Mạch",
+        "meaning": "nối mạch"
+      },
+      {
+        "term": "Sinh Nguyên",
+        "meaning": "sinh nguyên khí"
+      },
+      {
+        "term": "Thanh Tức",
+        "meaning": "hơi thở trong"
+      },
+      {
+        "term": "Dưỡng Nguyên",
+        "meaning": "nuôi nguyên khí"
+      },
+      {
+        "term": "Hồi Tức",
+        "meaning": "hồi hơi sức"
+      }
+    ],
+    "BLEED": [
+      {
+        "term": "Huyết Ảnh",
+        "meaning": "Bóng huyết"
+      },
+      {
+        "term": "Huyết Mang",
+        "meaning": "Ánh sắc huyết"
+      },
+      {
+        "term": "Huyết Thương",
+        "meaning": "vết thương máu"
+      },
+      {
+        "term": "Liệt Mạch",
+        "meaning": "rách mạch"
+      },
+      {
+        "term": "Huyết Kình",
+        "meaning": "kình huyết"
+      },
+      {
+        "term": "Huyết Ngân",
+        "meaning": "dấu máu"
+      },
+      {
+        "term": "Xích Ngân",
+        "meaning": "vết đỏ"
+      },
+      {
+        "term": "Đoạn Mạch",
+        "meaning": "đứt mạch"
+      }
+    ],
+    "POISON": [
+      {
+        "term": "U Độc",
+        "meaning": "Độc u tối"
+      },
+      {
+        "term": "Độc Vụ",
+        "meaning": "Sương độc"
+      },
+      {
+        "term": "Độc Mạch",
+        "meaning": "độc nhập mạch"
+      },
+      {
+        "term": "Hủ Khí",
+        "meaning": "khí mục"
+      },
+      {
+        "term": "U Chướng",
+        "meaning": "chướng khí âm u"
+      },
+      {
+        "term": "Độc Tâm",
+        "meaning": "độc nhập tâm"
+      },
+      {
+        "term": "Hắc Vụ",
+        "meaning": "sương đen"
+      },
+      {
+        "term": "Độc Ảnh",
+        "meaning": "bóng độc"
+      }
+    ],
+    "BURN": [
+      {
+        "term": "Phần Thiên",
+        "meaning": "Thiêu trời"
+      },
+      {
+        "term": "Chước Viêm",
+        "meaning": "Lửa nung đốt"
+      },
+      {
+        "term": "Liệt Hỏa",
+        "meaning": "lửa dữ"
+      },
+      {
+        "term": "Viêm Thương",
+        "meaning": "tổn thương lửa"
+      },
+      {
+        "term": "Chước Mạch",
+        "meaning": "đốt mạch"
+      },
+      {
+        "term": "Phần Viêm",
+        "meaning": "lửa thiêu"
+      },
+      {
+        "term": "Hỏa Tẫn",
+        "meaning": "tro lửa"
+      },
+      {
+        "term": "Xích Diễm",
+        "meaning": "lửa đỏ"
+      }
+    ],
+    "ROOT": [
+      {
+        "term": "Tỏa Ảnh",
+        "meaning": "Khóa bóng"
+      },
+      {
+        "term": "Trấn Bộ",
+        "meaning": "Khóa bước"
+      },
+      {
+        "term": "Định Thân",
+        "meaning": "giữ thân"
+      },
+      {
+        "term": "Tỏa Bộ",
+        "meaning": "khóa bước"
+      },
+      {
+        "term": "Trấn Túc",
+        "meaning": "giữ chân"
+      },
+      {
+        "term": "Tỏa Linh",
+        "meaning": "khóa linh khí"
+      },
+      {
+        "term": "Định Ảnh",
+        "meaning": "giữ bóng"
+      },
+      {
+        "term": "Thạch Phược",
+        "meaning": "trói bằng đá"
+      }
+    ],
+    "STUN": [
+      {
+        "term": "Chấn Tâm",
+        "meaning": "Chấn động tâm"
+      },
+      {
+        "term": "Chấn Hồn",
+        "meaning": "Chấn động hồn"
+      },
+      {
+        "term": "Chấn Thần",
+        "meaning": "chấn động thần trí"
+      },
+      {
+        "term": "Kinh Tâm",
+        "meaning": "kinh động tâm"
+      },
+      {
+        "term": "Chấn Nhạc",
+        "meaning": "chấn núi"
+      },
+      {
+        "term": "Toái Thần",
+        "meaning": "chấn vỡ thần trí"
+      },
+      {
+        "term": "Lôi Chấn",
+        "meaning": "chấn sét"
+      },
+      {
+        "term": "Hám Hồn",
+        "meaning": "lay hồn"
+      }
+    ],
+    "SEAL": [
+      {
+        "term": "Phong Mạch",
+        "meaning": "Khóa mạch"
+      },
+      {
+        "term": "Tỏa Khí",
+        "meaning": "Khóa khí"
+      },
+      {
+        "term": "Bế Mạch",
+        "meaning": "đóng mạch"
+      },
+      {
+        "term": "Cấm Khí",
+        "meaning": "cấm vận khí"
+      },
+      {
+        "term": "Tỏa Mạch",
+        "meaning": "khóa mạch"
+      },
+      {
+        "term": "Phong Linh",
+        "meaning": "phong linh khí"
+      },
+      {
+        "term": "Bế Quan",
+        "meaning": "đóng cửa"
+      },
+      {
+        "term": "Cấm Ngôn",
+        "meaning": "cấm lời"
+      }
+    ],
+    "WEAKNESS": [
+      {
+        "term": "Suy Kình",
+        "meaning": "Suy giảm kình lực"
+      },
+      {
+        "term": "Tán Kình",
+        "meaning": "Phân tán kình lực"
+      },
+      {
+        "term": "Tổn Kình",
+        "meaning": "tổn sức"
+      },
+      {
+        "term": "Suy Khí",
+        "meaning": "suy khí"
+      },
+      {
+        "term": "Tán Lực",
+        "meaning": "tan lực"
+      },
+      {
+        "term": "Hao Nguyên",
+        "meaning": "hao nguyên khí"
+      },
+      {
+        "term": "Nhược Thể",
+        "meaning": "thể yếu"
+      },
+      {
+        "term": "Tổn Mạch",
+        "meaning": "tổn mạch"
+      }
+    ],
+    "SPEED": [
+      {
+        "term": "Lưu Phong",
+        "meaning": "Gió lưu chuyển"
+      },
+      {
+        "term": "Khinh Vân",
+        "meaning": "Mây nhẹ"
+      },
+      {
+        "term": "Phi Ảnh",
+        "meaning": "bóng bay"
+      },
+      {
+        "term": "Tật Vũ",
+        "meaning": "mưa nhanh"
+      },
+      {
+        "term": "Khinh Bộ",
+        "meaning": "bước nhẹ"
+      },
+      {
+        "term": "Truy Phong",
+        "meaning": "đuổi gió"
+      },
+      {
+        "term": "Lăng Vân",
+        "meaning": "vượt mây"
+      },
+      {
+        "term": "Thiểm Ảnh",
+        "meaning": "bóng chớp"
+      },
+      {
+        "term": "Du Long",
+        "meaning": "rồng lượn"
+      },
+      {
+        "term": "Yến Hành",
+        "meaning": "chim én bay"
+      }
+    ],
+    "QI": [
+      {
+        "term": "Dẫn Khí",
+        "meaning": "Dẫn khí"
+      },
+      {
+        "term": "Tụ Nguyên",
+        "meaning": "Tụ nguyên khí"
+      },
+      {
+        "term": "Tụ Khí",
+        "meaning": "gom khí"
+      },
+      {
+        "term": "Hành Khí",
+        "meaning": "vận khí"
+      },
+      {
+        "term": "Điều Tức",
+        "meaning": "điều hơi thở"
+      },
+      {
+        "term": "Quy Khí",
+        "meaning": "khí trở về"
+      },
+      {
+        "term": "Thông Mạch",
+        "meaning": "thông kinh mạch"
+      },
+      {
+        "term": "Dưỡng Khí",
+        "meaning": "nuôi khí"
+      },
+      {
+        "term": "Ngưng Khí",
+        "meaning": "ngưng tụ khí"
+      },
+      {
+        "term": "Nạp Linh",
+        "meaning": "thu linh khí"
+      }
+    ],
+    "WEAR": [
+      {
+        "term": "Kiên Khí",
+        "meaning": "Khí bền chắc"
+      },
+      {
+        "term": "Cương Cốt",
+        "meaning": "Cốt cứng chắc"
+      },
+      {
+        "term": "Cương Thể",
+        "meaning": "thể cứng"
+      },
+      {
+        "term": "Kiên Cốt",
+        "meaning": "xương chắc"
+      },
+      {
+        "term": "Bất Hoại",
+        "meaning": "khó hủy"
+      },
+      {
+        "term": "Tinh Luyện",
+        "meaning": "luyện tinh"
+      },
+      {
+        "term": "Cố Bản",
+        "meaning": "giữ gốc"
+      }
+    ],
+    "ACCURACY": [
+      {
+        "term": "Minh Tâm",
+        "meaning": "Tâm sáng"
+      },
+      {
+        "term": "Định Ảnh",
+        "meaning": "Định bóng"
+      },
+      {
+        "term": "Minh Nhãn",
+        "meaning": "mắt sáng"
+      },
+      {
+        "term": "Tầm Ảnh",
+        "meaning": "tìm bóng"
+      },
+      {
+        "term": "Định Tâm",
+        "meaning": "giữ tâm"
+      },
+      {
+        "term": "Thấu Vi",
+        "meaning": "thấy điều nhỏ"
+      },
+      {
+        "term": "Tầm Phong",
+        "meaning": "tìm mũi sắc"
+      },
+      {
+        "term": "Chính Tâm",
+        "meaning": "tâm ngay"
+      }
+    ],
+    "LIMIT": [
+      {
+        "term": "Ngự Khí",
+        "meaning": "Điều ngự khí"
+      },
+      {
+        "term": "Trấn Khí",
+        "meaning": "Trấn giữ khí"
+      },
+      {
+        "term": "Nạp Khí",
+        "meaning": "thu khí"
+      },
+      {
+        "term": "Dung Linh",
+        "meaning": "chứa linh"
+      },
+      {
+        "term": "Trấn Mạch",
+        "meaning": "giữ mạch"
+      },
+      {
+        "term": "Điều Nguyên",
+        "meaning": "điều nguyên khí"
+      },
+      {
+        "term": "Ngự Linh",
+        "meaning": "điều khiển linh khí"
+      },
+      {
+        "term": "Thủ Khí",
+        "meaning": "giữ khí"
+      }
+    ],
+    "surname": [
+      {
+        "term": "Lý",
+        "meaning": "họ Lý"
+      },
+      {
+        "term": "Trần",
+        "meaning": "họ Trần"
+      },
+      {
+        "term": "Tô",
+        "meaning": "họ Tô"
+      },
+      {
+        "term": "Thẩm",
+        "meaning": "họ Thẩm"
+      },
+      {
+        "term": "Lục",
+        "meaning": "họ Lục"
+      },
+      {
+        "term": "Mộ Dung",
+        "meaning": "họ kép Mộ Dung"
+      },
+      {
+        "term": "Âu Dương",
+        "meaning": "họ kép Âu Dương"
+      },
+      {
+        "term": "Tiêu",
+        "meaning": "họ Tiêu"
+      },
+      {
+        "term": "Diệp",
+        "meaning": "họ Diệp"
+      },
+      {
+        "term": "Bạch",
+        "meaning": "họ Bạch"
+      },
+      {
+        "term": "Vương",
+        "meaning": "Họ dùng trong danh tính cổ phong"
+      },
+      {
+        "term": "Triệu",
+        "meaning": "Họ dùng trong danh tính cổ phong"
+      },
+      {
+        "term": "Tôn",
+        "meaning": "Họ dùng trong danh tính cổ phong"
+      },
+      {
+        "term": "Chu",
+        "meaning": "Họ dùng trong danh tính cổ phong"
+      },
+      {
+        "term": "Ngô",
+        "meaning": "Họ dùng trong danh tính cổ phong"
+      },
+      {
+        "term": "Từ",
+        "meaning": "Họ dùng trong danh tính cổ phong"
+      },
+      {
+        "term": "Hứa",
+        "meaning": "Họ dùng trong danh tính cổ phong"
+      },
+      {
+        "term": "Phương",
+        "meaning": "Họ dùng trong danh tính cổ phong"
+      },
+      {
+        "term": "Đường",
+        "meaning": "Họ dùng trong danh tính cổ phong"
+      },
+      {
+        "term": "Tần",
+        "meaning": "Họ dùng trong danh tính cổ phong"
+      },
+      {
+        "term": "Hàn",
+        "meaning": "Họ dùng trong danh tính cổ phong"
+      },
+      {
+        "term": "La",
+        "meaning": "Họ dùng trong danh tính cổ phong"
+      },
+      {
+        "term": "Tạ",
+        "meaning": "Họ dùng trong danh tính cổ phong"
+      },
+      {
+        "term": "Cố",
+        "meaning": "Họ dùng trong danh tính cổ phong"
+      },
+      {
+        "term": "Giang",
+        "meaning": "Họ dùng trong danh tính cổ phong"
+      },
+      {
+        "term": "Lâm",
+        "meaning": "Họ dùng trong danh tính cổ phong"
+      },
+      {
+        "term": "Phùng",
+        "meaning": "Họ dùng trong danh tính cổ phong"
+      },
+      {
+        "term": "Đỗ",
+        "meaning": "Họ dùng trong danh tính cổ phong"
+      },
+      {
+        "term": "Mã",
+        "meaning": "Họ dùng trong danh tính cổ phong"
+      },
+      {
+        "term": "Hà",
+        "meaning": "Họ dùng trong danh tính cổ phong"
+      },
+      {
+        "term": "Cao",
+        "meaning": "Họ dùng trong danh tính cổ phong"
+      },
+      {
+        "term": "Lương",
+        "meaning": "Họ dùng trong danh tính cổ phong"
+      },
+      {
+        "term": "Chung",
+        "meaning": "Họ dùng trong danh tính cổ phong"
+      },
+      {
+        "term": "Tống",
+        "meaning": "Họ dùng trong danh tính cổ phong"
+      },
+      {
+        "term": "Viên",
+        "meaning": "Họ dùng trong danh tính cổ phong"
+      },
+      {
+        "term": "Thượng Quan",
+        "meaning": "Họ dùng trong danh tính cổ phong"
+      },
+      {
+        "term": "Gia Cát",
+        "meaning": "Họ dùng trong danh tính cổ phong"
+      },
+      {
+        "term": "Tư Mã",
+        "meaning": "Họ dùng trong danh tính cổ phong"
+      },
+      {
+        "term": "Nam Cung",
+        "meaning": "Họ dùng trong danh tính cổ phong"
+      },
+      {
+        "term": "Độc Cô",
+        "meaning": "Họ dùng trong danh tính cổ phong"
+      },
+      {
+        "term": "Hoàng Phủ",
+        "meaning": "Họ dùng trong danh tính cổ phong"
+      },
+      {
+        "term": "Lệnh Hồ",
+        "meaning": "Họ dùng trong danh tính cổ phong"
+      },
+      {
+        "term": "Công Tôn",
+        "meaning": "Họ dùng trong danh tính cổ phong"
+      },
+      {
+        "term": "Hạ Hầu",
+        "meaning": "Họ dùng trong danh tính cổ phong"
+      },
+      {
+        "term": "Tiền",
+        "meaning": "Họ dùng trong danh tính cổ phong"
+      },
+      {
+        "term": "Trịnh",
+        "meaning": "Họ dùng trong danh tính cổ phong"
+      },
+      {
+        "term": "Vệ",
+        "meaning": "Họ dùng trong danh tính cổ phong"
+      },
+      {
+        "term": "Tưởng",
+        "meaning": "Họ dùng trong danh tính cổ phong"
+      },
+      {
+        "term": "Dương",
+        "meaning": "Họ dùng trong danh tính cổ phong"
+      },
+      {
+        "term": "Châu",
+        "meaning": "Họ dùng trong danh tính cổ phong"
+      },
+      {
+        "term": "Khổng",
+        "meaning": "Họ dùng trong danh tính cổ phong"
+      },
+      {
+        "term": "Ngụy",
+        "meaning": "Họ dùng trong danh tính cổ phong"
+      },
+      {
+        "term": "Đào",
+        "meaning": "Họ dùng trong danh tính cổ phong"
+      },
+      {
+        "term": "Khương",
+        "meaning": "Họ dùng trong danh tính cổ phong"
+      },
+      {
+        "term": "Thích",
+        "meaning": "Họ dùng trong danh tính cổ phong"
+      },
+      {
+        "term": "Tề",
+        "meaning": "Họ dùng trong danh tính cổ phong"
+      },
+      {
+        "term": "Bành",
+        "meaning": "Họ dùng trong danh tính cổ phong"
+      },
+      {
+        "term": "Vưu",
+        "meaning": "Họ dùng trong danh tính cổ phong"
+      },
+      {
+        "term": "Kim",
+        "meaning": "Họ dùng trong danh tính cổ phong"
+      },
+      {
+        "term": "Đới",
+        "meaning": "Họ dùng trong danh tính cổ phong"
+      },
+      {
+        "term": "Đàm",
+        "meaning": "Họ dùng trong danh tính cổ phong"
+      },
+      {
+        "term": "Hùng",
+        "meaning": "Họ dùng trong danh tính cổ phong"
+      },
+      {
+        "term": "Kỷ",
+        "meaning": "Họ dùng trong danh tính cổ phong"
+      },
+      {
+        "term": "Thư",
+        "meaning": "Họ dùng trong danh tính cổ phong"
+      },
+      {
+        "term": "Khuất",
+        "meaning": "Họ dùng trong danh tính cổ phong"
+      },
+      {
+        "term": "Hạng",
+        "meaning": "Họ dùng trong danh tính cổ phong"
+      },
+      {
+        "term": "Chúc",
+        "meaning": "Họ dùng trong danh tính cổ phong"
+      },
+      {
+        "term": "Đổng",
+        "meaning": "Họ dùng trong danh tính cổ phong"
+      },
+      {
+        "term": "Lê",
+        "meaning": "Họ dùng trong danh tính cổ phong"
+      },
+      {
+        "term": "Đinh",
+        "meaning": "Họ dùng trong danh tính cổ phong"
+      },
+      {
+        "term": "Hồ",
+        "meaning": "Họ dùng trong danh tính cổ phong"
+      },
+      {
+        "term": "Mạnh",
+        "meaning": "Họ dùng trong danh tính cổ phong"
+      },
+      {
+        "term": "Thạch",
+        "meaning": "Họ dùng trong danh tính cổ phong"
+      },
+      {
+        "term": "Thôi",
+        "meaning": "Họ dùng trong danh tính cổ phong"
+      },
+      {
+        "term": "Cát",
+        "meaning": "Họ dùng trong danh tính cổ phong"
+      },
+      {
+        "term": "Nghiêm",
+        "meaning": "Họ dùng trong danh tính cổ phong"
+      },
+      {
+        "term": "Lôi",
+        "meaning": "Họ dùng trong danh tính cổ phong"
+      },
+      {
+        "term": "Lưu",
+        "meaning": "Họ dùng trong danh tính cổ phong"
+      },
+      {
+        "term": "Long",
+        "meaning": "Họ dùng trong danh tính cổ phong"
+      },
+      {
+        "term": "Vạn",
+        "meaning": "Họ dùng trong danh tính cổ phong"
+      },
+      {
+        "term": "Thiệu",
+        "meaning": "Họ dùng trong danh tính cổ phong"
+      },
+      {
+        "term": "Bao",
+        "meaning": "Họ dùng trong danh tính cổ phong"
+      },
+      {
+        "term": "Sử",
+        "meaning": "Họ dùng trong danh tính cổ phong"
+      },
+      {
+        "term": "Khang",
+        "meaning": "Họ dùng trong danh tính cổ phong"
+      },
+      {
+        "term": "Nhậm",
+        "meaning": "Họ dùng trong danh tính cổ phong"
+      },
+      {
+        "term": "Quan",
+        "meaning": "Họ dùng trong danh tính cổ phong"
+      },
+      {
+        "term": "Hạ",
+        "meaning": "Họ dùng trong danh tính cổ phong"
+      },
+      {
+        "term": "Hoắc",
+        "meaning": "Họ dùng trong danh tính cổ phong"
+      },
+      {
+        "term": "An",
+        "meaning": "Họ dùng trong danh tính cổ phong"
+      },
+      {
+        "term": "Thường",
+        "meaning": "Họ dùng trong danh tính cổ phong"
+      },
+      {
+        "term": "Vu",
+        "meaning": "Họ dùng trong danh tính cổ phong"
+      },
+      {
+        "term": "Dư",
+        "meaning": "Họ dùng trong danh tính cổ phong"
+      },
+      {
+        "term": "Vũ",
+        "meaning": "Họ dùng trong danh tính cổ phong"
+      },
+      {
+        "term": "Du",
+        "meaning": "Họ dùng trong danh tính cổ phong"
+      },
+      {
+        "term": "Hầu",
+        "meaning": "Họ dùng trong danh tính cổ phong"
+      },
+      {
+        "term": "Ninh",
+        "meaning": "Họ dùng trong danh tính cổ phong"
+      },
+      {
+        "term": "Bùi",
+        "meaning": "Họ dùng trong danh tính cổ phong"
+      },
+      {
+        "term": "Tất",
+        "meaning": "Họ dùng trong danh tính cổ phong"
+      },
+      {
+        "term": "Mẫn",
+        "meaning": "Họ dùng trong danh tính cổ phong"
+      },
+      {
+        "term": "Tăng",
+        "meaning": "Họ dùng trong danh tính cổ phong"
+      },
+      {
+        "term": "Lạc",
+        "meaning": "Họ dùng trong danh tính cổ phong"
+      },
+      {
+        "term": "Thân",
+        "meaning": "Họ dùng trong danh tính cổ phong"
+      },
+      {
+        "term": "Nhạc",
+        "meaning": "Họ dùng trong danh tính cổ phong"
+      },
+      {
+        "term": "Tân",
+        "meaning": "Họ dùng trong danh tính cổ phong"
+      },
+      {
+        "term": "Lư",
+        "meaning": "Họ dùng trong danh tính cổ phong"
+      },
+      {
+        "term": "Mạc",
+        "meaning": "Họ dùng trong danh tính cổ phong"
+      },
+      {
+        "term": "Kha",
+        "meaning": "Họ dùng trong danh tính cổ phong"
+      },
+      {
+        "term": "Địch",
+        "meaning": "Họ dùng trong danh tính cổ phong"
+      },
+      {
+        "term": "Cam",
+        "meaning": "Họ dùng trong danh tính cổ phong"
+      },
+      {
+        "term": "Tiết",
+        "meaning": "Họ dùng trong danh tính cổ phong"
+      },
+      {
+        "term": "Quách",
+        "meaning": "Họ dùng trong danh tính cổ phong"
+      },
+      {
+        "term": "Bốc",
+        "meaning": "Họ dùng trong danh tính cổ phong"
+      },
+      {
+        "term": "Đậu",
+        "meaning": "Họ dùng trong danh tính cổ phong"
+      },
+      {
+        "term": "Miêu",
+        "meaning": "Họ dùng trong danh tính cổ phong"
+      },
+      {
+        "term": "Liễu",
+        "meaning": "Họ dùng trong danh tính cổ phong"
+      },
+      {
+        "term": "Bào",
+        "meaning": "Họ dùng trong danh tính cổ phong"
+      },
+      {
+        "term": "Dịch",
+        "meaning": "Họ dùng trong danh tính cổ phong"
+      },
+      {
+        "term": "Nhiếp",
+        "meaning": "Họ dùng trong danh tính cổ phong"
+      },
+      {
+        "term": "Tư Đồ",
+        "meaning": "Họ dùng trong danh tính cổ phong"
+      },
+      {
+        "term": "Tư Không",
+        "meaning": "Họ dùng trong danh tính cổ phong"
+      },
+      {
+        "term": "Tư Khấu",
+        "meaning": "Họ dùng trong danh tính cổ phong"
+      },
+      {
+        "term": "Đoan Mộc",
+        "meaning": "Họ dùng trong danh tính cổ phong"
+      },
+      {
+        "term": "Đông Phương",
+        "meaning": "Họ dùng trong danh tính cổ phong"
+      },
+      {
+        "term": "Tây Môn",
+        "meaning": "Họ dùng trong danh tính cổ phong"
+      },
+      {
+        "term": "Bắc Đường",
+        "meaning": "Họ dùng trong danh tính cổ phong"
+      },
+      {
+        "term": "Đông Quách",
+        "meaning": "Họ dùng trong danh tính cổ phong"
+      },
+      {
+        "term": "Chung Ly",
+        "meaning": "Họ dùng trong danh tính cổ phong"
+      },
+      {
+        "term": "Bách Lý",
+        "meaning": "Họ dùng trong danh tính cổ phong"
+      },
+      {
+        "term": "Văn Nhân",
+        "meaning": "Họ dùng trong danh tính cổ phong"
+      },
+      {
+        "term": "Hách Liên",
+        "meaning": "Họ dùng trong danh tính cổ phong"
+      },
+      {
+        "term": "Uất Trì",
+        "meaning": "Họ dùng trong danh tính cổ phong"
+      },
+      {
+        "term": "Trưởng Tôn",
+        "meaning": "Họ dùng trong danh tính cổ phong"
+      },
+      {
+        "term": "Hiên Viên",
+        "meaning": "Họ dùng trong danh tính cổ phong"
+      },
+      {
+        "term": "Lương Khâu",
+        "meaning": "Họ dùng trong danh tính cổ phong"
+      },
+      {
+        "term": "Công Dương",
+        "meaning": "Họ dùng trong danh tính cổ phong"
+      },
+      {
+        "term": "Công Nghi",
+        "meaning": "Họ dùng trong danh tính cổ phong"
+      },
+      {
+        "term": "Đạm Đài",
+        "meaning": "Họ dùng trong danh tính cổ phong"
+      },
+      {
+        "term": "Hoàn Nhan",
+        "meaning": "Họ dùng trong danh tính cổ phong"
+      },
+      {
+        "term": "Thác Bạt",
+        "meaning": "Họ dùng trong danh tính cổ phong"
+      },
+      {
+        "term": "Vũ Văn",
+        "meaning": "Họ dùng trong danh tính cổ phong"
+      },
+      {
+        "term": "Gia Luật",
+        "meaning": "Họ dùng trong danh tính cổ phong"
+      },
+      {
+        "term": "Mặc",
+        "meaning": "Họ dùng trong danh tính cổ phong"
+      },
+      {
+        "term": "Yến",
+        "meaning": "Họ dùng trong danh tính cổ phong"
+      },
+      {
+        "term": "Túc",
+        "meaning": "Họ dùng trong danh tính cổ phong"
+      },
+      {
+        "term": "Lận",
+        "meaning": "Họ dùng trong danh tính cổ phong"
+      },
+      {
+        "term": "Ôn",
+        "meaning": "Họ dùng trong danh tính cổ phong"
+      },
+      {
+        "term": "Kê",
+        "meaning": "Họ dùng trong danh tính cổ phong"
+      },
+      {
+        "term": "Đan",
+        "meaning": "Họ dùng trong danh tính cổ phong"
+      },
+      {
+        "term": "Tịch",
+        "meaning": "Họ dùng trong danh tính cổ phong"
+      },
+      {
+        "term": "Bình",
+        "meaning": "Họ dùng trong danh tính cổ phong"
+      },
+      {
+        "term": "Thịnh",
+        "meaning": "Họ dùng trong danh tính cổ phong"
+      },
+      {
+        "term": "Cung",
+        "meaning": "Họ dùng trong danh tính cổ phong"
+      },
+      {
+        "term": "Hình",
+        "meaning": "Họ dùng trong danh tính cổ phong"
+      },
+      {
+        "term": "Tả",
+        "meaning": "Họ dùng trong danh tính cổ phong"
+      },
+      {
+        "term": "Hữu",
+        "meaning": "Họ dùng trong danh tính cổ phong"
+      },
+      {
+        "term": "Hồng",
+        "meaning": "Họ dùng trong danh tính cổ phong"
+      },
+      {
+        "term": "Nhiễm",
+        "meaning": "Họ dùng trong danh tính cổ phong"
+      },
+      {
+        "term": "Vi",
+        "meaning": "Họ dùng trong danh tính cổ phong"
+      },
+      {
+        "term": "Y",
+        "meaning": "Họ dùng trong danh tính cổ phong"
+      },
+      {
+        "term": "Lam",
+        "meaning": "Họ dùng trong danh tính cổ phong"
+      },
+      {
+        "term": "Ngu",
+        "meaning": "Họ dùng trong danh tính cổ phong"
+      },
+      {
+        "term": "Nguyên",
+        "meaning": "Họ dùng trong danh tính cổ phong"
+      },
+      {
+        "term": "Bàng",
+        "meaning": "Họ dùng trong danh tính cổ phong"
+      },
+      {
+        "term": "Tư",
+        "meaning": "Họ dùng trong danh tính cổ phong"
+      },
+      {
+        "term": "Chân",
+        "meaning": "Họ dùng trong danh tính cổ phong"
+      },
+      {
+        "term": "Mục",
+        "meaning": "Họ dùng trong danh tính cổ phong"
+      },
+      {
+        "term": "Khâu",
+        "meaning": "Họ dùng trong danh tính cổ phong"
+      },
+      {
+        "term": "Sài",
+        "meaning": "Họ dùng trong danh tính cổ phong"
+      },
+      {
+        "term": "Đoàn",
+        "meaning": "Họ dùng trong danh tính cổ phong"
+      },
+      {
+        "term": "Phí",
+        "meaning": "Họ dùng trong danh tính cổ phong"
+      },
+      {
+        "term": "Thang",
+        "meaning": "Họ dùng trong danh tính cổ phong"
+      },
+      {
+        "term": "Lộ",
+        "meaning": "Họ dùng trong danh tính cổ phong"
+      },
+      {
+        "term": "Trác",
+        "meaning": "Họ dùng trong danh tính cổ phong"
+      },
+      {
+        "term": "Kinh",
+        "meaning": "Họ dùng trong danh tính cổ phong"
+      },
+      {
+        "term": "Việt",
+        "meaning": "Họ dùng trong danh tính cổ phong"
+      },
+      {
+        "term": "Tuyên",
+        "meaning": "Họ dùng trong danh tính cổ phong"
+      },
+      {
+        "term": "Dung",
+        "meaning": "Họ dùng trong danh tính cổ phong"
+      },
+      {
+        "term": "Bộc",
+        "meaning": "Họ dùng trong danh tính cổ phong"
+      },
+      {
+        "term": "Thủy",
+        "meaning": "Họ dùng trong danh tính cổ phong"
+      },
+      {
+        "term": "Bối",
+        "meaning": "Họ dùng trong danh tính cổ phong"
+      },
+      {
+        "term": "Lỗ",
+        "meaning": "Họ dùng trong danh tính cổ phong"
+      },
+      {
+        "term": "Chử",
+        "meaning": "Họ dùng trong danh tính cổ phong"
+      },
+      {
+        "term": "Cù",
+        "meaning": "Họ dùng trong danh tính cổ phong"
+      },
+      {
+        "term": "Kỳ",
+        "meaning": "Họ dùng trong danh tính cổ phong"
+      },
+      {
+        "term": "Lân",
+        "meaning": "Họ dùng trong danh tính cổ phong"
+      },
+      {
+        "term": "Ô",
+        "meaning": "Họ dùng trong danh tính cổ phong"
+      },
+      {
+        "term": "Đồ",
+        "meaning": "Họ dùng trong danh tính cổ phong"
+      },
+      {
+        "term": "Cảnh",
+        "meaning": "Họ dùng trong danh tính cổ phong"
+      },
+      {
+        "term": "Cận",
+        "meaning": "Họ dùng trong danh tính cổ phong"
+      },
+      {
+        "term": "Tông",
+        "meaning": "Họ dùng trong danh tính cổ phong"
+      },
+      {
+        "term": "Cổ",
+        "meaning": "Họ dùng trong danh tính cổ phong"
+      },
+      {
+        "term": "Cốc",
+        "meaning": "Họ dùng trong danh tính cổ phong"
+      },
+      {
+        "term": "Thương",
+        "meaning": "Họ dùng trong danh tính cổ phong"
+      },
+      {
+        "term": "Kiều",
+        "meaning": "Họ dùng trong danh tính cổ phong"
+      },
+      {
+        "term": "Thân Đồ",
+        "meaning": "Họ dùng trong danh tính cổ phong"
+      },
+      {
+        "term": "Bộc Dương",
+        "meaning": "Họ dùng trong danh tính cổ phong"
+      },
+      {
+        "term": "Lạc Chính",
+        "meaning": "Họ dùng trong danh tính cổ phong"
+      },
+      {
+        "term": "Hạ Lan",
+        "meaning": "Họ dùng trong danh tính cổ phong"
+      }
+    ],
+    "person": [
+      {
+        "term": "Thanh Vân",
+        "meaning": "mây xanh"
+      },
+      {
+        "term": "Minh Viễn",
+        "meaning": "sáng xa"
+      },
+      {
+        "term": "Tĩnh Uyên",
+        "meaning": "vực tĩnh"
+      },
+      {
+        "term": "Vân Khê",
+        "meaning": "khe mây"
+      },
+      {
+        "term": "Ngọc Hà",
+        "meaning": "sông ngọc"
+      },
+      {
+        "term": "Nhược Lan",
+        "meaning": "như lan"
+      },
+      {
+        "term": "Tử Yên",
+        "meaning": "khói tím"
+      },
+      {
+        "term": "Trường An",
+        "meaning": "bình an lâu dài"
+      },
+      {
+        "term": "Hạo Nhiên",
+        "meaning": "khí rộng lớn"
+      },
+      {
+        "term": "Chiêu Ninh",
+        "meaning": "sáng yên"
+      },
+      {
+        "term": "Minh Triết",
+        "meaning": "Tổ hợp đặt tên nhân vật cổ phong"
+      },
+      {
+        "term": "Tĩnh Viễn",
+        "meaning": "Tổ hợp đặt tên nhân vật cổ phong"
+      },
+      {
+        "term": "Hoài An",
+        "meaning": "Tổ hợp đặt tên nhân vật cổ phong"
+      },
+      {
+        "term": "Cảnh Hành",
+        "meaning": "Tổ hợp đặt tên nhân vật cổ phong"
+      },
+      {
+        "term": "Tu Viễn",
+        "meaning": "Tổ hợp đặt tên nhân vật cổ phong"
+      },
+      {
+        "term": "Thiếu Dương",
+        "meaning": "Tổ hợp đặt tên nhân vật cổ phong"
+      },
+      {
+        "term": "Tử Mặc",
+        "meaning": "Tổ hợp đặt tên nhân vật cổ phong"
+      },
+      {
+        "term": "Quân Hạo",
+        "meaning": "Tổ hợp đặt tên nhân vật cổ phong"
+      },
+      {
+        "term": "Vân Thâm",
+        "meaning": "Tổ hợp đặt tên nhân vật cổ phong"
+      },
+      {
+        "term": "Trường Khanh",
+        "meaning": "Tổ hợp đặt tên nhân vật cổ phong"
+      },
+      {
+        "term": "Thanh Dật",
+        "meaning": "Tổ hợp đặt tên nhân vật cổ phong"
+      },
+      {
+        "term": "Nhất Minh",
+        "meaning": "Tổ hợp đặt tên nhân vật cổ phong"
+      },
+      {
+        "term": "Tử Khiêm",
+        "meaning": "Tổ hợp đặt tên nhân vật cổ phong"
+      },
+      {
+        "term": "Minh Châu",
+        "meaning": "Tổ hợp đặt tên nhân vật cổ phong"
+      },
+      {
+        "term": "Ngọc Dao",
+        "meaning": "Tổ hợp đặt tên nhân vật cổ phong"
+      },
+      {
+        "term": "Uyển Thanh",
+        "meaning": "Tổ hợp đặt tên nhân vật cổ phong"
+      },
+      {
+        "term": "Nhược Thủy",
+        "meaning": "Tổ hợp đặt tên nhân vật cổ phong"
+      },
+      {
+        "term": "Vân Tịch",
+        "meaning": "Tổ hợp đặt tên nhân vật cổ phong"
+      },
+      {
+        "term": "Tố Tâm",
+        "meaning": "Tổ hợp đặt tên nhân vật cổ phong"
+      },
+      {
+        "term": "Thanh Liên",
+        "meaning": "Tổ hợp đặt tên nhân vật cổ phong"
+      },
+      {
+        "term": "Nguyệt Cầm",
+        "meaning": "Tổ hợp đặt tên nhân vật cổ phong"
+      },
+      {
+        "term": "Bích Hà",
+        "meaning": "Tổ hợp đặt tên nhân vật cổ phong"
+      },
+      {
+        "term": "Yên Nhiên",
+        "meaning": "Tổ hợp đặt tên nhân vật cổ phong"
+      },
+      {
+        "term": "Tĩnh Nghi",
+        "meaning": "Tổ hợp đặt tên nhân vật cổ phong"
+      },
+      {
+        "term": "Chiêu Hoa",
+        "meaning": "Tổ hợp đặt tên nhân vật cổ phong"
+      },
+      {
+        "term": "Hoài Cẩn",
+        "meaning": "Tổ hợp đặt tên nhân vật cổ phong"
+      },
+      {
+        "term": "Cẩm Thư",
+        "meaning": "Tổ hợp đặt tên nhân vật cổ phong"
+      },
+      {
+        "term": "Linh Chi",
+        "meaning": "Tổ hợp đặt tên nhân vật cổ phong"
+      },
+      {
+        "term": "Tử Ninh",
+        "meaning": "Tổ hợp đặt tên nhân vật cổ phong"
+      },
+      {
+        "term": "Thanh Du",
+        "meaning": "Tổ hợp đặt tên nhân vật cổ phong"
+      },
+      {
+        "term": "Vân Hạc",
+        "meaning": "Tổ hợp đặt tên nhân vật cổ phong"
+      },
+      {
+        "term": "Mặc Hàn",
+        "meaning": "Tổ hợp đặt tên nhân vật cổ phong"
+      },
+      {
+        "term": "Cảnh Minh",
+        "meaning": "Tổ hợp đặt tên nhân vật cổ phong"
+      },
+      {
+        "term": "Tử Hành",
+        "meaning": "Tổ hợp đặt tên nhân vật cổ phong"
+      },
+      {
+        "term": "An Nhiên",
+        "meaning": "Tổ hợp đặt tên nhân vật cổ phong"
+      },
+      {
+        "term": "Ngọc Tâm",
+        "meaning": "Tổ hợp đặt tên nhân vật cổ phong"
+      },
+      {
+        "term": "Bạch Y",
+        "meaning": "Tổ hợp đặt tên nhân vật cổ phong"
+      },
+      {
+        "term": "Tĩnh Lam",
+        "meaning": "Tổ hợp đặt tên nhân vật cổ phong"
+      },
+      {
+        "term": "Thanh Hà",
+        "meaning": "Tổ hợp đặt tên nhân vật cổ phong"
+      },
+      {
+        "term": "Minh Nguyệt",
+        "meaning": "Tổ hợp đặt tên nhân vật cổ phong"
+      }
+    ],
+    "virtue": [
+      {
+        "term": "Hạo Nhiên",
+        "meaning": "chính khí"
+      },
+      {
+        "term": "Tĩnh Tâm",
+        "meaning": "tâm tĩnh"
+      },
+      {
+        "term": "Minh Đức",
+        "meaning": "đức sáng"
+      },
+      {
+        "term": "Vô Tranh",
+        "meaning": "không tranh"
+      },
+      {
+        "term": "Thanh Tịnh",
+        "meaning": "trong sạch"
+      },
+      {
+        "term": "Thủ Tín",
+        "meaning": "giữ chữ tín"
+      },
+      {
+        "term": "Nhân Nghĩa",
+        "meaning": "Hình tượng sáng tác thuộc nhóm virtue"
+      },
+      {
+        "term": "Chính Tâm",
+        "meaning": "Hình tượng sáng tác thuộc nhóm virtue"
+      },
+      {
+        "term": "Tri Túc",
+        "meaning": "Hình tượng sáng tác thuộc nhóm virtue"
+      },
+      {
+        "term": "Từ Bi",
+        "meaning": "Hình tượng sáng tác thuộc nhóm virtue"
+      },
+      {
+        "term": "Khiêm Hòa",
+        "meaning": "Hình tượng sáng tác thuộc nhóm virtue"
+      },
+      {
+        "term": "Thủ Chính",
+        "meaning": "Hình tượng sáng tác thuộc nhóm virtue"
+      },
+      {
+        "term": "Minh Lý",
+        "meaning": "Hình tượng sáng tác thuộc nhóm virtue"
+      },
+      {
+        "term": "Thanh Liêm",
+        "meaning": "Hình tượng sáng tác thuộc nhóm virtue"
+      },
+      {
+        "term": "Tĩnh Tu",
+        "meaning": "Hình tượng sáng tác thuộc nhóm virtue"
+      },
+      {
+        "term": "Vô Cầu",
+        "meaning": "Hình tượng sáng tác thuộc nhóm virtue"
+      },
+      {
+        "term": "Thành Tín",
+        "meaning": "Hình tượng sáng tác thuộc nhóm virtue"
+      },
+      {
+        "term": "An Tâm",
+        "meaning": "Hình tượng sáng tác thuộc nhóm virtue"
+      },
+      {
+        "term": "Trọng Nghĩa",
+        "meaning": "Hình tượng sáng tác thuộc nhóm virtue"
+      },
+      {
+        "term": "Thủ Nhất",
+        "meaning": "Hình tượng sáng tác thuộc nhóm virtue"
+      },
+      {
+        "term": "Tu Đức",
+        "meaning": "Hình tượng sáng tác thuộc nhóm virtue"
+      },
+      {
+        "term": "Tự Tỉnh",
+        "meaning": "Hình tượng sáng tác thuộc nhóm virtue"
+      }
+    ],
+    "landscape": [
+      {
+        "term": "Vân Sơn",
+        "meaning": "núi mây"
+      },
+      {
+        "term": "Lạc Thủy",
+        "meaning": "dòng nước Lạc"
+      },
+      {
+        "term": "Thanh Khê",
+        "meaning": "khe trong"
+      },
+      {
+        "term": "Bạch Lộ",
+        "meaning": "sương trắng"
+      },
+      {
+        "term": "Cửu Phong",
+        "meaning": "chín đỉnh"
+      },
+      {
+        "term": "Nguyệt Hồ",
+        "meaning": "hồ trăng"
+      },
+      {
+        "term": "Tùng Lĩnh",
+        "meaning": "đồi tùng"
+      },
+      {
+        "term": "Yên Hà",
+        "meaning": "khói ráng"
+      },
+      {
+        "term": "Bạch Sơn",
+        "meaning": "Hình tượng sáng tác thuộc nhóm landscape"
+      },
+      {
+        "term": "Hàn Giang",
+        "meaning": "Hình tượng sáng tác thuộc nhóm landscape"
+      },
+      {
+        "term": "Thanh Giang",
+        "meaning": "Hình tượng sáng tác thuộc nhóm landscape"
+      },
+      {
+        "term": "Vân Lĩnh",
+        "meaning": "Hình tượng sáng tác thuộc nhóm landscape"
+      },
+      {
+        "term": "Tuyết Lĩnh",
+        "meaning": "Hình tượng sáng tác thuộc nhóm landscape"
+      },
+      {
+        "term": "Tử Sơn",
+        "meaning": "Hình tượng sáng tác thuộc nhóm landscape"
+      },
+      {
+        "term": "Trúc Khê",
+        "meaning": "Hình tượng sáng tác thuộc nhóm landscape"
+      },
+      {
+        "term": "Tùng Khê",
+        "meaning": "Hình tượng sáng tác thuộc nhóm landscape"
+      },
+      {
+        "term": "Ngọc Tuyền",
+        "meaning": "Hình tượng sáng tác thuộc nhóm landscape"
+      },
+      {
+        "term": "Huyền Cốc",
+        "meaning": "Hình tượng sáng tác thuộc nhóm landscape"
+      },
+      {
+        "term": "Cổ Độ",
+        "meaning": "Hình tượng sáng tác thuộc nhóm landscape"
+      },
+      {
+        "term": "Lạc Hà",
+        "meaning": "Hình tượng sáng tác thuộc nhóm landscape"
+      },
+      {
+        "term": "Bích Hồ",
+        "meaning": "Hình tượng sáng tác thuộc nhóm landscape"
+      },
+      {
+        "term": "Thanh Hồ",
+        "meaning": "Hình tượng sáng tác thuộc nhóm landscape"
+      },
+      {
+        "term": "Hàn Đàm",
+        "meaning": "Hình tượng sáng tác thuộc nhóm landscape"
+      },
+      {
+        "term": "Yên Sơn",
+        "meaning": "Hình tượng sáng tác thuộc nhóm landscape"
+      },
+      {
+        "term": "Vân Mộng",
+        "meaning": "Hình tượng sáng tác thuộc nhóm landscape"
+      },
+      {
+        "term": "Thạch Môn",
+        "meaning": "Hình tượng sáng tác thuộc nhóm landscape"
+      },
+      {
+        "term": "Long Uyên",
+        "meaning": "Hình tượng sáng tác thuộc nhóm landscape"
+      },
+      {
+        "term": "Phượng Lĩnh",
+        "meaning": "Hình tượng sáng tác thuộc nhóm landscape"
+      },
+      {
+        "term": "Cửu Khúc",
+        "meaning": "Hình tượng sáng tác thuộc nhóm landscape"
+      },
+      {
+        "term": "Tịch Lâm",
+        "meaning": "Hình tượng sáng tác thuộc nhóm landscape"
+      },
+      {
+        "term": "Thanh Lâm",
+        "meaning": "Hình tượng sáng tác thuộc nhóm landscape"
+      },
+      {
+        "term": "Bạch Sa",
+        "meaning": "Hình tượng sáng tác thuộc nhóm landscape"
+      }
+    ],
+    "movement": [
+      {
+        "term": "Lưu Phong",
+        "meaning": "gió lưu chuyển"
+      },
+      {
+        "term": "Truy Ảnh",
+        "meaning": "đuổi bóng"
+      },
+      {
+        "term": "Phi Vân",
+        "meaning": "mây bay"
+      },
+      {
+        "term": "Hồi Long",
+        "meaning": "rồng quay"
+      },
+      {
+        "term": "Phá Vân",
+        "meaning": "xuyên mây"
+      },
+      {
+        "term": "Toái Nguyệt",
+        "meaning": "vỡ trăng"
+      },
+      {
+        "term": "Lăng Ba",
+        "meaning": "Hình tượng sáng tác thuộc nhóm movement"
+      },
+      {
+        "term": "Đạp Vân",
+        "meaning": "Hình tượng sáng tác thuộc nhóm movement"
+      },
+      {
+        "term": "Phi Yến",
+        "meaning": "Hình tượng sáng tác thuộc nhóm movement"
+      },
+      {
+        "term": "Hồi Phong",
+        "meaning": "Hình tượng sáng tác thuộc nhóm movement"
+      },
+      {
+        "term": "Xuyên Lâm",
+        "meaning": "Hình tượng sáng tác thuộc nhóm movement"
+      },
+      {
+        "term": "Truy Nguyệt",
+        "meaning": "Hình tượng sáng tác thuộc nhóm movement"
+      },
+      {
+        "term": "Tật Ảnh",
+        "meaning": "Hình tượng sáng tác thuộc nhóm movement"
+      },
+      {
+        "term": "Du Vân",
+        "meaning": "Hình tượng sáng tác thuộc nhóm movement"
+      },
+      {
+        "term": "Toàn Phong",
+        "meaning": "Hình tượng sáng tác thuộc nhóm movement"
+      },
+      {
+        "term": "Lạc Nhạn",
+        "meaning": "Hình tượng sáng tác thuộc nhóm movement"
+      },
+      {
+        "term": "Hành Vân",
+        "meaning": "Hình tượng sáng tác thuộc nhóm movement"
+      },
+      {
+        "term": "Túng Hạc",
+        "meaning": "Hình tượng sáng tác thuộc nhóm movement"
+      },
+      {
+        "term": "Bộ Nguyệt",
+        "meaning": "Hình tượng sáng tác thuộc nhóm movement"
+      },
+      {
+        "term": "Phi Hồng",
+        "meaning": "Hình tượng sáng tác thuộc nhóm movement"
+      },
+      {
+        "term": "Đạp Tuyết",
+        "meaning": "Hình tượng sáng tác thuộc nhóm movement"
+      },
+      {
+        "term": "Lược Ảnh",
+        "meaning": "Hình tượng sáng tác thuộc nhóm movement"
+      }
+    ],
+    "mystic": [
+      {
+        "term": "Huyền Linh",
+        "meaning": "linh khí huyền sâu"
+      },
+      {
+        "term": "Thái Hư",
+        "meaning": "khoảng không lớn"
+      },
+      {
+        "term": "Tử Hà",
+        "meaning": "ráng tím"
+      },
+      {
+        "term": "Lưỡng Nghi",
+        "meaning": "hai nghi"
+      },
+      {
+        "term": "Thanh Hư",
+        "meaning": "trong rỗng"
+      },
+      {
+        "term": "Cửu U",
+        "meaning": "chín tầng sâu"
+      },
+      {
+        "term": "Hỗn Nguyên",
+        "meaning": "Hình tượng sáng tác thuộc nhóm mystic"
+      },
+      {
+        "term": "Thái Cực",
+        "meaning": "Hình tượng sáng tác thuộc nhóm mystic"
+      },
+      {
+        "term": "Bát Quái",
+        "meaning": "Hình tượng sáng tác thuộc nhóm mystic"
+      },
+      {
+        "term": "Ngũ Hành",
+        "meaning": "Hình tượng sáng tác thuộc nhóm mystic"
+      },
+      {
+        "term": "Tam Tài",
+        "meaning": "Hình tượng sáng tác thuộc nhóm mystic"
+      },
+      {
+        "term": "Thiên Cơ",
+        "meaning": "Hình tượng sáng tác thuộc nhóm mystic"
+      },
+      {
+        "term": "Huyền Cơ",
+        "meaning": "Hình tượng sáng tác thuộc nhóm mystic"
+      },
+      {
+        "term": "Vô Tướng",
+        "meaning": "Hình tượng sáng tác thuộc nhóm mystic"
+      },
+      {
+        "term": "Hư Không",
+        "meaning": "Hình tượng sáng tác thuộc nhóm mystic"
+      },
+      {
+        "term": "Tứ Tượng",
+        "meaning": "Hình tượng sáng tác thuộc nhóm mystic"
+      },
+      {
+        "term": "Thất Tinh",
+        "meaning": "Hình tượng sáng tác thuộc nhóm mystic"
+      },
+      {
+        "term": "Cửu Cung",
+        "meaning": "Hình tượng sáng tác thuộc nhóm mystic"
+      },
+      {
+        "term": "Âm Dương",
+        "meaning": "Hình tượng sáng tác thuộc nhóm mystic"
+      },
+      {
+        "term": "Thái Nhất",
+        "meaning": "Hình tượng sáng tác thuộc nhóm mystic"
+      },
+      {
+        "term": "Nguyên Linh",
+        "meaning": "Hình tượng sáng tác thuộc nhóm mystic"
+      },
+      {
+        "term": "Tàng Huyền",
+        "meaning": "Hình tượng sáng tác thuộc nhóm mystic"
+      }
+    ],
+    "creature": [
+      {
+        "term": "Linh Hạc",
+        "meaning": "hạc linh"
+      },
+      {
+        "term": "Huyền Hồ",
+        "meaning": "cáo huyền"
+      },
+      {
+        "term": "Thanh Long",
+        "meaning": "rồng xanh"
+      },
+      {
+        "term": "Bạch Hổ",
+        "meaning": "hổ trắng"
+      },
+      {
+        "term": "Ngọc Lân",
+        "meaning": "kỳ lân ngọc"
+      },
+      {
+        "term": "Xích Loan",
+        "meaning": "loan đỏ"
+      },
+      {
+        "term": "Vân Hạc",
+        "meaning": "Hình tượng sáng tác thuộc nhóm creature"
+      },
+      {
+        "term": "Tuyết Hồ",
+        "meaning": "Hình tượng sáng tác thuộc nhóm creature"
+      },
+      {
+        "term": "Kim Lân",
+        "meaning": "Hình tượng sáng tác thuộc nhóm creature"
+      },
+      {
+        "term": "Hắc Giao",
+        "meaning": "Hình tượng sáng tác thuộc nhóm creature"
+      },
+      {
+        "term": "Bạch Lộc",
+        "meaning": "Hình tượng sáng tác thuộc nhóm creature"
+      },
+      {
+        "term": "Thanh Loan",
+        "meaning": "Hình tượng sáng tác thuộc nhóm creature"
+      },
+      {
+        "term": "Huyền Quy",
+        "meaning": "Hình tượng sáng tác thuộc nhóm creature"
+      },
+      {
+        "term": "Xích Hổ",
+        "meaning": "Hình tượng sáng tác thuộc nhóm creature"
+      },
+      {
+        "term": "Ngân Lang",
+        "meaning": "Hình tượng sáng tác thuộc nhóm creature"
+      },
+      {
+        "term": "Bích Xà",
+        "meaning": "Hình tượng sáng tác thuộc nhóm creature"
+      },
+      {
+        "term": "Linh Viên",
+        "meaning": "Hình tượng sáng tác thuộc nhóm creature"
+      },
+      {
+        "term": "Tử Điêu",
+        "meaning": "Hình tượng sáng tác thuộc nhóm creature"
+      },
+      {
+        "term": "Thanh Ưng",
+        "meaning": "Hình tượng sáng tác thuộc nhóm creature"
+      },
+      {
+        "term": "Ngọc Thố",
+        "meaning": "Hình tượng sáng tác thuộc nhóm creature"
+      },
+      {
+        "term": "Hàn Ly",
+        "meaning": "Hình tượng sáng tác thuộc nhóm creature"
+      },
+      {
+        "term": "Kim Sí",
+        "meaning": "Hình tượng sáng tác thuộc nhóm creature"
+      }
+    ],
+    "material": [
+      {
+        "term": "Huyền Thiết",
+        "meaning": "sắt huyền"
+      },
+      {
+        "term": "Bạch Ngọc",
+        "meaning": "ngọc trắng"
+      },
+      {
+        "term": "Thanh Đồng",
+        "meaning": "đồng xanh"
+      },
+      {
+        "term": "Tử Kim",
+        "meaning": "kim tím"
+      },
+      {
+        "term": "Linh Thạch",
+        "meaning": "đá linh"
+      },
+      {
+        "term": "Mặc Ngọc",
+        "meaning": "ngọc đen"
+      },
+      {
+        "term": "Ô Thiết",
+        "meaning": "Hình tượng sáng tác thuộc nhóm material"
+      },
+      {
+        "term": "Tinh Thiết",
+        "meaning": "Hình tượng sáng tác thuộc nhóm material"
+      },
+      {
+        "term": "Hàn Thiết",
+        "meaning": "Hình tượng sáng tác thuộc nhóm material"
+      },
+      {
+        "term": "Xích Đồng",
+        "meaning": "Hình tượng sáng tác thuộc nhóm material"
+      },
+      {
+        "term": "Huyền Đồng",
+        "meaning": "Hình tượng sáng tác thuộc nhóm material"
+      },
+      {
+        "term": "Ngân Tinh",
+        "meaning": "Hình tượng sáng tác thuộc nhóm material"
+      },
+      {
+        "term": "Kim Tinh",
+        "meaning": "Hình tượng sáng tác thuộc nhóm material"
+      },
+      {
+        "term": "Thanh Ngọc",
+        "meaning": "Hình tượng sáng tác thuộc nhóm material"
+      },
+      {
+        "term": "Bích Ngọc",
+        "meaning": "Hình tượng sáng tác thuộc nhóm material"
+      },
+      {
+        "term": "Hàn Ngọc",
+        "meaning": "Hình tượng sáng tác thuộc nhóm material"
+      },
+      {
+        "term": "Hắc Thạch",
+        "meaning": "Hình tượng sáng tác thuộc nhóm material"
+      },
+      {
+        "term": "Hoàng Ngọc",
+        "meaning": "Hình tượng sáng tác thuộc nhóm material"
+      },
+      {
+        "term": "Cổ Mộc",
+        "meaning": "Hình tượng sáng tác thuộc nhóm material"
+      },
+      {
+        "term": "Linh Trúc",
+        "meaning": "Hình tượng sáng tác thuộc nhóm material"
+      },
+      {
+        "term": "Tùng Mộc",
+        "meaning": "Hình tượng sáng tác thuộc nhóm material"
+      },
+      {
+        "term": "Tử Đàn",
+        "meaning": "Hình tượng sáng tác thuộc nhóm material"
+      },
+      {
+        "term": "Huyền Sa",
+        "meaning": "Hình tượng sáng tác thuộc nhóm material"
+      },
+      {
+        "term": "Vân Thạch",
+        "meaning": "Hình tượng sáng tác thuộc nhóm material"
+      },
+      {
+        "term": "Huyết Ngọc",
+        "meaning": "Hình tượng sáng tác thuộc nhóm material"
+      },
+      {
+        "term": "Tinh Thạch",
+        "meaning": "Hình tượng sáng tác thuộc nhóm material"
+      }
+    ],
+    "celestial": [
+      {
+        "term": "Nhật Luân",
+        "meaning": "Hình tượng sáng tác thuộc nhóm celestial"
+      },
+      {
+        "term": "Nguyệt Luân",
+        "meaning": "Hình tượng sáng tác thuộc nhóm celestial"
+      },
+      {
+        "term": "Bắc Đẩu",
+        "meaning": "Hình tượng sáng tác thuộc nhóm celestial"
+      },
+      {
+        "term": "Nam Đẩu",
+        "meaning": "Hình tượng sáng tác thuộc nhóm celestial"
+      },
+      {
+        "term": "Thiên Lang",
+        "meaning": "Hình tượng sáng tác thuộc nhóm celestial"
+      },
+      {
+        "term": "Tinh Tú",
+        "meaning": "Hình tượng sáng tác thuộc nhóm celestial"
+      },
+      {
+        "term": "Tử Vi",
+        "meaning": "Hình tượng sáng tác thuộc nhóm celestial"
+      },
+      {
+        "term": "Thiên Hà",
+        "meaning": "Hình tượng sáng tác thuộc nhóm celestial"
+      },
+      {
+        "term": "Bạch Nhật",
+        "meaning": "Hình tượng sáng tác thuộc nhóm celestial"
+      },
+      {
+        "term": "Hàn Nguyệt",
+        "meaning": "Hình tượng sáng tác thuộc nhóm celestial"
+      },
+      {
+        "term": "Tàn Tinh",
+        "meaning": "Hình tượng sáng tác thuộc nhóm celestial"
+      },
+      {
+        "term": "Tinh Vũ",
+        "meaning": "Hình tượng sáng tác thuộc nhóm celestial"
+      },
+      {
+        "term": "Ngân Hà",
+        "meaning": "Hình tượng sáng tác thuộc nhóm celestial"
+      },
+      {
+        "term": "Thiên Quang",
+        "meaning": "Hình tượng sáng tác thuộc nhóm celestial"
+      }
+    ],
+    "waterway": [
+      {
+        "term": "Lạc Thủy",
+        "meaning": "Hình tượng sáng tác thuộc nhóm waterway"
+      },
+      {
+        "term": "Thanh Hà",
+        "meaning": "Hình tượng sáng tác thuộc nhóm waterway"
+      },
+      {
+        "term": "Bạch Giang",
+        "meaning": "Hình tượng sáng tác thuộc nhóm waterway"
+      },
+      {
+        "term": "Hàn Giang",
+        "meaning": "Hình tượng sáng tác thuộc nhóm waterway"
+      },
+      {
+        "term": "Tùng Giang",
+        "meaning": "Hình tượng sáng tác thuộc nhóm waterway"
+      },
+      {
+        "term": "Cửu Khúc",
+        "meaning": "Hình tượng sáng tác thuộc nhóm waterway"
+      },
+      {
+        "term": "Ngọc Hà",
+        "meaning": "Hình tượng sáng tác thuộc nhóm waterway"
+      },
+      {
+        "term": "Bích Thủy",
+        "meaning": "Hình tượng sáng tác thuộc nhóm waterway"
+      },
+      {
+        "term": "Long Độ",
+        "meaning": "Hình tượng sáng tác thuộc nhóm waterway"
+      },
+      {
+        "term": "Vân Độ",
+        "meaning": "Hình tượng sáng tác thuộc nhóm waterway"
+      },
+      {
+        "term": "Liễu Đê",
+        "meaning": "Hình tượng sáng tác thuộc nhóm waterway"
+      },
+      {
+        "term": "Thanh Tân",
+        "meaning": "Hình tượng sáng tác thuộc nhóm waterway"
+      }
+    ],
+    "trade": [
+      {
+        "term": "Vạn Thương",
+        "meaning": "Hình tượng sáng tác thuộc nhóm trade"
+      },
+      {
+        "term": "Hưng Long",
+        "meaning": "Hình tượng sáng tác thuộc nhóm trade"
+      },
+      {
+        "term": "Tụ Bảo",
+        "meaning": "Hình tượng sáng tác thuộc nhóm trade"
+      },
+      {
+        "term": "Quảng Ích",
+        "meaning": "Hình tượng sáng tác thuộc nhóm trade"
+      },
+      {
+        "term": "Thông Tế",
+        "meaning": "Hình tượng sáng tác thuộc nhóm trade"
+      },
+      {
+        "term": "Hòa Thịnh",
+        "meaning": "Hình tượng sáng tác thuộc nhóm trade"
+      },
+      {
+        "term": "Tín Nghĩa",
+        "meaning": "Hình tượng sáng tác thuộc nhóm trade"
+      },
+      {
+        "term": "Vạn Phúc",
+        "meaning": "Hình tượng sáng tác thuộc nhóm trade"
+      },
+      {
+        "term": "Kim Ngọc",
+        "meaning": "Hình tượng sáng tác thuộc nhóm trade"
+      },
+      {
+        "term": "Phúc Lộc",
+        "meaning": "Hình tượng sáng tác thuộc nhóm trade"
+      },
+      {
+        "term": "Thịnh An",
+        "meaning": "Hình tượng sáng tác thuộc nhóm trade"
+      },
+      {
+        "term": "Hợp Nghĩa",
+        "meaning": "Hình tượng sáng tác thuộc nhóm trade"
+      }
+    ],
+    "frontier": [
+      {
+        "term": "Trấn Bắc",
+        "meaning": "Hình tượng sáng tác thuộc nhóm frontier"
+      },
+      {
+        "term": "An Tây",
+        "meaning": "Hình tượng sáng tác thuộc nhóm frontier"
+      },
+      {
+        "term": "Định Nam",
+        "meaning": "Hình tượng sáng tác thuộc nhóm frontier"
+      },
+      {
+        "term": "Bình Đông",
+        "meaning": "Hình tượng sáng tác thuộc nhóm frontier"
+      },
+      {
+        "term": "Thiết Quan",
+        "meaning": "Hình tượng sáng tác thuộc nhóm frontier"
+      },
+      {
+        "term": "Hàn Quan",
+        "meaning": "Hình tượng sáng tác thuộc nhóm frontier"
+      },
+      {
+        "term": "Vân Quan",
+        "meaning": "Hình tượng sáng tác thuộc nhóm frontier"
+      },
+      {
+        "term": "Trấn Viễn",
+        "meaning": "Hình tượng sáng tác thuộc nhóm frontier"
+      },
+      {
+        "term": "Định Viễn",
+        "meaning": "Hình tượng sáng tác thuộc nhóm frontier"
+      },
+      {
+        "term": "Bạch Thành",
+        "meaning": "Hình tượng sáng tác thuộc nhóm frontier"
+      },
+      {
+        "term": "Cổ Lũy",
+        "meaning": "Hình tượng sáng tác thuộc nhóm frontier"
+      },
+      {
+        "term": "Phong Hỏa",
+        "meaning": "Hình tượng sáng tác thuộc nhóm frontier"
+      }
+    ],
+    "craft": [
+      {
+        "term": "Luyện Khí",
+        "meaning": "Hình tượng sáng tác thuộc nhóm craft"
+      },
+      {
+        "term": "Chú Binh",
+        "meaning": "Hình tượng sáng tác thuộc nhóm craft"
+      },
+      {
+        "term": "Tinh Luyện",
+        "meaning": "Hình tượng sáng tác thuộc nhóm craft"
+      },
+      {
+        "term": "Dung Linh",
+        "meaning": "Hình tượng sáng tác thuộc nhóm craft"
+      },
+      {
+        "term": "Huyền Hóa",
+        "meaning": "Hình tượng sáng tác thuộc nhóm craft"
+      },
+      {
+        "term": "Tạo Hóa",
+        "meaning": "Hình tượng sáng tác thuộc nhóm craft"
+      },
+      {
+        "term": "Ngự Khí",
+        "meaning": "Hình tượng sáng tác thuộc nhóm craft"
+      },
+      {
+        "term": "Định Khí",
+        "meaning": "Hình tượng sáng tác thuộc nhóm craft"
+      },
+      {
+        "term": "Khắc Ấn",
+        "meaning": "Hình tượng sáng tác thuộc nhóm craft"
+      },
+      {
+        "term": "Tàng Khí",
+        "meaning": "Hình tượng sáng tác thuộc nhóm craft"
+      },
+      {
+        "term": "Luyện Đan",
+        "meaning": "Hình tượng sáng tác thuộc nhóm craft"
+      },
+      {
+        "term": "Chế Phù",
+        "meaning": "Hình tượng sáng tác thuộc nhóm craft"
+      }
+    ],
+    "medicine": [
+      {
+        "term": "Thanh Độc",
+        "meaning": "Hình tượng sáng tác thuộc nhóm medicine"
+      },
+      {
+        "term": "Dưỡng Tâm",
+        "meaning": "Hình tượng sáng tác thuộc nhóm medicine"
+      },
+      {
+        "term": "Tục Cốt",
+        "meaning": "Hình tượng sáng tác thuộc nhóm medicine"
+      },
+      {
+        "term": "Hồi Sinh",
+        "meaning": "Hình tượng sáng tác thuộc nhóm medicine"
+      },
+      {
+        "term": "An Thần",
+        "meaning": "Hình tượng sáng tác thuộc nhóm medicine"
+      },
+      {
+        "term": "Dưỡng Mạch",
+        "meaning": "Hình tượng sáng tác thuộc nhóm medicine"
+      },
+      {
+        "term": "Hóa Ứ",
+        "meaning": "Hình tượng sáng tác thuộc nhóm medicine"
+      },
+      {
+        "term": "Thanh Nhiệt",
+        "meaning": "Hình tượng sáng tác thuộc nhóm medicine"
+      },
+      {
+        "term": "Bổ Khí",
+        "meaning": "Hình tượng sáng tác thuộc nhóm medicine"
+      },
+      {
+        "term": "Tịnh Huyết",
+        "meaning": "Hình tượng sáng tác thuộc nhóm medicine"
+      },
+      {
+        "term": "Tĩnh Thần",
+        "meaning": "Hình tượng sáng tác thuộc nhóm medicine"
+      },
+      {
+        "term": "Quy Tức",
+        "meaning": "Hình tượng sáng tác thuộc nhóm medicine"
+      }
+    ],
+    "shadow": [
+      {
+        "term": "U Ảnh",
+        "meaning": "Hình tượng sáng tác thuộc nhóm shadow"
+      },
+      {
+        "term": "Hắc Vân",
+        "meaning": "Hình tượng sáng tác thuộc nhóm shadow"
+      },
+      {
+        "term": "Dạ Hành",
+        "meaning": "Hình tượng sáng tác thuộc nhóm shadow"
+      },
+      {
+        "term": "Tịch Ảnh",
+        "meaning": "Hình tượng sáng tác thuộc nhóm shadow"
+      },
+      {
+        "term": "Ẩn Phong",
+        "meaning": "Hình tượng sáng tác thuộc nhóm shadow"
+      },
+      {
+        "term": "Vô Thanh",
+        "meaning": "Hình tượng sáng tác thuộc nhóm shadow"
+      },
+      {
+        "term": "U Minh",
+        "meaning": "Hình tượng sáng tác thuộc nhóm shadow"
+      },
+      {
+        "term": "Mặc Vũ",
+        "meaning": "Hình tượng sáng tác thuộc nhóm shadow"
+      },
+      {
+        "term": "Ám Vân",
+        "meaning": "Hình tượng sáng tác thuộc nhóm shadow"
+      },
+      {
+        "term": "Tàng Ảnh",
+        "meaning": "Hình tượng sáng tác thuộc nhóm shadow"
+      },
+      {
+        "term": "Dạ Nguyệt",
+        "meaning": "Hình tượng sáng tác thuộc nhóm shadow"
+      },
+      {
+        "term": "Hắc Liên",
+        "meaning": "Hình tượng sáng tác thuộc nhóm shadow"
+      }
+    ],
+    "light": [
+      {
+        "term": "Minh Quang",
+        "meaning": "Hình tượng sáng tác thuộc nhóm light"
+      },
+      {
+        "term": "Thanh Huy",
+        "meaning": "Hình tượng sáng tác thuộc nhóm light"
+      },
+      {
+        "term": "Bạch Quang",
+        "meaning": "Hình tượng sáng tác thuộc nhóm light"
+      },
+      {
+        "term": "Kim Huy",
+        "meaning": "Hình tượng sáng tác thuộc nhóm light"
+      },
+      {
+        "term": "Chiêu Dương",
+        "meaning": "Hình tượng sáng tác thuộc nhóm light"
+      },
+      {
+        "term": "Minh Hà",
+        "meaning": "Hình tượng sáng tác thuộc nhóm light"
+      },
+      {
+        "term": "Tịnh Quang",
+        "meaning": "Hình tượng sáng tác thuộc nhóm light"
+      },
+      {
+        "term": "Ngọc Huy",
+        "meaning": "Hình tượng sáng tác thuộc nhóm light"
+      },
+      {
+        "term": "Tinh Huy",
+        "meaning": "Hình tượng sáng tác thuộc nhóm light"
+      },
+      {
+        "term": "Hiểu Quang",
+        "meaning": "Hình tượng sáng tác thuộc nhóm light"
+      },
+      {
+        "term": "Dương Quang",
+        "meaning": "Hình tượng sáng tác thuộc nhóm light"
+      },
+      {
+        "term": "Minh Tinh",
+        "meaning": "Hình tượng sáng tác thuộc nhóm light"
+      }
+    ],
+    "music": [
+      {
+        "term": "Thanh Âm",
+        "meaning": "Hình tượng sáng tác thuộc nhóm music"
+      },
+      {
+        "term": "Huyền Âm",
+        "meaning": "Hình tượng sáng tác thuộc nhóm music"
+      },
+      {
+        "term": "Ngọc Âm",
+        "meaning": "Hình tượng sáng tác thuộc nhóm music"
+      },
+      {
+        "term": "Tùng Âm",
+        "meaning": "Hình tượng sáng tác thuộc nhóm music"
+      },
+      {
+        "term": "Long Ngâm",
+        "meaning": "Hình tượng sáng tác thuộc nhóm music"
+      },
+      {
+        "term": "Phượng Minh",
+        "meaning": "Hình tượng sáng tác thuộc nhóm music"
+      },
+      {
+        "term": "Hạc Minh",
+        "meaning": "Hình tượng sáng tác thuộc nhóm music"
+      },
+      {
+        "term": "Tịch Âm",
+        "meaning": "Hình tượng sáng tác thuộc nhóm music"
+      },
+      {
+        "term": "Thiên Âm",
+        "meaning": "Hình tượng sáng tác thuộc nhóm music"
+      },
+      {
+        "term": "Vân Âm",
+        "meaning": "Hình tượng sáng tác thuộc nhóm music"
+      },
+      {
+        "term": "Lưu Âm",
+        "meaning": "Hình tượng sáng tác thuộc nhóm music"
+      },
+      {
+        "term": "Thanh Vận",
+        "meaning": "Hình tượng sáng tác thuộc nhóm music"
+      }
+    ],
+    "formation": [
+      {
+        "term": "Tụ Linh",
+        "meaning": "Hình tượng sáng tác thuộc nhóm formation"
+      },
+      {
+        "term": "Tỏa Linh",
+        "meaning": "Hình tượng sáng tác thuộc nhóm formation"
+      },
+      {
+        "term": "Hộ Sơn",
+        "meaning": "Hình tượng sáng tác thuộc nhóm formation"
+      },
+      {
+        "term": "Trấn Mạch",
+        "meaning": "Hình tượng sáng tác thuộc nhóm formation"
+      },
+      {
+        "term": "Phân Quang",
+        "meaning": "Hình tượng sáng tác thuộc nhóm formation"
+      },
+      {
+        "term": "Tàng Hình",
+        "meaning": "Hình tượng sáng tác thuộc nhóm formation"
+      },
+      {
+        "term": "Hóa Khí",
+        "meaning": "Hình tượng sáng tác thuộc nhóm formation"
+      },
+      {
+        "term": "Định Vị",
+        "meaning": "Hình tượng sáng tác thuộc nhóm formation"
+      },
+      {
+        "term": "Dẫn Lôi",
+        "meaning": "Hình tượng sáng tác thuộc nhóm formation"
+      },
+      {
+        "term": "Hộ Thành",
+        "meaning": "Hình tượng sáng tác thuộc nhóm formation"
+      },
+      {
+        "term": "Tỏa Nguyên",
+        "meaning": "Hình tượng sáng tác thuộc nhóm formation"
+      },
+      {
+        "term": "Huyễn Ảnh",
+        "meaning": "Hình tượng sáng tác thuộc nhóm formation"
+      }
+    ],
+    "recovery": [
+      {
+        "term": "Hoàn Nguyên",
+        "meaning": "Hình tượng sáng tác thuộc nhóm recovery"
+      },
+      {
+        "term": "Quy Chân",
+        "meaning": "Hình tượng sáng tác thuộc nhóm recovery"
+      },
+      {
+        "term": "Tịnh Tâm",
+        "meaning": "Hình tượng sáng tác thuộc nhóm recovery"
+      },
+      {
+        "term": "Hóa Chướng",
+        "meaning": "Hình tượng sáng tác thuộc nhóm recovery"
+      },
+      {
+        "term": "Điều Hòa",
+        "meaning": "Hình tượng sáng tác thuộc nhóm recovery"
+      },
+      {
+        "term": "Tự Tỉnh",
+        "meaning": "Hình tượng sáng tác thuộc nhóm recovery"
+      },
+      {
+        "term": "An Thần",
+        "meaning": "Hình tượng sáng tác thuộc nhóm recovery"
+      },
+      {
+        "term": "Bình Khí",
+        "meaning": "Hình tượng sáng tác thuộc nhóm recovery"
+      },
+      {
+        "term": "Hồi Nguyên",
+        "meaning": "Hình tượng sáng tác thuộc nhóm recovery"
+      },
+      {
+        "term": "Thủ Nhất",
+        "meaning": "Hình tượng sáng tác thuộc nhóm recovery"
+      },
+      {
+        "term": "Tĩnh Mạch",
+        "meaning": "Hình tượng sáng tác thuộc nhóm recovery"
+      },
+      {
+        "term": "Phục Nguyên",
+        "meaning": "Hình tượng sáng tác thuộc nhóm recovery"
+      }
+    ],
+    "weather": [
+      {
+        "term": "Phong Vũ",
+        "meaning": "Hình tượng sáng tác thuộc nhóm weather"
+      },
+      {
+        "term": "Lôi Vân",
+        "meaning": "Hình tượng sáng tác thuộc nhóm weather"
+      },
+      {
+        "term": "Thanh Phong",
+        "meaning": "Hình tượng sáng tác thuộc nhóm weather"
+      },
+      {
+        "term": "Hàn Vũ",
+        "meaning": "Hình tượng sáng tác thuộc nhóm weather"
+      },
+      {
+        "term": "Phi Tuyết",
+        "meaning": "Hình tượng sáng tác thuộc nhóm weather"
+      },
+      {
+        "term": "Bạch Sương",
+        "meaning": "Hình tượng sáng tác thuộc nhóm weather"
+      },
+      {
+        "term": "Vân Hải",
+        "meaning": "Hình tượng sáng tác thuộc nhóm weather"
+      },
+      {
+        "term": "Mộ Vũ",
+        "meaning": "Hình tượng sáng tác thuộc nhóm weather"
+      },
+      {
+        "term": "Triều Lộ",
+        "meaning": "Hình tượng sáng tác thuộc nhóm weather"
+      },
+      {
+        "term": "Thu Phong",
+        "meaning": "Hình tượng sáng tác thuộc nhóm weather"
+      },
+      {
+        "term": "Xuân Vũ",
+        "meaning": "Hình tượng sáng tác thuộc nhóm weather"
+      },
+      {
+        "term": "Tuyết Vũ",
+        "meaning": "Hình tượng sáng tác thuộc nhóm weather"
+      }
+    ],
+    "architecture": [
+      {
+        "term": "Thanh Các",
+        "meaning": "Hình tượng sáng tác thuộc nhóm architecture"
+      },
+      {
+        "term": "Ngọc Đài",
+        "meaning": "Hình tượng sáng tác thuộc nhóm architecture"
+      },
+      {
+        "term": "Vân Đình",
+        "meaning": "Hình tượng sáng tác thuộc nhóm architecture"
+      },
+      {
+        "term": "Tử Điện",
+        "meaning": "Hình tượng sáng tác thuộc nhóm architecture"
+      },
+      {
+        "term": "Huyền Đường",
+        "meaning": "Hình tượng sáng tác thuộc nhóm architecture"
+      },
+      {
+        "term": "Cổ Tháp",
+        "meaning": "Hình tượng sáng tác thuộc nhóm architecture"
+      },
+      {
+        "term": "Thanh Lâu",
+        "meaning": "Hình tượng sáng tác thuộc nhóm architecture"
+      },
+      {
+        "term": "Thạch Kiều",
+        "meaning": "Hình tượng sáng tác thuộc nhóm architecture"
+      },
+      {
+        "term": "Nguyệt Đài",
+        "meaning": "Hình tượng sáng tác thuộc nhóm architecture"
+      },
+      {
+        "term": "Bạch Đình",
+        "meaning": "Hình tượng sáng tác thuộc nhóm architecture"
+      },
+      {
+        "term": "Tùng Viện",
+        "meaning": "Hình tượng sáng tác thuộc nhóm architecture"
+      },
+      {
+        "term": "Linh Đài",
+        "meaning": "Hình tượng sáng tác thuộc nhóm architecture"
+      }
+    ],
+    "emotion": [
+      {
+        "term": "Tĩnh Tâm",
+        "meaning": "Hình tượng sáng tác thuộc nhóm emotion"
+      },
+      {
+        "term": "Hoài Niệm",
+        "meaning": "Hình tượng sáng tác thuộc nhóm emotion"
+      },
+      {
+        "term": "Vô Ưu",
+        "meaning": "Hình tượng sáng tác thuộc nhóm emotion"
+      },
+      {
+        "term": "An Nhiên",
+        "meaning": "Hình tượng sáng tác thuộc nhóm emotion"
+      },
+      {
+        "term": "Tịch Mịch",
+        "meaning": "Hình tượng sáng tác thuộc nhóm emotion"
+      },
+      {
+        "term": "Minh Tâm",
+        "meaning": "Hình tượng sáng tác thuộc nhóm emotion"
+      },
+      {
+        "term": "Thủ Tín",
+        "meaning": "Hình tượng sáng tác thuộc nhóm emotion"
+      },
+      {
+        "term": "Định Tâm",
+        "meaning": "Hình tượng sáng tác thuộc nhóm emotion"
+      },
+      {
+        "term": "Vô Tranh",
+        "meaning": "Hình tượng sáng tác thuộc nhóm emotion"
+      },
+      {
+        "term": "Từ Tâm",
+        "meaning": "Hình tượng sáng tác thuộc nhóm emotion"
+      },
+      {
+        "term": "Thanh Tâm",
+        "meaning": "Hình tượng sáng tác thuộc nhóm emotion"
+      },
+      {
+        "term": "Kiên Tâm",
+        "meaning": "Hình tượng sáng tác thuộc nhóm emotion"
+      }
+    ],
+    "asset_armor": [
+      {
+        "id": "ASSET_ARMOR_1",
+        "term": "Huyền Giáp",
+        "meaning": "giáp huyền sắc",
+        "group": "asset_armor"
+      },
+      {
+        "id": "ASSET_ARMOR_2",
+        "term": "Thanh Lân",
+        "meaning": "vảy xanh",
+        "group": "asset_armor"
+      },
+      {
+        "id": "ASSET_ARMOR_3",
+        "term": "Vân Văn",
+        "meaning": "hoa văn mây",
+        "group": "asset_armor"
+      },
+      {
+        "id": "ASSET_ARMOR_4",
+        "term": "Kim Lân",
+        "meaning": "vảy vàng",
+        "group": "asset_armor"
+      },
+      {
+        "id": "ASSET_ARMOR_5",
+        "term": "Thiết Vũ",
+        "meaning": "lông sắt",
+        "group": "asset_armor"
+      },
+      {
+        "id": "ASSET_ARMOR_6",
+        "term": "Bạch Vũ",
+        "meaning": "lông trắng",
+        "group": "asset_armor"
+      },
+      {
+        "id": "ASSET_ARMOR_7",
+        "term": "Ngự Phong",
+        "meaning": "chắn gió",
+        "group": "asset_armor"
+      },
+      {
+        "id": "ASSET_ARMOR_8",
+        "term": "Hộ Thể",
+        "meaning": "bảo hộ thân thể",
+        "group": "asset_armor"
+      },
+      {
+        "id": "ASSET_ARMOR_9",
+        "term": "Hàn Quang",
+        "meaning": "ánh lạnh",
+        "group": "asset_armor"
+      },
+      {
+        "id": "ASSET_ARMOR_10",
+        "term": "Cương Lân",
+        "meaning": "vảy cứng",
+        "group": "asset_armor"
+      }
+    ],
+    "asset_accessory": [
+      {
+        "id": "ASSET_ACCESSORY_1",
+        "term": "Lưu Ly",
+        "meaning": "lưu ly",
+        "group": "asset_accessory"
+      },
+      {
+        "id": "ASSET_ACCESSORY_2",
+        "term": "Bích Ngọc",
+        "meaning": "ngọc biếc",
+        "group": "asset_accessory"
+      },
+      {
+        "id": "ASSET_ACCESSORY_3",
+        "term": "Tử Ngọc",
+        "meaning": "ngọc tím",
+        "group": "asset_accessory"
+      },
+      {
+        "id": "ASSET_ACCESSORY_4",
+        "term": "Minh Châu",
+        "meaning": "hạt sáng",
+        "group": "asset_accessory"
+      },
+      {
+        "id": "ASSET_ACCESSORY_5",
+        "term": "Vân Ngọc",
+        "meaning": "ngọc vân",
+        "group": "asset_accessory"
+      },
+      {
+        "id": "ASSET_ACCESSORY_6",
+        "term": "Tịnh Tâm",
+        "meaning": "tâm tĩnh",
+        "group": "asset_accessory"
+      },
+      {
+        "id": "ASSET_ACCESSORY_7",
+        "term": "An Thần",
+        "meaning": "an thần",
+        "group": "asset_accessory"
+      },
+      {
+        "id": "ASSET_ACCESSORY_8",
+        "term": "Thanh Huy",
+        "meaning": "ánh trong",
+        "group": "asset_accessory"
+      },
+      {
+        "id": "ASSET_ACCESSORY_9",
+        "term": "Nguyệt Hoa",
+        "meaning": "ánh trăng",
+        "group": "asset_accessory"
+      },
+      {
+        "id": "ASSET_ACCESSORY_10",
+        "term": "Tụ Linh",
+        "meaning": "tập trung linh khí",
+        "group": "asset_accessory"
+      }
+    ],
+    "asset_consumable": [
+      {
+        "id": "ASSET_CONSUMABLE_1",
+        "term": "Dưỡng Sinh",
+        "meaning": "dưỡng sinh",
+        "group": "asset_consumable"
+      },
+      {
+        "id": "ASSET_CONSUMABLE_2",
+        "term": "Hồi Tức",
+        "meaning": "hồi hơi sức",
+        "group": "asset_consumable"
+      },
+      {
+        "id": "ASSET_CONSUMABLE_3",
+        "term": "Bổ Nguyên",
+        "meaning": "bồi bổ nguyên khí",
+        "group": "asset_consumable"
+      },
+      {
+        "id": "ASSET_CONSUMABLE_4",
+        "term": "Tục Mạch",
+        "meaning": "nối mạch",
+        "group": "asset_consumable"
+      },
+      {
+        "id": "ASSET_CONSUMABLE_5",
+        "term": "Thanh Tâm",
+        "meaning": "thanh tâm",
+        "group": "asset_consumable"
+      },
+      {
+        "id": "ASSET_CONSUMABLE_6",
+        "term": "Tịnh Khí",
+        "meaning": "khí trong",
+        "group": "asset_consumable"
+      },
+      {
+        "id": "ASSET_CONSUMABLE_7",
+        "term": "Sinh Tức",
+        "meaning": "sinh khí",
+        "group": "asset_consumable"
+      },
+      {
+        "id": "ASSET_CONSUMABLE_8",
+        "term": "Hồi Nguyên",
+        "meaning": "hồi nguyên khí",
+        "group": "asset_consumable"
+      },
+      {
+        "id": "ASSET_CONSUMABLE_9",
+        "term": "Ngưng Thần",
+        "meaning": "định thần",
+        "group": "asset_consumable"
+      },
+      {
+        "id": "ASSET_CONSUMABLE_10",
+        "term": "Thanh Lộ",
+        "meaning": "sương trong",
+        "group": "asset_consumable"
+      },
+      {
+        "id": "ASSET_CONSUMABLE_11",
+        "term": "Bổ Khí",
+        "meaning": "bồi khí",
+        "group": "asset_consumable"
+      },
+      {
+        "id": "ASSET_CONSUMABLE_12",
+        "term": "Dưỡng Mạch",
+        "meaning": "dưỡng mạch",
+        "group": "asset_consumable"
+      }
+    ],
+    "asset_material": [
+      {
+        "id": "ASSET_MATERIAL_1",
+        "term": "Huyền Thiết",
+        "meaning": "sắt huyền",
+        "group": "asset_material"
+      },
+      {
+        "id": "ASSET_MATERIAL_2",
+        "term": "Xích Đồng",
+        "meaning": "đồng đỏ",
+        "group": "asset_material"
+      },
+      {
+        "id": "ASSET_MATERIAL_3",
+        "term": "Bạch Thạch",
+        "meaning": "đá trắng",
+        "group": "asset_material"
+      },
+      {
+        "id": "ASSET_MATERIAL_4",
+        "term": "Ô Kim",
+        "meaning": "kim loại đen",
+        "group": "asset_material"
+      },
+      {
+        "id": "ASSET_MATERIAL_5",
+        "term": "Tinh Sa",
+        "meaning": "cát tinh",
+        "group": "asset_material"
+      },
+      {
+        "id": "ASSET_MATERIAL_6",
+        "term": "Linh Mộc",
+        "meaning": "gỗ linh",
+        "group": "asset_material"
+      },
+      {
+        "id": "ASSET_MATERIAL_7",
+        "term": "Thanh Ti",
+        "meaning": "tơ xanh",
+        "group": "asset_material"
+      },
+      {
+        "id": "ASSET_MATERIAL_8",
+        "term": "Hàn Ngọc",
+        "meaning": "ngọc lạnh",
+        "group": "asset_material"
+      },
+      {
+        "id": "ASSET_MATERIAL_9",
+        "term": "Vân Mẫu",
+        "meaning": "khoáng vân mẫu",
+        "group": "asset_material"
+      },
+      {
+        "id": "ASSET_MATERIAL_10",
+        "term": "Long Cốt",
+        "meaning": "xương rồng",
+        "group": "asset_material"
+      },
+      {
+        "id": "ASSET_MATERIAL_11",
+        "term": "Linh Chi",
+        "meaning": "nấm linh chi",
+        "group": "asset_material"
+      },
+      {
+        "id": "ASSET_MATERIAL_12",
+        "term": "Huyền Tinh",
+        "meaning": "tinh thể huyền",
+        "group": "asset_material"
+      }
+    ],
+    "asset_tool": [
+      {
+        "id": "ASSET_TOOL_1",
+        "term": "Chú Binh",
+        "meaning": "đúc binh",
+        "group": "asset_tool"
+      },
+      {
+        "id": "ASSET_TOOL_2",
+        "term": "Tinh Luyện",
+        "meaning": "luyện tinh",
+        "group": "asset_tool"
+      },
+      {
+        "id": "ASSET_TOOL_3",
+        "term": "Khắc Ấn",
+        "meaning": "khắc ấn",
+        "group": "asset_tool"
+      },
+      {
+        "id": "ASSET_TOOL_4",
+        "term": "Dẫn Khí",
+        "meaning": "dẫn khí",
+        "group": "asset_tool"
+      },
+      {
+        "id": "ASSET_TOOL_5",
+        "term": "Định Hướng",
+        "meaning": "định phương hướng",
+        "group": "asset_tool"
+      },
+      {
+        "id": "ASSET_TOOL_6",
+        "term": "Chiếu Minh",
+        "meaning": "chiếu sáng",
+        "group": "asset_tool"
+      },
+      {
+        "id": "ASSET_TOOL_7",
+        "term": "Tàng Vật",
+        "meaning": "cất vật",
+        "group": "asset_tool"
+      },
+      {
+        "id": "ASSET_TOOL_8",
+        "term": "Luyện Dược",
+        "meaning": "luyện thuốc",
+        "group": "asset_tool"
+      },
+      {
+        "id": "ASSET_TOOL_9",
+        "term": "Hỏa Tinh",
+        "meaning": "tinh hỏa",
+        "group": "asset_tool"
+      },
+      {
+        "id": "ASSET_TOOL_10",
+        "term": "Thanh Đồng",
+        "meaning": "đồng xanh",
+        "group": "asset_tool"
+      }
+    ],
+    "asset_furniture": [
+      {
+        "id": "ASSET_FURNITURE_1",
+        "term": "Tùng Mộc",
+        "meaning": "gỗ tùng",
+        "group": "asset_furniture"
+      },
+      {
+        "id": "ASSET_FURNITURE_2",
+        "term": "Trúc Văn",
+        "meaning": "vân trúc",
+        "group": "asset_furniture"
+      },
+      {
+        "id": "ASSET_FURNITURE_3",
+        "term": "Vân Văn",
+        "meaning": "hoa văn mây",
+        "group": "asset_furniture"
+      },
+      {
+        "id": "ASSET_FURNITURE_4",
+        "term": "Thanh Đàn",
+        "meaning": "gỗ đàn",
+        "group": "asset_furniture"
+      },
+      {
+        "id": "ASSET_FURNITURE_5",
+        "term": "Bạch Ngọc",
+        "meaning": "ngọc trắng",
+        "group": "asset_furniture"
+      },
+      {
+        "id": "ASSET_FURNITURE_6",
+        "term": "Huyền Mộc",
+        "meaning": "gỗ huyền",
+        "group": "asset_furniture"
+      },
+      {
+        "id": "ASSET_FURNITURE_7",
+        "term": "Tịch Vân",
+        "meaning": "mây tĩnh",
+        "group": "asset_furniture"
+      },
+      {
+        "id": "ASSET_FURNITURE_8",
+        "term": "Cổ Phong",
+        "meaning": "phong cách cổ",
+        "group": "asset_furniture"
+      },
+      {
+        "id": "ASSET_FURNITURE_9",
+        "term": "Liên Hoa",
+        "meaning": "hoa sen",
+        "group": "asset_furniture"
+      },
+      {
+        "id": "ASSET_FURNITURE_10",
+        "term": "Thủy Văn",
+        "meaning": "vân nước",
+        "group": "asset_furniture"
+      }
+    ],
+    "asset_talisman": [
+      {
+        "id": "ASSET_TALISMAN_1",
+        "term": "Hộ Mạch",
+        "meaning": "bảo hộ mạch",
+        "group": "asset_talisman"
+      },
+      {
+        "id": "ASSET_TALISMAN_2",
+        "term": "Trấn Linh",
+        "meaning": "trấn linh",
+        "group": "asset_talisman"
+      },
+      {
+        "id": "ASSET_TALISMAN_3",
+        "term": "Tỏa Ảnh",
+        "meaning": "khóa bóng",
+        "group": "asset_talisman"
+      },
+      {
+        "id": "ASSET_TALISMAN_4",
+        "term": "Tịnh Tâm",
+        "meaning": "tâm tĩnh",
+        "group": "asset_talisman"
+      },
+      {
+        "id": "ASSET_TALISMAN_5",
+        "term": "Dẫn Lôi",
+        "meaning": "dẫn sấm",
+        "group": "asset_talisman"
+      },
+      {
+        "id": "ASSET_TALISMAN_6",
+        "term": "Hóa Chướng",
+        "meaning": "hóa chướng",
+        "group": "asset_talisman"
+      },
+      {
+        "id": "ASSET_TALISMAN_7",
+        "term": "Hộ Sơn",
+        "meaning": "bảo hộ núi",
+        "group": "asset_talisman"
+      },
+      {
+        "id": "ASSET_TALISMAN_8",
+        "term": "Tụ Khí",
+        "meaning": "tập khí",
+        "group": "asset_talisman"
+      },
+      {
+        "id": "ASSET_TALISMAN_9",
+        "term": "Phong Mạch",
+        "meaning": "khóa mạch",
+        "group": "asset_talisman"
+      },
+      {
+        "id": "ASSET_TALISMAN_10",
+        "term": "An Hồn",
+        "meaning": "an hồn",
+        "group": "asset_talisman"
+      }
+    ],
+    "asset_document": [
+      {
+        "id": "ASSET_DOCUMENT_1",
+        "term": "Bí Lục",
+        "meaning": "sách ghi bí truyền",
+        "group": "asset_document"
+      },
+      {
+        "id": "ASSET_DOCUMENT_2",
+        "term": "Cổ Văn",
+        "meaning": "văn cổ",
+        "group": "asset_document"
+      },
+      {
+        "id": "ASSET_DOCUMENT_3",
+        "term": "Võ Kinh",
+        "meaning": "kinh võ",
+        "group": "asset_document"
+      },
+      {
+        "id": "ASSET_DOCUMENT_4",
+        "term": "Dược Điển",
+        "meaning": "điển thuốc",
+        "group": "asset_document"
+      },
+      {
+        "id": "ASSET_DOCUMENT_5",
+        "term": "Địa Dư",
+        "meaning": "địa lý",
+        "group": "asset_document"
+      },
+      {
+        "id": "ASSET_DOCUMENT_6",
+        "term": "Thiên Cơ",
+        "meaning": "cơ trời",
+        "group": "asset_document"
+      },
+      {
+        "id": "ASSET_DOCUMENT_7",
+        "term": "Tông Phả",
+        "meaning": "phả tộc",
+        "group": "asset_document"
+      },
+      {
+        "id": "ASSET_DOCUMENT_8",
+        "term": "Khí Phổ",
+        "meaning": "phổ binh khí",
+        "group": "asset_document"
+      },
+      {
+        "id": "ASSET_DOCUMENT_9",
+        "term": "Mật Lục",
+        "meaning": "ghi chép mật",
+        "group": "asset_document"
+      },
+      {
+        "id": "ASSET_DOCUMENT_10",
+        "term": "Hành Lữ",
+        "meaning": "đi đường",
+        "group": "asset_document"
+      }
+    ],
+    "asset_quest": [
+      {
+        "id": "ASSET_QUEST_1",
+        "term": "Truyền Thừa",
+        "meaning": "truyền thừa",
+        "group": "asset_quest"
+      },
+      {
+        "id": "ASSET_QUEST_2",
+        "term": "Cố Nhân",
+        "meaning": "người xưa",
+        "group": "asset_quest"
+      },
+      {
+        "id": "ASSET_QUEST_3",
+        "term": "Tông Môn",
+        "meaning": "tông môn",
+        "group": "asset_quest"
+      },
+      {
+        "id": "ASSET_QUEST_4",
+        "term": "Cổ Thành",
+        "meaning": "thành cổ",
+        "group": "asset_quest"
+      },
+      {
+        "id": "ASSET_QUEST_5",
+        "term": "Di Mạch",
+        "meaning": "mạch còn lại",
+        "group": "asset_quest"
+      },
+      {
+        "id": "ASSET_QUEST_6",
+        "term": "Huyền Cơ",
+        "meaning": "cơ huyền",
+        "group": "asset_quest"
+      },
+      {
+        "id": "ASSET_QUEST_7",
+        "term": "Tín Nghĩa",
+        "meaning": "tín nghĩa",
+        "group": "asset_quest"
+      },
+      {
+        "id": "ASSET_QUEST_8",
+        "term": "Thệ Ước",
+        "meaning": "lời thề",
+        "group": "asset_quest"
+      },
+      {
+        "id": "ASSET_QUEST_9",
+        "term": "Hồi Ức",
+        "meaning": "hồi ức",
+        "group": "asset_quest"
+      },
+      {
+        "id": "ASSET_QUEST_10",
+        "term": "Tàng Tích",
+        "meaning": "dấu tích",
+        "group": "asset_quest"
+      }
+    ],
+    "asset_trade": [
+      {
+        "id": "ASSET_TRADE_1",
+        "term": "Tụ Bảo",
+        "meaning": "tập của quý",
+        "group": "asset_trade"
+      },
+      {
+        "id": "ASSET_TRADE_2",
+        "term": "Kim Sa",
+        "meaning": "cát vàng",
+        "group": "asset_trade"
+      },
+      {
+        "id": "ASSET_TRADE_3",
+        "term": "Ngân Hoa",
+        "meaning": "hoa bạc",
+        "group": "asset_trade"
+      },
+      {
+        "id": "ASSET_TRADE_4",
+        "term": "Vân Cẩm",
+        "meaning": "gấm mây",
+        "group": "asset_trade"
+      },
+      {
+        "id": "ASSET_TRADE_5",
+        "term": "Lưu Hương",
+        "meaning": "hương lưu",
+        "group": "asset_trade"
+      },
+      {
+        "id": "ASSET_TRADE_6",
+        "term": "Bích Ngọc",
+        "meaning": "ngọc biếc",
+        "group": "asset_trade"
+      },
+      {
+        "id": "ASSET_TRADE_7",
+        "term": "Minh Châu",
+        "meaning": "châu sáng",
+        "group": "asset_trade"
+      },
+      {
+        "id": "ASSET_TRADE_8",
+        "term": "Tử Cẩm",
+        "meaning": "gấm tím",
+        "group": "asset_trade"
+      },
+      {
+        "id": "ASSET_TRADE_9",
+        "term": "Thương Lộ",
+        "meaning": "đường buôn",
+        "group": "asset_trade"
+      },
+      {
+        "id": "ASSET_TRADE_10",
+        "term": "Hải Châu",
+        "meaning": "châu biển",
+        "group": "asset_trade"
+      }
+    ]
+  },
+  "effectGroups": {
+    "STAT_HP": "RESTORE",
+    "STAT_MP": "QI",
+    "STAT_STAMINA": "RESTORE",
+    "STAT_ATK": "POWER",
+    "STAT_CRIT": "CRIT",
+    "STAT_AVOID": "SPEED",
+    "STAT_BLOCK": "GUARD",
+    "SKILL_POWER": "POWER",
+    "SKILL_ACCURACY": "ACCURACY",
+    "SKILL_CRITICAL": "CRIT",
+    "SKILL_MP_COST": "QI",
+    "SKILL_SP_COST": "RESTORE",
+    "AMPLIFY_DAMAGE": "POWER",
+    "REDUCE_DAMAGE": "GUARD",
+    "RESTORE_HP": "RESTORE",
+    "RESTORE_MP": "QI",
+    "RESTORE_SP": "RESTORE",
+    "BLEED": "BLEED",
+    "POISON": "POISON",
+    "BURN": "BURN",
+    "ROOT": "ROOT",
+    "STUN": "STUN",
+    "QI_SEAL": "SEAL",
+    "SILENCE": "SEAL",
+    "WEAKNESS": "WEAKNESS",
+    "WEAR": "WEAR",
+    "QI": "QI",
+    "LIMIT": "LIMIT",
+    "ACC": "ACCURACY",
+    "CRIT": "CRIT",
+    "POWER": "POWER",
+    "SPEED": "SPEED",
+    "FLOW": "POWER",
+    "GUARD": "GUARD",
+    "SP": "RESTORE",
+    "MP": "QI",
+    "WARD": "GUARD",
+    "CHARGE": "POWER",
+    "HP": "RESTORE",
+    "ELEMENT": "QI",
+    "RESIST": "GUARD",
+    "REFINE": "QI",
+    "USAGE": "QI",
+    "STATUS.BLEED": "BLEED",
+    "STATUS.POISON": "POISON",
+    "STATUS.BURN": "BURN",
+    "STATUS.ROOT": "ROOT",
+    "STATUS.STUN": "STUN",
+    "STATUS.QI_SEAL": "SEAL",
+    "STATUS.SILENCE": "SEAL",
+    "STATUS.WEAKNESS": "WEAKNESS"
+  },
+  "domains": {
+    "WEAPON": {
+      "label": "Binh khí"
+    },
+    "CHARACTER": {
+      "label": "Nhân vật",
+      "subtypes": [
+        "Danh tính",
+        "Đạo hiệu",
+        "Danh xưng"
+      ]
+    },
+    "SKILL": {
+      "label": "Chiêu thức",
+      "subtypes": [
+        "Kiếm Thức",
+        "Đao Pháp",
+        "Thương Pháp",
+        "Chưởng",
+        "Quyền",
+        "Chỉ",
+        "Thân Pháp"
+      ]
+    },
+    "EFFECT": {
+      "label": "Hiệu dụng",
+      "subtypes": [
+        "",
+        "Ấn",
+        "Kình",
+        "Khí",
+        "Chú"
+      ]
+    },
+    "CULTIVATION": {
+      "label": "Công pháp",
+      "subtypes": [
+        "Quyết",
+        "Kinh",
+        "Công",
+        "Tâm Pháp"
+      ]
+    },
+    "PLACE": {
+      "label": "Địa danh",
+      "subtypes": [
+        "Trấn",
+        "Thành",
+        "Thôn",
+        "Sơn",
+        "Cốc",
+        "Hồ",
+        "Quan",
+        "Động"
+      ]
+    },
+    "SECT": {
+      "label": "Môn phái",
+      "subtypes": [
+        "Tông",
+        "Môn",
+        "Phái",
+        "Cung",
+        "Các"
+      ]
+    },
+    "FORMATION": {
+      "label": "Trận pháp",
+      "subtypes": [
+        "Trận",
+        "Trận Đồ"
+      ]
+    },
+    "TALISMAN": {
+      "label": "Bùa chú",
+      "subtypes": [
+        "Phù",
+        "Chú",
+        "Ấn"
+      ]
+    },
+    "ITEM": {
+      "label": "Vật phẩm",
+      "subtypes": [
+        "Đan",
+        "Ngọc",
+        "Thạch",
+        "Lệnh",
+        "Châu",
+        "Giáp",
+        "Bào",
+        "Khôi",
+        "Hộ Uyển",
+        "Ngoa",
+        "Y",
+        "Hộ Kiên",
+        "Ngọc Bội",
+        "Giới Chỉ",
+        "Thủ Trạc",
+        "Hương Nang",
+        "Đai",
+        "Trâm",
+        "Hộ Phù",
+        "Hoàn",
+        "Tán",
+        "Dược",
+        "Tửu",
+        "Trà",
+        "Cao",
+        "Khoáng",
+        "Mộc",
+        "Ti",
+        "Bì",
+        "Cốt",
+        "Tinh",
+        "Thảo",
+        "Lô",
+        "Chùy Rèn",
+        "Châm",
+        "Bàn",
+        "Đăng",
+        "Hồ",
+        "La Bàn",
+        "Hộp",
+        "Án",
+        "Kỷ",
+        "Sàng",
+        "Bình Phong",
+        "Quỹ",
+        "Giá",
+        "Đôn",
+        "Bình",
+        "Phù",
+        "Chú",
+        "Ấn",
+        "Quyển",
+        "Sách",
+        "Đồ",
+        "Thư",
+        "Tín Vật",
+        "Di Vật",
+        "Lệnh Bài",
+        "Gấm",
+        "Hương",
+        "Bảo Hạp"
+      ]
+    },
+    "REALM": {
+      "label": "Bí cảnh",
+      "subtypes": [
+        "Bí Cảnh",
+        "Huyền Cảnh",
+        "Động Thiên"
+      ]
+    },
+    "BEAST": {
+      "label": "Linh thú",
+      "subtypes": [
+        "",
+        "Linh Thú"
+      ]
+    }
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "type": "array",
+  "items": {
+    "type": "object",
+    "properties": {
+      "koanId": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 30
+      },
+      "outcome": {
+        "type": "string",
+        "enum": [
+          "C",
+          "V"
+        ]
+      }
+    },
+    "required": [
+      "koanId"
+    ],
+    "additionalProperties": false
+  },
+  "minItems": 4,
+  "maxItems": 4
+}

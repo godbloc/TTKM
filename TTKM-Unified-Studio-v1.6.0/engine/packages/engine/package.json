@@ -1,0 +1,9 @@
+{
+  "name": "@ttkm/engine",
+  "version": "7.0.0-alpha.2.2",
+  "private": true,
+  "main": "index.cjs",
+  "engines": {
+    "node": ">=22.13.0"
+  }
+}

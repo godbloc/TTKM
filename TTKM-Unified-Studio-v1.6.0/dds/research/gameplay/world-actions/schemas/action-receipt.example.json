@@ -1,0 +1,43 @@
+{
+  "format": "TTKM.ActionReceipt",
+  "schemaVersion": "0.1.0",
+  "worldId": "sandbox-world",
+  "commandId": "cmd-demo-001",
+  "actionInstanceId": "action-demo-01",
+  "definitionRef": {
+    "id": "social.request-teaching",
+    "version": "0.1.0"
+  },
+  "actor": {
+    "worldId": "sandbox-world",
+    "entityId": "student-01"
+  },
+  "targets": [
+    {
+      "worldId": "sandbox-world",
+      "entityId": "teacher-01"
+    }
+  ],
+  "status": "COMPLETED",
+  "outcome": "success",
+  "reasonCode": "REQUEST_DELIVERED",
+  "startedTick": 12,
+  "recordedTick": 13,
+  "endedTick": 13,
+  "guardTraceRef": "guard-trace-fixture",
+  "permissionRef": "permission-fixture",
+  "reservationRefs": [],
+  "eventIds": [
+    "fact-request-delivered"
+  ],
+  "causalOrigin": [
+    "fact-intention-01"
+  ],
+  "stateChanges": [],
+  "decisionRef": "decision-fixture",
+  "sdkInvocationRefs": [],
+  "catalogHash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "ruleHash": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+  "seed": 41,
+  "receiptHash": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+}

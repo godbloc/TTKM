@@ -1,0 +1,53 @@
+{
+  "format": "TTKM.platform.graph",
+  "graphVersion": 1,
+  "id": "tpl-weapon",
+  "name": "Tạo vũ khí",
+  "catalogHash": "add5bf124557eca23b0b3e5ac4c1912ad3a1f0843376311fcd99185476f43940",
+  "context": {
+    "now": "0620-01-01T00:00:00.000Z",
+    "seed": 17,
+    "id": "game-character"
+  },
+  "nodes": [
+    {
+      "id": "weapon",
+      "kind": "game",
+      "templateId": "game.item.weapon",
+      "templateVersion": 1,
+      "x": 80,
+      "y": 60,
+      "inputs": {
+        "id": "kiem-thanh",
+        "name": "Kiếm Thanh",
+        "attack": 20,
+        "durability": 100,
+        "damageType": "physical",
+        "slot": "main-hand",
+        "rarity": "common",
+        "description": "Vũ khí khởi đầu",
+        "value": 100
+      }
+    },
+    {
+      "id": "output",
+      "kind": "output",
+      "name": "weapon",
+      "typeId": "ttkm.type.GameItem",
+      "x": 420,
+      "y": 60
+    }
+  ],
+  "edges": [
+    {
+      "from": {
+        "node": "weapon",
+        "port": "item"
+      },
+      "to": {
+        "node": "output",
+        "port": "value"
+      }
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+'use strict';
+// Gameplay definitions, distinct from the media asset registry.
+const groups={
+ ARMOR:['Giáp|BODY|4','Bào|BODY|1.2','Khôi|HEAD|1','Hộ Uyển|WRIST|0.6','Ngoa|FEET|0.8','Y|BODY|0.8','Hộ Kiên|SHOULDER|1.4'],
+ ACCESSORY:['Ngọc Bội|NECK|0.15','Giới Chỉ|RING|0.03','Thủ Trạc|WRIST|0.1','Hương Nang|BELT|0.1','Đai|BELT|0.3','Trâm|HEAD|0.05','Hộ Phù|NECK|0.1'],
+ CONSUMABLE:['Đan||0.03','Hoàn||0.02','Tán||0.05','Dược||0.1','Tửu||0.5','Trà||0.15','Cao||0.08'],
+ MATERIAL:['Thạch||0.5','Khoáng||1','Mộc||0.7','Ti||0.1','Bì||0.5','Cốt||0.3','Tinh||0.1','Thảo||0.05'],
+ TOOL:['Lô||4','Chùy Rèn||2','Châm||0.02','Bàn||3','Đăng||0.5','Hồ||0.4','La Bàn||0.3','Hộp||0.6'],
+ FURNITURE:['Án||12','Kỷ||3','Sàng||25','Bình Phong||8','Quỹ||12','Giá||8','Đôn||4','Bình||1'],
+ TALISMAN:['Phù||0.01','Chú||0.01','Ấn||0.2'],
+ DOCUMENT:['Quyển||0.2','Sách||0.3','Đồ||0.1','Lệnh||0.1','Thư||0.02'],
+ QUEST:['Tín Vật||0.1','Di Vật||0.3','Lệnh Bài||0.1'],
+ TRADE:['Châu||0.03','Ngọc||0.1','Gấm||0.3','Hương||0.05','Bảo Hạp||0.5']
+};
+const words={ARMOR:'Huyền Giáp:giáp huyền sắc;Thanh Lân:vảy xanh;Vân Văn:hoa văn mây;Kim Lân:vảy vàng;Thiết Vũ:lông sắt;Bạch Vũ:lông trắng;Ngự Phong:chắn gió;Hộ Thể:bảo hộ thân thể;Hàn Quang:ánh lạnh;Cương Lân:vảy cứng',ACCESSORY:'Lưu Ly:lưu ly;Bích Ngọc:ngọc biếc;Tử Ngọc:ngọc tím;Minh Châu:hạt sáng;Vân Ngọc:ngọc vân;Tịnh Tâm:tâm tĩnh;An Thần:an thần;Thanh Huy:ánh trong;Nguyệt Hoa:ánh trăng;Tụ Linh:tập trung linh khí',CONSUMABLE:'Dưỡng Sinh:dưỡng sinh;Hồi Tức:hồi hơi sức;Bổ Nguyên:bồi bổ nguyên khí;Tục Mạch:nối mạch;Thanh Tâm:thanh tâm;Tịnh Khí:khí trong;Sinh Tức:sinh khí;Hồi Nguyên:hồi nguyên khí;Ngưng Thần:định thần;Thanh Lộ:sương trong;Bổ Khí:bồi khí;Dưỡng Mạch:dưỡng mạch',MATERIAL:'Huyền Thiết:sắt huyền;Xích Đồng:đồng đỏ;Bạch Thạch:đá trắng;Ô Kim:kim loại đen;Tinh Sa:cát tinh;Linh Mộc:gỗ linh;Thanh Ti:tơ xanh;Hàn Ngọc:ngọc lạnh;Vân Mẫu:khoáng vân mẫu;Long Cốt:xương rồng;Linh Chi:nấm linh chi;Huyền Tinh:tinh thể huyền',TOOL:'Chú Binh:đúc binh;Tinh Luyện:luyện tinh;Khắc Ấn:khắc ấn;Dẫn Khí:dẫn khí;Định Hướng:định phương hướng;Chiếu Minh:chiếu sáng;Tàng Vật:cất vật;Luyện Dược:luyện thuốc;Hỏa Tinh:tinh hỏa;Thanh Đồng:đồng xanh',FURNITURE:'Tùng Mộc:gỗ tùng;Trúc Văn:vân trúc;Vân Văn:hoa văn mây;Thanh Đàn:gỗ đàn;Bạch Ngọc:ngọc trắng;Huyền Mộc:gỗ huyền;Tịch Vân:mây tĩnh;Cổ Phong:phong cách cổ;Liên Hoa:hoa sen;Thủy Văn:vân nước',TALISMAN:'Hộ Mạch:bảo hộ mạch;Trấn Linh:trấn linh;Tỏa Ảnh:khóa bóng;Tịnh Tâm:tâm tĩnh;Dẫn Lôi:dẫn sấm;Hóa Chướng:hóa chướng;Hộ Sơn:bảo hộ núi;Tụ Khí:tập khí;Phong Mạch:khóa mạch;An Hồn:an hồn',DOCUMENT:'Bí Lục:sách ghi bí truyền;Cổ Văn:văn cổ;Võ Kinh:kinh võ;Dược Điển:điển thuốc;Địa Dư:địa lý;Thiên Cơ:cơ trời;Tông Phả:phả tộc;Khí Phổ:phổ binh khí;Mật Lục:ghi chép mật;Hành Lữ:đi đường',QUEST:'Truyền Thừa:truyền thừa;Cố Nhân:người xưa;Tông Môn:tông môn;Cổ Thành:thành cổ;Di Mạch:mạch còn lại;Huyền Cơ:cơ huyền;Tín Nghĩa:tín nghĩa;Thệ Ước:lời thề;Hồi Ức:hồi ức;Tàng Tích:dấu tích',TRADE:'Tụ Bảo:tập của quý;Kim Sa:cát vàng;Ngân Hoa:hoa bạc;Vân Cẩm:gấm mây;Lưu Hương:hương lưu;Bích Ngọc:ngọc biếc;Minh Châu:châu sáng;Tử Cẩm:gấm tím;Thương Lộ:đường buôn;Hải Châu:châu biển'};
+const modes={ARMOR:'EQUIP',ACCESSORY:'EQUIP',CONSUMABLE:'CONSUME',MATERIAL:'CRAFT',TOOL:'INTERACT',FURNITURE:'PLACE',TALISMAN:'USE',DOCUMENT:'READ',QUEST:'QUEST',TRADE:'TRADE'};
+const types=Object.entries(groups).flatMap(([category,rows])=>rows.map((r,i)=>{const [suffix,slot,weight]=r.split('|');return {id:category+'_'+String(i+1).padStart(2,'0'),category,suffix,slot:slot||null,weight:Number(weight),mode:modes[category],stackLimit:['CONSUMABLE','MATERIAL','TALISMAN','TRADE'].includes(category)?99:1};}));
+const vocabulary=Object.fromEntries(Object.entries(words).map(([k,v])=>[k,v.split(';').map((x,i)=>{const [term,meaning]=x.split(':');return {id:'ASSET_'+k+'_'+(i+1),term,meaning,group:'asset_'+k.toLowerCase()};})]));
+types.push(...require('../../../data/assets/weapon-types.json'));vocabulary.WEAPON=vocabulary.MATERIAL;modes.WEAPON='EQUIP';
+module.exports={types,vocabulary,modes};

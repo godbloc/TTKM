@@ -1,0 +1,76 @@
+<!doctype html><html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ALE · Cổ Phong Chi Địa</title><link rel="stylesheet" href="/html/sdk/ui.css">
+<style>body{max-width:1060px}h1,h2{font-family:Georgia,serif;color:var(--gold);margin:.4em 0}form,#cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,245px),1fr));gap:12px}label,small{color:var(--mint)}input,select{display:block;width:100%;margin-top:4px}article,aside{padding:16px;background:#192b28;border:1px solid var(--edge);border-radius:12px}aside{margin:16px 0;border-left:3px solid var(--gold)}button{margin:4px}p{margin:.6em 0}summary{cursor:pointer;color:var(--gold)}[hidden]{display:none!important}</style>
+<nav><a href="/" target="_top">TTKM</a><a href="/language-lab/" target="_blank">Hán–Việt</a><a id="atlas" target="_blank">Dư Địa Chí ↗</a></nav>
+<h1>Cổ Phong Chi Địa</h1>
+<form id="editor">
+<label>Địa bàn<select id="placeId"></select></label><label>Tạo tác<select id="mode"></select></label>
+<label>Loại địa danh<select id="kind"></select></label><label>Dòng binh khí<select id="typeId"></select></label>
+<label>Văn phong<select id="style"></select></label><label>Chủ thể · người, họ tộc hoặc di tích<input id="subject" maxlength="100"></label>
+<label>Vật dẫn chuyện<input id="topic" maxlength="100" placeholder="Theo mạch truyện"></label>
+<label>Hạt giống<input id="seed" maxlength="100" value="1"></label>
+<div><button class="primary">Tạo phương án</button><button type="button" id="next">Đổi hạt giống</button></div></form>
+<aside id="land"></aside><small id="msg" role="status"></small><div id="cards"></div>
+<script>
+const get=id=>document.getElementById(id),q=new URLSearchParams(location.search),api='/api/language/ale'
+function add(p,tag,text){const n=document.createElement(tag);n.textContent=text;p.append(n);return n}
+function options(id,values){for(const [v,label] of Object.entries(values))get(id).add(new Option(label,v))}
+let cat,rev=0
+async function run(){
+ const ticket=++rev
+ get('cards').replaceChildren()
+ const v=Object.fromEntries([...document.querySelectorAll('input,select')].map(f=>[f.id,f.value]))
+ if(v.mode!=='WEAPON')v.typeId='1'
+ if(v.mode==='CHARACTER')v.surnameId=q.get('surnameId')||''
+ get('kind').parentElement.hidden=!['PLACE','HISTORY'].includes(v.mode)
+ get('typeId').parentElement.hidden=v.mode!=='WEAPON'
+ const t=cat.places.find(x=>x.id===v.placeId),w=get('land')
+ get('atlas').href='/du-dia-chi/?place='+encodeURIComponent(t.id)
+ w.replaceChildren()
+ add(w,'strong',[t.name,t.region,t.element,t.estate].join(' · '))
+ add(w,'p',t.info)
+ const d=add(w,'details','')
+ add(d,'summary','Địa điểm tại đây và danh mục toàn cõi')
+ add(d,'p',cat.sites.filter(s=>s.place===t.id).map(s=>s.name).join(' · ')||'Chưa ghi nhận địa điểm')
+ for(const e of cat.estates)add(d,'p',e.region+' — '+e.names.join(' · '))
+ add(d,'p','Bát phái — '+cat.sects.join(' · '))
+ get('msg').textContent='Đang soạn…'
+ try{
+ const r=await fetch(api,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(v)}),data=await r.json()
+ if(ticket!==rev)return
+ if(!r.ok)throw Error(data.error||'Không thể tạo')
+ get('msg').textContent='Bản nháp · Giữ cùng địa bàn, hạt giống và số mạch để nối mạch truyện.'
+ for(const [i,s] of data.suggestions.entries()){
+ const card=add(get('cards'),'article','')
+ if(String(s.thread)===q.get('thread'))card.style.borderColor='var(--gold)'
+ add(card,'small','Phương án 0'+(i+1)+' · Mạch '+s.thread)
+ if(s.name)add(card,'h2',s.name)
+ add(card,'p',s.text)
+ for(const [label,value] of [['tên',s.name],['lời',s.text]])if(value){
+ const embed=parent!==window
+ add(card,'button',(embed?'Chèn ':'Chép ')+label).onclick=async()=>{
+ if(embed)parent.postMessage({ale:value,seed:v.seed,place:v.placeId,topic:v.topic,thread:s.thread},location.origin)
+ else try{await navigator.clipboard.writeText(value);get('msg').textContent='Đã sao chép'}catch{prompt('Sao chép',value)}
+ }
+ }
+ }
+ }catch(e){if(ticket===rev)get('msg').textContent=e.message}
+}
+async function init(){
+ cat=await (await fetch(api)).json()
+ options('placeId',Object.fromEntries(cat.places.map(t=>[t.id,t.region+' · '+t.name])))
+ options('mode',{PLACE:'Địa danh',...cat.modes});options('typeId',cat.types)
+ for(const s of cat.styles)get('style').add(new Option(s,s))
+ for(const [group,items] of Object.entries(cat.groups)){
+ const g=add(get('kind'),'optgroup','');g.label=group
+ for(const k of items)g.append(new Option(k,k))
+ }
+ for(const f of document.querySelectorAll('input,select'))if(q.get(f.id)&& (f.tagName==='INPUT'||[...f.options].some(o=>o.value===q.get(f.id))))f.value=q.get(f.id)
+ get('editor').onsubmit=e=>{e.preventDefault();run()}
+ get('editor').onchange=e=>{if(e.target.tagName==='SELECT')run()}
+ get('editor').oninput=e=>{if(e.target.tagName==='INPUT'){rev++;get('cards').replaceChildren();get('msg').textContent='Nhấn Tạo phương án để cập nhật.'}}
+ get('next').onclick=()=>{get('seed').value=Date.now();run()}
+ run()
+}
+init().catch(e=>get('msg').textContent=e.message)
+</script></html>

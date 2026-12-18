@@ -1,0 +1,29 @@
+<!doctype html><html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Trang mẫu · Tính chỉ số</title><meta name="description" content="Sao chép để bắt đầu một ứng dụng mới. Tính tăng trưởng nhân vật theo tầng công pháp.">
+<link rel="stylesheet" href="../sdk/ui.css"><nav><a href="../">← TTKM / HTML</a><a href="../lab/">Thử API</a></nav>
+<h1>Tính chỉ số nhân vật</h1>
+<form class="row"><label>Ngày sinh <input name="birthDate" type="date" value="2000-01-01" required></label>
+<label>Giới tính <select name="gender"><option value="nam">Nam</option><option value="nu">Nữ</option></select></label>
+<label>Tầng <input name="layer" type="number" min="0" max="60" required value="10"></label>
+<button class="primary">Tính chỉ số</button></form>
+<p id="notice" role="status"></p><main id="stats" class="cards"></main>
+<script src="../sdk/ttkm.js"></script>
+<script>
+const form=document.querySelector('form'), notice=document.querySelector('#notice'),stats=document.querySelector('#stats')
+async function refresh(){
+ const input=Object.fromEntries(new FormData(form))
+ input.layer=Number(input.layer)
+ input.level=Math.max(1,2*input.layer)
+ notice.textContent='Đang tính…';stats.replaceChildren();form.querySelector('button').disabled=true
+ try{
+  const data=await TTKM.calculate(input)
+  notice.textContent='Tầng '+input.layer+' · Cấp '+input.level+' · Tu vi yêu cầu '+data.tuViRequirement
+  for(const [name,value] of Object.entries(data.growth.stats)){
+   const tile=document.createElement('div');tile.className='panel'
+   tile.textContent=name+' · '+value.toLocaleString('vi-VN');stats.append(tile)
+  }
+ }catch(e){notice.textContent=e.message}finally{form.querySelector('button').disabled=false}
+}
+form.onsubmit=e=>{e.preventDefault();refresh()}
+refresh()
+</script></html>

@@ -1,0 +1,70 @@
+{
+  "format": "TTKM.dds.registry",
+  "schemaVersion": "2.0.0",
+  "id": "dds.registry.reference.sdk.functions",
+  "title": "Function Categories",
+  "summary": "",
+  "children": [
+    {
+      "id": "dds.registry.reference.sdk.functions.character",
+      "title": "Character Functions",
+      "path": "character/registry.json",
+      "summary": ""
+    },
+    {
+      "id": "dds.registry.reference.sdk.functions.catalog",
+      "title": "Catalog Functions",
+      "path": "catalog/registry.json",
+      "summary": ""
+    },
+    {
+      "id": "dds.registry.reference.sdk.functions.spirit",
+      "title": "Spirit Functions",
+      "path": "spirit/registry.json",
+      "summary": ""
+    },
+    {
+      "id": "dds.registry.reference.sdk.functions.journey",
+      "title": "Journey Functions",
+      "path": "journey/registry.json",
+      "summary": ""
+    },
+    {
+      "id": "dds.registry.reference.sdk.functions.koan",
+      "title": "Koan Functions",
+      "path": "koan/registry.json",
+      "summary": ""
+    },
+    {
+      "id": "dds.registry.reference.sdk.functions.huyen",
+      "title": "Huyen Functions",
+      "path": "huyen/registry.json",
+      "summary": ""
+    },
+    {
+      "id": "dds.registry.reference.sdk.functions.cultivation",
+      "title": "Cultivation Functions",
+      "path": "cultivation/registry.json",
+      "summary": ""
+    },
+    {
+      "id": "dds.registry.reference.sdk.functions.celestial",
+      "title": "Celestial Functions",
+      "path": "celestial/registry.json",
+      "summary": ""
+    },
+    {
+      "id": "dds.registry.reference.sdk.functions.skill",
+      "title": "Skill Functions",
+      "path": "skill/registry.json",
+      "summary": ""
+    },
+    {
+      "id": "dds.registry.reference.sdk.functions.combat",
+      "title": "Combat Functions",
+      "path": "combat/registry.json",
+      "summary": ""
+    }
+  ],
+  "entries": []
+}

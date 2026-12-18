@@ -1,0 +1,18 @@
+{
+  "featureId": "WEE-01",
+  "title": "World Event Engine",
+  "lifecycle": "specification",
+  "stages": {
+    "research": "dds.research.world-event",
+    "specification": "dds.spec.world-event",
+    "approval": null,
+    "implementation": null,
+    "verification": "dds.verify.world-event",
+    "stabilization": null,
+    "reference": null
+  },
+  "openQuestions": [
+    "Technical pilot implemented and tested, formal architecture approval pending.",
+    "Partitioned data, domain event commits, migration and historical replay at scale; connect existing domains progressively."
+  ]
+}

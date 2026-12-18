@@ -1,0 +1,98 @@
+{
+  "format": "TTKM.dds.registry",
+  "schemaVersion": "2.0.0",
+  "id": "dds.registry.reference.sdk.functions.cultivation",
+  "title": "Cultivation Functions",
+  "summary": "",
+  "children": [],
+  "entries": [
+    {
+      "id": "ttkm.cultivation.effects",
+      "title": "Diệu dụng công pháp",
+      "kind": "sdk.function",
+      "summary": "Tổng hợp hiệu ứng tầng công pháp.",
+      "path": "fn-effects.json",
+      "revision": 1,
+      "documentationStatus": "declared",
+      "implementationStatus": "implemented",
+      "references": [
+        {
+          "id": "ttkm.type.CharacterState",
+          "relation": "schema-ref"
+        },
+        {
+          "id": "ttkm.type.Context",
+          "relation": "schema-ref"
+        },
+        {
+          "id": "ttkm.type.EffectSet",
+          "relation": "schema-ref"
+        }
+      ],
+      "provenance": "TTKM-Declarative-Docs-v1.0.zip/sdk-catalog.json; byte-identical với TTKM-Architecture-2.0-Phase4.1.zip/architecture/phase3/TTKM-node-catalog.json.",
+      "sha256": "8fd05ccbbe13cf41222d6607ab287b08951ccb854bbcbfb434478dffd0bc535d"
+    },
+    {
+      "id": "ttkm.cultivation.effectRegistry",
+      "title": "Danh mục diệu dụng",
+      "kind": "sdk.function",
+      "summary": "Danh mục hiệu ứng công pháp.",
+      "path": "fn-effectRegistry.json",
+      "revision": 1,
+      "documentationStatus": "declared",
+      "implementationStatus": "implemented",
+      "references": [
+        {
+          "id": "ttkm.type.Context",
+          "relation": "schema-ref"
+        }
+      ],
+      "provenance": "TTKM-Declarative-Docs-v1.0.zip/sdk-catalog.json; byte-identical với TTKM-Architecture-2.0-Phase4.1.zip/architecture/phase3/TTKM-node-catalog.json.",
+      "sha256": "40c68b7bae16830c934d60a40d9082a5fe12881506c563c10aa6ecaabdd3733f"
+    },
+    {
+      "id": "ttkm.cultivation.recover",
+      "title": "Mô phỏng hồi phục",
+      "kind": "sdk.function",
+      "summary": "Đầy tu vi trong trạng thái mô phỏng, không phải hành động live.",
+      "path": "fn-recover.json",
+      "revision": 1,
+      "documentationStatus": "declared",
+      "implementationStatus": "implemented",
+      "references": [
+        {
+          "id": "ttkm.type.CharacterState",
+          "relation": "schema-ref"
+        },
+        {
+          "id": "ttkm.type.Context",
+          "relation": "schema-ref"
+        }
+      ],
+      "provenance": "TTKM-Declarative-Docs-v1.0.zip/sdk-catalog.json; byte-identical với TTKM-Architecture-2.0-Phase4.1.zip/architecture/phase3/TTKM-node-catalog.json.",
+      "sha256": "9177fa8bf44840a5544d53560f1408ae9e631c3091d71cc0040e195703e905a6"
+    },
+    {
+      "id": "ttkm.cultivation.sudden",
+      "title": "Đốn ngộ",
+      "kind": "sdk.function",
+      "summary": "Ứng viên đốn ngộ tầng kế tiếp, cần đủ điều kiện.",
+      "path": "fn-sudden.json",
+      "revision": 1,
+      "documentationStatus": "declared",
+      "implementationStatus": "implemented",
+      "references": [
+        {
+          "id": "ttkm.type.CharacterState",
+          "relation": "schema-ref"
+        },
+        {
+          "id": "ttkm.type.Context",
+          "relation": "schema-ref"
+        }
+      ],
+      "provenance": "TTKM-Declarative-Docs-v1.0.zip/sdk-catalog.json; byte-identical với TTKM-Architecture-2.0-Phase4.1.zip/architecture/phase3/TTKM-node-catalog.json.",
+      "sha256": "0c7242124d862e4bfb3297d9bdd6a2789c7eb26127f97bdbeb11d694b67a098c"
+    }
+  ]
+}

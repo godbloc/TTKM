@@ -1,0 +1,98 @@
+{
+  "ung": [
+    "Ứng",
+    "Ta hứa lo phần bạc còn thiếu trước khi hết ngày thứ ba."
+  ],
+  "tri": [
+    "Tri",
+    "Ta sẽ để ý giúp, nhưng chưa dám hứa."
+  ],
+  "hanh": [
+    "Hành",
+    "Thanh toán kín tại quầy, xin giấu tên."
+  ],
+  "dich": [
+    "Dịch",
+    "Ta lo khoản thiếu, đổi lại xin nghe lai lịch miếng ngọc."
+  ],
+  "van": [
+    "Vấn",
+    "Cô còn thiếu bao nhiêu? Ai giữ sổ?"
+  ],
+  "cong": [
+    "Cộng",
+    "Cùng mở sạp nhé. Ta góp một nửa, cô kiếm phần còn lại."
+  ],
+  "uy": [
+    "Ủy",
+    "Để ta hỏi xem chủ quầy có chịu cho cô ghi nợ."
+  ],
+  "xa": [
+    "Xả",
+    "Ta e không giúp được. Cô cứ tìm cách khác."
+  ],
+  "origin": [
+    "Ngọc bội",
+    "Miếng ngọc ấy của ai?"
+  ],
+  "status": [
+    "Hỏi thăm",
+    "Việc nhà cô thế nào rồi?"
+  ],
+  "why": [
+    "Truy nguyên",
+    "Vì sao lại vậy?"
+  ],
+  "meet": [
+    "Gặp gỡ",
+    "Năm ấy người đã gặp ai?"
+  ],
+  "past": [
+    "Kinh lịch",
+    "Xin kể chuyện năm xưa."
+  ],
+  "next": [
+    "Tiếp lời",
+    "Sau đó thì sao?"
+  ],
+  "pay": [
+    "Chi trả",
+    "Ta xin thanh toán phần còn thiếu."
+  ],
+  "credit": [
+    "Bảo lãnh",
+    "Ta đứng ra bảo lãnh. Ông có chấp thuận không?"
+  ],
+  "repay": [
+    "Trả nợ",
+    "Ta đến thanh toán khoản đã bảo lãnh."
+  ],
+  "share": [
+    "Chia sẻ",
+    "Ta vừa nghe kể về dấu trăng trên ngọc."
+  ],
+  "ask": [
+    "Hỏi ý",
+    "Ta có thể nói tên cô cho người đi tìm ngọc không?"
+  ],
+  "intro": [
+    "Giới thiệu",
+    "A Ninh đồng ý gặp người ở chợ."
+  ],
+  "betray": [
+    "Tiết lộ",
+    "Người giữ ngọc là A Ninh ở chợ."
+  ],
+  "silent": [
+    "Giữ kín",
+    "Ta chưa được phép nói tên người ấy."
+  ],
+  "reflect": [
+    "Chiêm nghiệm",
+    "Đọc lại lời mình đã nói và việc mình đã làm."
+  ],
+  "recall": [
+    "Kể lại",
+    "Từ đầu đến giờ đã xảy ra những chuyện gì?"
+  ]
+}

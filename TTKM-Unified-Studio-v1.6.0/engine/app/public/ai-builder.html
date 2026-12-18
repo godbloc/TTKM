@@ -1,0 +1,90 @@
+<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>TTKM AI Builder</title><style> :root{color-scheme:dark}*{box-sizing:border-box}body{margin:0;background:#101915;color:#e5ece6;font:15px/1.55 system-ui}main{max-width:1160px;margin:auto;padding:24px}a,h1,h2{color:#dfc18a}nav,.actions{display:flex;gap:12px;flex-wrap:wrap;align-items:center}section{background:#192722;border:1px solid #354a40;padding:20px;border-radius:12px;margin:16px 0}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}label{display:grid;gap:5px;color:#bdcec3}input,select,textarea,button{font:inherit;background:#101915;color:#e5ece6;border:1px solid #53675a;border-radius:6px;padding:10px;min-width:0}textarea{width:100%;min-height:100px;resize:vertical}button{background:#dfc18a;color:#17241b;font-weight:650;cursor:pointer}button.secondary{background:#293e32;color:#e5ece6}button:disabled{opacity:.5;cursor:wait}p,small{color:#b9cbbf}pre{white-space:pre-wrap;overflow-wrap:anywhere}table{width:100%;border-collapse:collapse}td,th{padding:10px;text-align:left;border-bottom:1px solid #354a40;vertical-align:top}.scroll{overflow:auto}.check{display:flex;align-items:center;gap:10px}.status{position:sticky;bottom:0;background:#263a2e;padding:12px;border:1px solid #53675a;border-radius:8px;white-space:pre-wrap}#json{min-height:260px;font:13px/1.5 ui-monospace,monospace}#registry{max-width:860px;margin:20px auto}#registry h2{margin:0 auto 0 0}#provider{max-width:100%}fieldset{border:0;padding:0;margin:18px 0 0;min-width:0}#setup label{margin:12px 0}#setup input:not([type=checkbox]),#setup select{width:100%}#setup aside{background:#153439;border:1px solid #346368;border-radius:10px;padding:16px;color:#9de3de}#route{overflow-wrap:anywhere;margin:4px 0 12px}#setup small{display:block;margin:8px 0}#setup details{padding:12px 0;border-block:1px solid #354a40}summary{cursor:pointer;color:#dfc18a}#testResult{color:#a1e5ce} @media(max-width:620px){main{padding:10px}section{padding:14px}#provider{width:100%}}</style></head><body><main><nav><a href="/">Workspace</a><a href="/builder/">World Builder</a><a href="/character-engine/">Danh Nhân Chí</a><a href="/ttkm/">Simulator</a><a href="/project-data/">Project Data</a><a href="/ale/">ALE · Cổ Phong Chi Địa</a></nav><h1>AI Builder · Character Factory</h1><p>AI đề xuất nhân vật hư cấu. CharacterEngine xác lập căn cơ, Đạo Quả, Nội Công và võ học. Không tự động gọi AI hoặc tự động chi tiền khi khởi động.</p><section id="registry">
+<div class="actions"><h2>01 · AI Provider</h2><select aria-label="Cấu hình đã lưu" id="provider"></select><button class="secondary" id="new">＋ Tạo mới</button></div>
+<fieldset id="setup">
+<label>Tên cấu hình<input id="name" maxlength="80" placeholder="Tự đặt theo dịch vụ và model"></label>
+<label>Nhà cung cấp<select id="preset"></select></label>
+<aside><strong id="brand"></strong><p id="route"></p><div class="actions" id="suggestions"></div><small>Chọn gợi ý hoặc nhập ID khác. Khả năng sử dụng được xác nhận khi kiểm tra.</small></aside>
+<label>Model ID<input id="model" maxlength="150" spellcheck="false"></label>
+<label>API key<input id="key" type="password" maxlength="2000" autocomplete="new-password" spellcheck="false"></label>
+<small id="providerInfo"></small>
+<details id="advanced"><summary>Thiết lập nâng cao · Endpoint tùy chỉnh</summary>
+<label>Endpoint đầy đủ<input id="endpoint" type="url"></label>
+<div class="grid"><label>Giao thức<select id="type"><option value="openai">OpenAI compatible</option><option value="anthropic">Anthropic</option></select></label>
+<label>Giới hạn token<select id="tokenField"><option>max_tokens</option><option>max_completion_tokens</option></select></label></div>
+<label class="check"><input type="checkbox" id="noKey">Dịch vụ không cần khóa</label></details>
+<p>Kiểm tra gửi một yêu cầu ngắn, có thể phát sinh phí. Khóa được mã hóa trong thư mục dữ liệu TTKM.</p>
+<div class="actions"><button id="save">Kiểm tra và lưu</button><button class="secondary" id="remove">Xóa cấu hình</button><span role="status" id="testResult"></span></div>
+</fieldset></section>
+<section><h2>02 · Sinh nguồn nhân vật</h2><div class="grid"><label>Số nhân vật AI (1–20)<input id="count" type="number" min="1" max="20" value="5"></label><label>Tên nhóm nguồn<input id="batchName" data-ale="TITLE" value="Giang hồ · Nhóm mới" maxlength="100"></label></div><label>Bối cảnh yêu cầu AI<textarea id="theme" data-ale="SCENE" maxlength="3000">Tạo các nhân vật giang hồ TTKM, đa dạng thân phận, tính cách, động cơ, môn phái và phẩm cấp. Mỗi người có một mâu thuẫn riêng.</textarea></label><div class="actions"><button id="propose">AI sinh đề xuất (gọi API)</button><button id="sample" class="secondary">Mẫu nhập thủ công</button><label>Import nguồn JSON<input id="file" type="file" accept=".json,application/json"></label></div><p>Kiểm tra hoặc sửa JSON trước khi lưu. Ngày sinh là lịch mô phỏng Engine (0001–9999), cho phép niên đại cổ hoặc tương lai. AI nhận bối cảnh bạn nhập, không nhận database hoặc API key qua prompt.</p><label>Danh sách nguồn (1–100 hồ sơ)<textarea id="json" spellcheck="false">[]</textarea></label><div class="grid"><label>Seed Hậu Thiên bắt đầu<input id="seed" type="number" min="0" max="4294967295" value="1"></label><label>Chân (%)<input id="ratio" type="number" min="0" max="100" value="50"></label></div><div class="actions"><button id="saveBatch">Kiểm định & lưu nguồn</button><button id="export" class="secondary">Export nguồn JSON</button></div></section><section><h2>03 · Kho nguồn & khởi tạo hàng loạt</h2><div class="grid"><label>Nhóm đã lưu<select id="batch"></select></label></div><div class="actions"><button id="load" class="secondary">Nạp nhóm</button><button id="create">Tạo nhân vật còn lại qua Core</button><button id="refresh" class="secondary">Làm mới</button></div><p>Nhân vật được lưu vào Nhân Định Thiên. Hồ sơ đã tạo không bị tạo lại khi bấm lần nữa. Hồ sơ lỗi được giữ để kiểm tra; không ghi đè nhân vật cũ. Phẩm cấp là mục tiêu, không bảo đảm đạt Nội Công tối đa. Huyền Công chờ người dùng Lĩnh Hội.</p><div class="scroll"><table><thead><tr><th>Tên / thân phận</th><th>Cấp</th><th>Trạng thái</th><th>Kết quả Core / ID</th></tr></thead><tbody id="items"></tbody></table></div><p>Thông tin vai trò, thế lực, đặc tính và động cơ được bảo toàn trong kho nguồn; không tự động gán quan hệ NPC hoặc sửa Chân Nhân Chí.</p></section><div id="status" class="status" role="status">Sẵn sàng.</div></main><script>
+const $=id=>document.getElementById(id);let providers=[],originProvider='',current=null;const api=async(p,v)=>{const r=await fetch('/api/ai/'+p,v===undefined?{}:{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(v)});const j=await r.json();if(!r.ok)throw Error(j.error||r.status);return j};const msg=t=>$('status').textContent=t;async function act(fn){const bs=[...document.querySelectorAll('button')];bs.forEach(b=>b.disabled=true);msg('Đang xử lý…');try{await fn()}catch(e){msg(e.message)}finally{bs.forEach(b=>b.disabled=false)}}function selected(){return $('provider').value}const presets=[
+ ['Google Gemini','https://generativelanguage.googleapis.com/v1beta/openai/chat/completions','openai',['gemini-2.5-flash','gemini-2.5-pro']],
+ ['OpenAI','https://api.openai.com/v1/chat/completions','openai',['gpt-4.1-mini','gpt-4o-mini']],
+ ['Anthropic','https://api.anthropic.com/v1/messages','anthropic',['claude-sonnet-4-5','claude-haiku-4-5']],
+ ['Ollama · Local','http://127.0.0.1:11434/v1/chat/completions','openai',['llama3.2','qwen3']],
+ ['Tùy chỉnh · Publisher','','openai',[]]
+]
+presets.forEach(([name],i)=>$('preset').add(new Option(name,i)))
+function info(){
+ const [brand,url,type,models]=presets[+$('preset').value]
+ $('brand').textContent=$('endpoint').value===url?brand:'Endpoint tùy chỉnh'
+ $('route').textContent=$('endpoint').value||'Nhập địa chỉ trong phần nâng cao'
+ $('suggestions').replaceChildren()
+ for(const m of models){
+  const b=document.createElement('button');b.textContent=m;b.className=m===$('model').value?'':'secondary'
+  b.onclick=()=>{$('model').value=m;info()};$('suggestions').append(b)
+ }
+ const old=providers.find(x=>x.id===selected())
+ const reuse=old?.keyReady&&old.endpoint===$('endpoint').value&&old.type===$('type').value
+ $('key').placeholder=reuse?'Đã có khóa · Để trống để giữ nguyên':$('noKey').checked?'Không bắt buộc':'Nhập API key'
+ $('providerInfo').textContent=old?.keyError?'Không đọc được khóa. Nhập lại để thay thế.':reuse?'Đã có khóa trên server. Trình duyệt không nhận lại giá trị khóa.':'Chỉ gửi khóa tới địa chỉ tin cậy hiển thị ở trên.'
+ $('testResult').textContent=''
+}
+function configure(p){
+ const i=+$('preset').value,[name,url,type,models]=presets[i]
+ $('endpoint').value=p?.endpoint||url
+ $('model').value=p?.model||models[0]||''
+ $('type').value=p?.type||type
+ $('tokenField').value=p?.tokenField||(i===1?'max_completion_tokens':'max_tokens')
+ $('noKey').checked=p?.allowNoKey??(i===3)
+ $('advanced').open=i===4;$('key').value=''
+ info()
+}
+function fill(){
+ const p=providers.find(x=>x.id===selected())
+ $('preset').value=p?String(presets.findIndex(x=>x[1]===p.endpoint&&x[2]===p.type)).replace('-1','4'):'0'
+ $('name').value=p?.name||''
+ $('remove').hidden=!p
+ configure(p)
+ if(p?.verifiedAt)$('testResult').textContent='Lần kiểm tra gần nhất · '+new Date(p.verifiedAt).toLocaleString('vi-VN')
+}
+async function refreshProviders(id=selected()){
+ providers=await api('providers')
+ $('provider').replaceChildren(new Option('Cấu hình mới',''))
+ providers.forEach(p=>$('provider').add(new Option(p.name+' · '+p.model,p.id)))
+ $('provider').value=id;fill()
+}
+$('provider').onchange=fill
+$('new').onclick=()=>{$('provider').value='';fill()}
+$('preset').onchange=()=>configure()
+for(const id of ['endpoint','type'])$(id).oninput=()=>{$('key').value='';info()}
+for(const id of ['noKey','model'])$(id).oninput=info
+$('setup').oninput=()=>$('testResult').textContent=''
+$('save').onclick=()=>act(async()=>{
+ const model=$('model').value.trim()
+ const v={id:selected()||undefined,name:$('name').value.trim()||model,type:$('type').value,endpoint:$('endpoint').value.trim(),model,apiKey:$('key').value,allowNoKey:$('noKey').checked,tokenField:$('tokenField').value}
+ $('setup').disabled=true;$('provider').disabled=true
+ $('testResult').textContent='Đang gọi '+model+'…'
+ try{
+  if(!model||!v.endpoint)throw Error('Thiếu Model ID hoặc endpoint')
+  const p=await api('providers/save',v)
+  $('key').value=''
+  await refreshProviders(p.id)
+  msg('Đã lưu '+p.name)
+  $('testResult').textContent='✓ '+model+' đã phản hồi · Đã lưu'
+ }catch(e){$('testResult').textContent=e.message;throw e}
+ finally{$('setup').disabled=false;$('provider').disabled=false}
+})
+$('remove').onclick=()=>act(async()=>{if(!selected())throw Error('Chọn Provider');if(!confirm('Xóa cấu hình Provider này?'))return;await api('providers/remove',{id:selected()});await refreshProviders('');msg('Đã xóa Provider.')});$('propose').onclick=()=>act(async()=>{if(!selected())throw Error('Chọn Provider đã lưu');const p=await api('propose',{providerId:selected(),count:+$('count').value,theme:$('theme').value});originProvider=p.provider.id;$('json').value=JSON.stringify(p.rows,null,2);msg('Đã nhận '+p.rows.length+' đề xuất. Chưa tạo nhân vật. Usage: '+JSON.stringify(p.usage))});$('sample').onclick=()=>{originProvider='';$('json').value=JSON.stringify([{name:'Lý Minh Phong',birthDate:'1998-03-12',birthTime:'08:00',gender:'nam',rank:'B',role:'Du hiệp',traits:'Điềm tĩnh, trọng tín',faction:'Giang hồ',motivation:'Tìm lại truyền thừa',background:'Từng sống tại Lạc Thủy Trấn'},{name:'Tần Ngọc Lan',birthDate:'2000-07-21',birthTime:'15:30',gender:'nu',rank:'D',role:'Thương nhân',traits:'Nhanh trí',faction:'Thương hội',motivation:'Khôi phục gia nghiệp',background:'Hậu duệ thương gia'}],null,2);msg('Mẫu nguồn chưa lưu.')};$('file').onchange=async()=>{try{const f=$('file').files[0];if(!f)return;if(f.size>2e6)throw Error('File quá lớn');const v=JSON.parse(await f.text());$('json').value=JSON.stringify(Array.isArray(v)?v:v.rows,null,2);originProvider='';msg('Đã nạp file nguồn, cần kiểm định và lưu.')}catch(e){msg(e.message)}};$('export').onclick=()=>act(async()=>{const rows=JSON.parse($('json').value);const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({format:'TTKM.character-sources.v1',rows},null,2)],{type:'application/json'}));a.download='ttkm-character-sources.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);msg('Đã xuất nguồn JSON.')});async function refreshBatches(id=$('batch').value){const rows=await api('batches');$('batch').replaceChildren(...rows.map(x=>new Option(`${x.name} · ${x.createdCount}/${x.count}`,x.id)));if(rows.some(x=>x.id===id))$('batch').value=id;else if(!rows.length)current=null}function render(b){current=b;const t=$('items');t.replaceChildren();for(const i of b.items){const tr=document.createElement('tr');for(const v of [i.source.name+' · '+(i.source.age??'—')+' tuổi · '+i.source.role,i.source.rank,i.status,i.error|| (i.report?`NC ${i.report.actual}/${i.report.target} · CA ${i.report.koans} · ${i.characterId||''}`:'—')]){const td=document.createElement('td');td.textContent=v;tr.append(td)}t.append(tr)}}$('saveBatch').onclick=()=>act(async()=>{const b=await api('batches/save',{rows:JSON.parse($('json').value),name:$('batchName').value,seed:+$('seed').value,chanRatio:+$('ratio').value/100,providerId:originProvider});await refreshBatches(b.id);render(b);msg('Đã lưu '+b.items.length+' nguồn, chưa khởi tạo.')});$('load').onclick=()=>act(async()=>{if(!$('batch').value)throw Error('Chọn nhóm');const b=await api('batches/load?id='+encodeURIComponent($('batch').value));render(b);$('json').value=JSON.stringify(b.items.map(i=>i.source),null,2);originProvider=b.providerId;msg('Đã nạp nhóm.')});$('create').onclick=()=>act(async()=>{if(!$('batch').value)throw Error('Chọn nhóm');if(!confirm('Tạo các nhân vật chưa hoàn thành của nhóm đã lưu?'))return;const b=await api('batches/create',{id:$('batch').value});render(b);await refreshBatches(b.id);msg(`Hoàn thành ${b.items.filter(i=>i.status==='CREATED').length}/${b.items.length}. Xem lỗi từng dòng nếu có.`)});$('refresh').onclick=()=>act(async()=>{await refreshProviders();await refreshBatches();msg('Đã làm mới.')});Promise.all([refreshProviders(),refreshBatches()]).catch(e=>msg(e.message));
+</script></body>
+
+<script src="/ale-studio.js"></script></html>

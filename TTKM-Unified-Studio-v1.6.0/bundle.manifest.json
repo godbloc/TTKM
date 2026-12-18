@@ -1,0 +1,37 @@
+{
+  "format": "TTKM.UnifiedStudio.Bundle",
+  "version": "1.6.0",
+  "baseline": "Architecture 2.0 Phase 4.1",
+  "engineVersion": "7.0.0-alpha.2.2",
+  "sdkVersion": "2.0.0-alpha.3",
+  "bridgeVersion": "1.2.0",
+  "runtimeData": "World SQLite outside bundle; Engine and Platform existing/isolated roots; workspace-data generated",
+  "extensionApi": "1.0.0",
+  "baselineArchiveComponents": [
+    {
+      "name": "Architecture 2.0 Phase 4.1",
+      "directory": "engine",
+      "archive": "04-TTKM-Architecture-2.0-Phase4.1.zip",
+      "archiveSha256": "62abfb6cb6f26a9a58d374cc016216c12f4d8e91f24c4eda770fc307ccad0aa8",
+      "fileCount": 354,
+      "allOriginalFilesByteIdentical": false
+    },
+    {
+      "name": "DDS 2.1",
+      "directory": "dds",
+      "archive": "TTKM-DDS-v2.1-Build-Bridge.zip",
+      "archiveSha256": "61097116e13529fe9263f8e056aaf557fdf5193e3f430f858ef2dbe3540f31da",
+      "fileCount": 265,
+      "allOriginalFilesByteIdentical": false
+    }
+  ],
+  "note": "Independent World service and Player Client; World Building Publisher module; native Engine/SDK/World algorithm files unchanged; reviewed Platform transport adapter only.",
+  "baseBundle": "TTKM-Unified-Studio-v1.5.0-Modular-Publisher-Event-Platform.zip",
+  "extensionSamples": "2 enabled demonstration packages, not approved gameplay",
+  "worldEventVersion": "1.0.0-alpha.1",
+  "storageBinding": "Admin Dashboard + OS-managed lifetime leases + managed backup repository",
+  "backupFormat": "TTKM.PortableData.v2 (world.sqlite + V1 groups), V1 reader compatible",
+  "publisherContract": "1",
+  "gamePlatformDirection": "Management / data / event-driven simulation, no heavy graphics",
+  "worldRuntimeService": "1.0.0 experimental, SQLite schema 1"
+}

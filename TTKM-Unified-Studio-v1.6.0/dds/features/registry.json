@@ -1,0 +1,254 @@
+{
+  "format": "TTKM.dds.registry",
+  "schemaVersion": "2.0.0",
+  "id": "dds.registry.features",
+  "title": "Feature Lifecycle",
+  "summary": "Theo dõi vòng đời xuyên suốt theo Feature ID.",
+  "children": [],
+  "entries": [
+    {
+      "id": "dds.feature.gd-01",
+      "title": "GD-01 — Danh Phận & Nhập Thế",
+      "kind": "feature.lifecycle",
+      "summary": "Đang nghiên cứu; chưa viết code.",
+      "path": "GD-01.json",
+      "revision": 1,
+      "documentationStatus": "draft",
+      "implementationStatus": "planned",
+      "references": [
+        {
+          "id": "dds.research.gd-01",
+          "relation": "research"
+        }
+      ],
+      "provenance": "TTKM Master Knowledge Base v1.0",
+      "sha256": "2f41cc2f5d468dc7ca00b38ee333884961de87f246079dd56e1fd877250a899e",
+      "featureId": "GD-01"
+    },
+    {
+      "id": "dds.feature.gd-02",
+      "title": "GD-02 — Thế giới & Duyên Cảnh",
+      "kind": "feature.lifecycle",
+      "summary": "Đang nghiên cứu; chưa viết code.",
+      "path": "GD-02.json",
+      "revision": 1,
+      "documentationStatus": "draft",
+      "implementationStatus": "planned",
+      "references": [
+        {
+          "id": "dds.research.gd-02",
+          "relation": "research"
+        }
+      ],
+      "provenance": "TTKM Master Knowledge Base v1.0",
+      "sha256": "79320e611ac7de175c42cb50524c10fa63ef4627ef26ef265bed07b5c61d7cd2",
+      "featureId": "GD-02"
+    },
+    {
+      "id": "dds.feature.gd-03",
+      "title": "GD-03 — Nhận thức & ký ức",
+      "kind": "feature.lifecycle",
+      "summary": "Đang nghiên cứu; chưa viết code.",
+      "path": "GD-03.json",
+      "revision": 1,
+      "documentationStatus": "draft",
+      "implementationStatus": "planned",
+      "references": [
+        {
+          "id": "dds.research.gd-03",
+          "relation": "research"
+        }
+      ],
+      "provenance": "TTKM Master Knowledge Base v1.0",
+      "sha256": "4b04eb6878cd84199588df28b574a4bd96a8592b3f1fb1e9e4a2ed4fe94bac3a",
+      "featureId": "GD-03"
+    },
+    {
+      "id": "dds.feature.gd-04",
+      "title": "GD-04 — Khởi Niệm & hành vi",
+      "kind": "feature.lifecycle",
+      "summary": "Đang nghiên cứu; chưa viết code.",
+      "path": "GD-04.json",
+      "revision": 1,
+      "documentationStatus": "draft",
+      "implementationStatus": "planned",
+      "references": [
+        {
+          "id": "dds.research.gd-04",
+          "relation": "research"
+        }
+      ],
+      "provenance": "TTKM Master Knowledge Base v1.0",
+      "sha256": "094a17d5d0f01ab9a06f4c9c807a4d618e1603834441650a5073faa6085cf279",
+      "featureId": "GD-04"
+    },
+    {
+      "id": "dds.feature.gd-05",
+      "title": "GD-05 — Vọng/Chân",
+      "kind": "feature.lifecycle",
+      "summary": "Đang nghiên cứu; chưa viết code.",
+      "path": "GD-05.json",
+      "revision": 1,
+      "documentationStatus": "draft",
+      "implementationStatus": "planned",
+      "references": [
+        {
+          "id": "dds.research.gd-05",
+          "relation": "research"
+        }
+      ],
+      "provenance": "TTKM Master Knowledge Base v1.0",
+      "sha256": "3f69d4b8dad09439d6e1e1cf5324c62947dd6552a84c85ee2b3f229204e2cad0",
+      "featureId": "GD-05"
+    },
+    {
+      "id": "dds.feature.gd-06",
+      "title": "GD-06 — Nhân & hệ quả ngoại giới",
+      "kind": "feature.lifecycle",
+      "summary": "Đang nghiên cứu; chưa viết code.",
+      "path": "GD-06.json",
+      "revision": 1,
+      "documentationStatus": "draft",
+      "implementationStatus": "planned",
+      "references": [
+        {
+          "id": "dds.research.gd-06",
+          "relation": "research"
+        }
+      ],
+      "provenance": "TTKM Master Knowledge Base v1.0",
+      "sha256": "a244cb897756924d85b87af293f0eddb42e9fad55ae8e0ad80e52c779f38302f",
+      "featureId": "GD-06"
+    },
+    {
+      "id": "dds.feature.gd-07",
+      "title": "GD-07 — Lĩnh hội Quả",
+      "kind": "feature.lifecycle",
+      "summary": "Đang nghiên cứu; chưa viết code.",
+      "path": "GD-07.json",
+      "revision": 1,
+      "documentationStatus": "draft",
+      "implementationStatus": "planned",
+      "references": [
+        {
+          "id": "dds.research.gd-07",
+          "relation": "research"
+        }
+      ],
+      "provenance": "TTKM Master Knowledge Base v1.0",
+      "sha256": "84a5514e25bf941445a01875a61401776b59c5ba1dd6fd56e2e473c12df644fd",
+      "featureId": "GD-07"
+    },
+    {
+      "id": "dds.feature.gd-08",
+      "title": "GD-08 — Nghiệp Lực",
+      "kind": "feature.lifecycle",
+      "summary": "Đang nghiên cứu; chưa viết code.",
+      "path": "GD-08.json",
+      "revision": 1,
+      "documentationStatus": "draft",
+      "implementationStatus": "planned",
+      "references": [
+        {
+          "id": "dds.research.gd-08",
+          "relation": "research"
+        }
+      ],
+      "provenance": "TTKM Master Knowledge Base v1.0",
+      "sha256": "d557e1d64c6e352c48ff1ad61fc7a11fabe3be4867898a1132041bff9d2435f1",
+      "featureId": "GD-08"
+    },
+    {
+      "id": "dds.feature.gd-09",
+      "title": "GD-09 — Xã hội",
+      "kind": "feature.lifecycle",
+      "summary": "Đang nghiên cứu; chưa viết code.",
+      "path": "GD-09.json",
+      "revision": 1,
+      "documentationStatus": "draft",
+      "implementationStatus": "planned",
+      "references": [
+        {
+          "id": "dds.research.gd-09",
+          "relation": "research"
+        }
+      ],
+      "provenance": "TTKM Master Knowledge Base v1.0",
+      "sha256": "e302d167b0ee6b67ea017178dea830b4c908b0c889a1af962edc3be9450d353e",
+      "featureId": "GD-09"
+    },
+    {
+      "id": "dds.feature.gd-10",
+      "title": "GD-10 — Chu trình sống",
+      "kind": "feature.lifecycle",
+      "summary": "Đang nghiên cứu; chưa viết code.",
+      "path": "GD-10.json",
+      "revision": 1,
+      "documentationStatus": "draft",
+      "implementationStatus": "planned",
+      "references": [
+        {
+          "id": "dds.research.gd-10",
+          "relation": "research"
+        }
+      ],
+      "provenance": "TTKM Master Knowledge Base v1.0",
+      "sha256": "4064df2ad21f30e546a47f31bf4909af134760b76dcf60f39a9004a07f5ec22b",
+      "featureId": "GD-10"
+    },
+    {
+      "id": "dds.feature.ext-01",
+      "title": "EXT-01 — Engine SDK Extension API",
+      "kind": "feature.lifecycle",
+      "summary": "Technical prototype with test evidence, pending owner approval and stabilization.",
+      "path": "EXT-01.json",
+      "revision": 1,
+      "documentationStatus": "review",
+      "implementationStatus": "experimental",
+      "references": [
+        {
+          "id": "dds.research.extensions",
+          "relation": "research"
+        },
+        {
+          "id": "dds.spec.extensions",
+          "relation": "specification"
+        },
+        {
+          "id": "dds.verify.extensions",
+          "relation": "verification"
+        }
+      ],
+      "provenance": "Unified Studio 1.1 prototype with explicit approval pending",
+      "sha256": "b0d6db7fc853238cfbc40a263917c4741e0b9163d0fc950f95114feca7a78be7",
+      "featureId": "EXT-01"
+    },
+    {
+      "id": "dds.feature.wee-01",
+      "title": "WEE-01 — World Event Engine",
+      "kind": "feature.lifecycle",
+      "summary": "Runtime orchestration prototype, technical review pending",
+      "path": "WEE-01.json",
+      "revision": 1,
+      "documentationStatus": "review",
+      "implementationStatus": "experimental",
+      "references": [
+        {
+          "id": "dds.research.world-event",
+          "relation": "research"
+        },
+        {
+          "id": "dds.spec.world-event",
+          "relation": "specification"
+        },
+        {
+          "id": "dds.verify.world-event",
+          "relation": "verification"
+        }
+      ],
+      "provenance": "Unified Studio 1.2 World Event Engine",
+      "sha256": "1ec235aa43cd79f9ac43ed5d6502fa31ac54430d8ae8bd1d5a500f9da758c6e9",
+      "featureId": "WEE-01"
+    }
+  ]
+}

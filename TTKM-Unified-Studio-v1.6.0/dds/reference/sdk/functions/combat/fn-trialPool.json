@@ -1,0 +1,165 @@
+{
+  "id": "ttkm.combat.trialPool",
+  "version": 1,
+  "category": "combat",
+  "title": "Tạo đấu thủ mô phỏng",
+  "description": "Sinh tập đấu thủ thử nghiệm. SDK giới hạn mỗi lần 30 đấu thủ.",
+  "engineFunction": "trialPool",
+  "effect": "read-only",
+  "domainGuard": false,
+  "context": {
+    "required": [
+      "now",
+      "seed"
+    ],
+    "schema": {
+      "$ref": "../../types/Context.json"
+    }
+  },
+  "inputs": [
+    {
+      "id": "count",
+      "direction": "input",
+      "required": false,
+      "schema": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 30,
+        "default": 2
+      },
+      "label": "Số lượng",
+      "typeId": "json.integer"
+    },
+    {
+      "id": "minLevel",
+      "direction": "input",
+      "required": false,
+      "schema": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 120,
+        "default": 1
+      },
+      "label": "Level tối thiểu",
+      "typeId": "json.integer"
+    },
+    {
+      "id": "maxLevel",
+      "direction": "input",
+      "required": false,
+      "schema": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 120,
+        "default": 120
+      },
+      "label": "Level tối đa",
+      "typeId": "json.integer"
+    },
+    {
+      "id": "mode",
+      "direction": "input",
+      "required": false,
+      "schema": {
+        "type": "string",
+        "enum": [
+          "random",
+          "specialist"
+        ],
+        "default": "random"
+      },
+      "label": "Chế độ",
+      "typeId": "json.string"
+    },
+    {
+      "id": "school",
+      "direction": "input",
+      "required": false,
+      "schema": {
+        "type": "string",
+        "minLength": 0,
+        "maxLength": 80,
+        "default": ""
+      },
+      "label": "Môn phái",
+      "typeId": "json.string"
+    }
+  ],
+  "outputs": [
+    {
+      "id": "result",
+      "direction": "output",
+      "required": true,
+      "schema": {
+        "$ref": "../../types/TrialPool.json"
+      },
+      "label": "Kết quả",
+      "pointer": "",
+      "typeId": "ttkm.type.TrialPool"
+    }
+  ],
+  "example": {
+    "count": 2,
+    "minLevel": 10,
+    "maxLevel": 15
+  },
+  "kind": "function",
+  "execution": {
+    "transport": "ttkm-sdk-registry",
+    "method": "POST",
+    "path": "/api/v1/execute",
+    "stateWrites": false,
+    "deterministic": true
+  },
+  "inputSchema": {
+    "type": "object",
+    "properties": {
+      "count": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 30,
+        "default": 2
+      },
+      "minLevel": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 120,
+        "default": 1
+      },
+      "maxLevel": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 120,
+        "default": 120
+      },
+      "mode": {
+        "type": "string",
+        "enum": [
+          "random",
+          "specialist"
+        ],
+        "default": "random"
+      },
+      "school": {
+        "type": "string",
+        "minLength": 0,
+        "maxLength": 80,
+        "default": ""
+      }
+    },
+    "required": [],
+    "additionalProperties": false
+  },
+  "outputSchema": {
+    "type": "object",
+    "properties": {
+      "result": {
+        "$ref": "../../types/TrialPool.json"
+      }
+    },
+    "required": [
+      "result"
+    ],
+    "additionalProperties": false
+  }
+}

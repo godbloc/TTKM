@@ -1,0 +1,125 @@
+{
+  "format": "TTKM.dds.registry",
+  "schemaVersion": "2.0.0",
+  "id": "dds.registry.specifications",
+  "title": "Specifications",
+  "summary": "Đặc tả trước triển khai; trạng thái duyệt độc lập.",
+  "children": [],
+  "entries": [
+    {
+      "id": "dds.spec.template",
+      "title": "Mẫu đặc tả trước triển khai",
+      "kind": "specification.template",
+      "summary": "Checklist chuẩn để viết đặc tả trước code.",
+      "path": "template.md",
+      "revision": 1,
+      "documentationStatus": "draft",
+      "implementationStatus": "unknown",
+      "references": [
+        {
+          "id": "dds.standard.lifecycle",
+          "relation": "requires"
+        }
+      ],
+      "provenance": "TTKM DDS v1.0; Phase 4.1 README",
+      "sha256": "cab77ff74e5b749453043f74c7ab4ac39c4b9812a10461b9deb6d5f710a9d277"
+    },
+    {
+      "id": "dds.spec.build-bridge",
+      "title": "DDS Build Bridge — Specification",
+      "kind": "specification",
+      "summary": "Contract dự kiến/current experimental: đọc TTKM.sdk.registry 1.0.0, tạo leaf JSON per function/type và bản chụp registry.",
+      "path": "dds-build-bridge.md",
+      "revision": 1,
+      "documentationStatus": "review",
+      "implementationStatus": "experimental",
+      "references": [
+        {
+          "id": "dds.research.build-bridge",
+          "relation": "requires"
+        },
+        {
+          "id": "dds.standard.registry",
+          "relation": "requires"
+        }
+      ],
+      "provenance": "DDS Build Bridge 1.0 — design and implementation; no engine runtime verification",
+      "sha256": "304b86903279f94f86e6ab1439342c68e7551e895e8f0c3eb9a9956b42f74a11"
+    },
+    {
+      "id": "dds.spec.extensions",
+      "title": "Extension API 1.0.0 — Contract",
+      "kind": "specification",
+      "summary": "Extension API 1.0.0 — Contract",
+      "path": "extension-api.md",
+      "revision": 1,
+      "documentationStatus": "review",
+      "implementationStatus": "experimental",
+      "references": [
+        {
+          "id": "dds.research.extensions",
+          "relation": "requires"
+        },
+        {
+          "id": "dds.standard.lifecycle",
+          "relation": "requires"
+        }
+      ],
+      "provenance": "Unified Studio 1.1 extension technical pilot; pending user review",
+      "sha256": "04b1d2bbac8e4517e2c1774bb26221a0325ecc82dc51784bfc0a964ca9a66309"
+    },
+    {
+      "id": "dds.spec.world-event",
+      "title": "World Event Engine alpha — public operation contract",
+      "kind": "specification",
+      "summary": "World Event Engine alpha — public operation contract",
+      "path": "world-event-contract.md",
+      "revision": 1,
+      "documentationStatus": "review",
+      "implementationStatus": "experimental",
+      "references": [
+        {
+          "id": "dds.research.world-event",
+          "relation": "requires"
+        },
+        {
+          "id": "dds.spec.extensions",
+          "relation": "requires"
+        }
+      ],
+      "provenance": "Unified Studio 1.2 world event prototype; user direction and technical design; review pending",
+      "sha256": "edb4028b9731017031dde56883b2b35e3f61405a75b9abfd640e81f76aa5c05a"
+    },
+    {
+      "id": "dds.spec.game-data-event-platform",
+      "title": "Game Data Event-driven Platform",
+      "kind": "specification",
+      "summary": "World state, deterministic event execution, scenario management and roadmap.",
+      "path": "game-data-event-platform.md",
+      "revision": 1,
+      "documentationStatus": "review",
+      "implementationStatus": "experimental",
+      "references": [],
+      "provenance": "TTKM 1.5.0 pilot; user-directed modular Publisher; review pending",
+      "sha256": "1d51bbcda19b1220cd040b8cb60fec6814f9365958cfbce57941a2ca1ad94ace"
+    },
+    {
+      "id": "dds.spec.world-runtime-service",
+      "title": "World Runtime Service — Contract",
+      "kind": "specification",
+      "summary": "Data ownership, WorldBuilding package, Client and World API, persistence and limits.",
+      "path": "world-runtime-service.md",
+      "revision": 1,
+      "documentationStatus": "review",
+      "implementationStatus": "experimental",
+      "references": [
+        {
+          "id": "dds.research.world-runtime-service",
+          "relation": "requires"
+        }
+      ],
+      "provenance": "Unified Studio 1.6.0; local implementation/test; review pending",
+      "sha256": "f5b639cd2fb355457826406e12340fd8ea7752bc9e3e46f2371f07657f05c2cb"
+    }
+  ]
+}

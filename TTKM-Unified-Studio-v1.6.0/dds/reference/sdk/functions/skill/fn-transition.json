@@ -1,0 +1,91 @@
+{
+  "id": "ttkm.skill.transition",
+  "version": 1,
+  "category": "skill",
+  "title": "Chuyển trạng thái kỹ năng",
+  "description": "Kiểm tra thay đổi kỹ năng giữa hai hồ sơ; Engine kiểm tra điều kiện.",
+  "engineFunction": "skillTransition",
+  "effect": "candidate-state",
+  "domainGuard": true,
+  "context": {
+    "required": [
+      "now",
+      "seed"
+    ],
+    "schema": {
+      "$ref": "../../types/Context.json"
+    }
+  },
+  "inputs": [
+    {
+      "id": "previous",
+      "direction": "input",
+      "required": true,
+      "schema": {
+        "$ref": "../../types/CharacterState.json"
+      },
+      "label": "Trạng thái trước",
+      "typeId": "ttkm.type.CharacterState"
+    },
+    {
+      "id": "next",
+      "direction": "input",
+      "required": true,
+      "schema": {
+        "$ref": "../../types/CharacterState.json"
+      },
+      "label": "Trạng thái đề xuất",
+      "typeId": "ttkm.type.CharacterState"
+    }
+  ],
+  "outputs": [
+    {
+      "id": "state",
+      "direction": "output",
+      "required": true,
+      "schema": {
+        "$ref": "../../types/CharacterState.json"
+      },
+      "label": "Trạng thái mới",
+      "pointer": "",
+      "typeId": "ttkm.type.CharacterState"
+    }
+  ],
+  "example": null,
+  "kind": "function",
+  "execution": {
+    "transport": "ttkm-sdk-registry",
+    "method": "POST",
+    "path": "/api/v1/execute",
+    "stateWrites": false,
+    "deterministic": true
+  },
+  "inputSchema": {
+    "type": "object",
+    "properties": {
+      "previous": {
+        "$ref": "../../types/CharacterState.json"
+      },
+      "next": {
+        "$ref": "../../types/CharacterState.json"
+      }
+    },
+    "required": [
+      "previous",
+      "next"
+    ],
+    "additionalProperties": false
+  },
+  "outputSchema": {
+    "type": "object",
+    "properties": {
+      "state": {
+        "$ref": "../../types/CharacterState.json"
+      }
+    },
+    "required": [
+      "state"
+    ],
+    "additionalProperties": false
+  }
+}

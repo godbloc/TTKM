@@ -1,0 +1,106 @@
+<!doctype html><html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Ty Hộ • TTKM</title>
+<style>
+*{box-sizing:border-box}body{background:#101c20;color:#eae4d6;font:15px/1.55 system-ui;margin: auto;padding:24px;max-width:1120px}a,h1,h2,b{color:#efc98d}h1,h2{font-family:Georgia;margin:8px 0}a{margin-right:18px}section{padding:18px;background:#192c30;border:1px solid #365052;border-radius:10px;margin:14px 0;overflow:auto}input,select,button{padding:10px;margin:4px;border-radius:6px;background:#102126;border:1px solid #486567;color:inherit;font:inherit;max-width:96%}button{background:#efc98d;color:#12242a;font-weight:600;cursor:pointer}button:hover{background:#ffe6b8}button:disabled{opacity:.5}small,p{color:#b3cac8}#msg{position:sticky;top:0;background:#284849;padding:10px;color:#ffe0a8;z-index:1}table{border-collapse:collapse;width:100%;white-space:nowrap}td,th{text-align:right;border-bottom:1px solid #365052;padding:7px}td:first-child,th:first-child{text-align:left}#cash{display:flex;justify-content:space-between;flex-wrap:wrap;font-size:18px}#preview{color:#ffe0a8}input[type=number]{width:95px}
+</style>
+<a href="/awakening/">Căn Thức · Ngũ Đạo</a><a href="/">TTKM</a><a href="/assets-manager/">Kho & định mức</a><a href="/assets-lab/">Kiến tạo</a>
+<h1>Ty Hộ · Kinh tế giang hồ</h1>
+<div id="msg" role="status">Đang tải…</div>
+<section><label>Hồ sơ đã lưu <select id="hero"><option value="">Chọn nhân vật</option></select></label><a href="/character-engine/">Tạo nhân vật</a><p id="path"></p><label>Nhân vật <input id="who" value="CHAR:01"></label><label>Chợ <input id="where" value="SHOP:01"></label><button id="load">Tra cứu</button>
+<p id="cash"></p><small>1 lượng vàng = 100 lượng bạc = 100.000 đồng. Sổ cái ghi đồng nguyên.</small>
+<details><summary>Quản trị vốn và thưởng thử nghiệm</summary>
+<button id="openC">Mở ví +300</button><button id="openS">Mở quỹ tiệm +10.000</button>
+<input id="reward" type="number" value="200" aria-label="Thưởng"><button id="give">Cấp thưởng</button></details></section>
+<section><h2>Giao thương</h2>
+<p>Trong Manager, đặt định mức cho hàng đã Định Thiên và chuyển hàng đến tiệm. Hàng phải có giá gốc dương. Chọn từ danh sách hoặc nhập Genesis ID.</p>
+<select id="side" aria-label="Chiều"><option value="BUY">Mua</option><option value="SELL">Bán</option></select>
+<input id="item" list="items" placeholder="Genesis ID"><datalist id="items"></datalist>
+<label>Số lượng <input id="qty" type="number" value="1" min="1" max="1000"></label><button id="ask">Xem giá</button>
+<p id="preview"></p><button id="trade" disabled>Xác nhận</button>
+<p>Thuế trên giá hàng do nhân vật chịu cả hai chiều. Tiêu hao 1% · Nguyên liệu 2% · Trang bị và binh khí 5% · Còn lại 3%. Cấm bán vật nhiệm vụ.</p></section>
+<section><h2>Bảo Đồ Khảo Thí</h2>
+<p>Chọn Genesis ID ở mục Giao thương. Thương Đạo đã thức tỉnh có thể xem phẩm quý hiếm và giá sưu tầm ngay tại quầy. Các dòng khác cần có vật phẩm trong kho để khảo thí.</p>
+<button id="inspect">Xem giám định</button> <button id="certify" disabled>Khảo thí · miễn phí</button>
+<p id="report" role="status">Chưa giám định</p><small>Kết quả khảo thí lưu riêng theo nhân vật và chủng vật. Giá tiệm giữ nguyên.</small></section>
+<section><h2>Ngân sách tiêu dùng · đồng / ngày</h2>
+<p>Mỗi ô ghi số lượt × đơn giá thành tiền. Dự toán độc lập với ví. Nút Chi ghi phí dịch vụ mô phỏng một lượt, chưa áp dụng hiệu ứng lên nhân vật.</p>
+<label>Số ngày <input type="number" id="days" value="7"></label><label>Thu dự kiến/ngày <input type="number" id="income" value="600"></label>
+<table id="budget"></table><p>Chưa gồm mua hàng, thuế chợ và nguyên liệu tự mua.</p></section>
+<section><h2>Sổ giao dịch · 30 lần gần nhất</h2><table id="log"></table></section>
+<script>
+const el=id=>document.getElementById(id),val=id=>el(id).value.trim(),fmt=n=>n.toLocaleString('vi-VN')
+let data,order,busy=false
+function hideReport(){el('report').textContent='Chưa giám định';el('certify').disabled=true}
+function clearQuote(){hideReport();order=null;el('trade').disabled=true;el('preview').textContent=''}
+function row(id,values,header=false){
+ const tr=el(id).insertRow()
+ for(const x of values){const c=document.createElement(header?'th':'td');tr.append(c);c.append(x)}
+}
+function budget(){
+ if(!data)return
+ const d=+val('days'),income=+val('income'),tot=[0,0,0]
+ el('budget').replaceChildren()
+ if(!Number.isInteger(d)||d<1||d>365||!Number.isSafeInteger(income)||income<0||income>1e9){el('budget').textContent='Chọn 1–365 ngày và mức thu 0–1 tỷ đồng nguyên';return}
+ row('budget',['Hoạt động','Đơn giá','An cư','Hành tẩu','Viễn chinh','Một lượt'],true)
+ data.plan.forEach(([name,c,...ns],index)=>{
+ const b=document.createElement('button');b.textContent='Chi';b.onclick=()=>run({op:'SERVICE',index})
+ row('budget',[name,c,...ns.map((n,i)=>{tot[i]+=n*c;return n+' × '+c+' = '+n*c}),b])})
+ for(const [name,f] of [['Chi mỗi ngày',x=>x],['Chi '+d+' ngày',x=>x*d],['Dư / thiếu '+d+' ngày',x=>(income-x)*d]])row('budget',[name,'',...tot.map(x=>fmt(f(x))),''],true)
+}
+function render(){
+ const viewer=data.viewer
+ document.querySelector('a[href^="/awakening/"]').href='/awakening/?character='+encodeURIComponent(val('who').slice(5))
+ el('path').textContent=(viewer.path||'Chưa xác định dòng')+(viewer.skill?' · Căn Thức Tuệ Nhãn · Bậc '+viewer.tier:'')
+ el('inspect').textContent=viewer.skill?'Dùng Tuệ Nhãn':'Xem giám định'
+ const x=data.inspection
+ if(x){
+  el('certify').disabled=!x.owned||x.certified||x.skill
+  const r=x.report
+  el('report').textContent=x.name+' · '+(r?x.source+' · '+r.title+' · '+(r.collector===null?'Không định giá':fmt(r.collector)+' đồng')+(r.factor?' · ×'+fmt(r.factor)+' · Đồng Cục tối đa '+r.k:'')+(r.repeats?' · '+(r.repeats.map(([word,ids])=>word+' ở Cục '+ids.join(', ')).join(' / ')||'Không có chuỗi lặp'):''):'Chưa rõ phẩm và giá trị · '+(x.owned?'Có thể khảo thí':'Cần sở hữu để khảo thí'))
+ }
+
+ el('cash').replaceChildren()
+ for(const [k,x] of [['Ví',data.wallet],['Quỹ chợ',data.merchant],['Kho thuế toàn cục',data.treasury]]){
+ const b=document.createElement('b');b.textContent=k+' · '+fmt(x);el('cash').append(b)}
+ el('items').replaceChildren(...data.markets.map(x=>new Option(x,x)))
+ el('log').replaceChildren();row('log',['Thời điểm','Nghiệp vụ','Nội dung','Chợ','Thuế','± Ví','Số dư'],true)
+ for(const r of data.history)row('log',[new Date(r.at).toLocaleString('vi-VN'),r.op,r.name+(r.quantity?' × '+r.quantity:''),r.shop,r.tax,r.delta,r.balance])
+ budget()
+}
+async function run(body={},estimate=false){
+ if(busy)return
+ busy=true;clearQuote()
+ const selected=val('item')
+ const base={char:val('who'),shop:val('where')}
+ const post=async(route,obj)=>{
+ const res=await fetch('/api/assets/'+route,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...base,...obj})})
+ const j=await res.json();if(!res.ok)throw Error(j.error||'Giao dịch thất bại');return j}
+ let saved=false
+ try{
+ if(body.op&&!estimate){await post('economy',{...body,actionId:Date.now()+'_'+crypto.randomUUID()});saved=true}
+ const result=await post('estimate',estimate?body:body.op==='APPRAISE'?{inspectId:body.genesisId}:{})
+ if(selected!==val('item')||base.char!==val('who')||base.shop!==val('where'))return
+ data=result;render()
+ if(data.quote&&body.op===val("side")&&body.genesisId===val("item")&&body.quantity===+val("qty")){
+ const q=data.quote
+ el('preview').textContent=q.name+' × '+q.quantity+' · Tiệm còn '+q.stock+' · Đang giữ '+q.held+' · Giá hàng '+fmt(q.gross)+' · Thuế '+q.rate+'% = '+fmt(q.tax)+' · Ví '+(q.delta>0?'+':'')+fmt(q.delta)
+ order={...body,expected:q.net};el('trade').disabled=false}
+ el('msg').textContent=saved?'Đã ghi sổ':base.char+'  /  '+base.shop+' · Đơn vị đồng'
+ }catch(e){el('msg').textContent=(saved?'Đã ghi sổ. Tải lại để kiểm tra. ':'')+e.message}finally{busy=false}
+}
+for(const id of ['who','where','item','qty','side'])el(id).oninput=()=>{clearQuote();if(['who','where'].includes(id)){el('cash').replaceChildren();el('log').replaceChildren();el('msg').textContent='Tra cứu lại ví và chợ'}}
+el('inspect').onclick=()=>val('item')?run({inspectId:val('item')},true):el('report').textContent='Chọn Genesis ID trước'
+el('certify').onclick=()=>run({op:'APPRAISE',genesisId:val('item')})
+el('hero').onchange=()=>{if(val('hero')){el('who').value=val('hero');clearQuote();el('path').textContent='';run()}}
+el('who').addEventListener('input',()=>{el('hero').value='';el('path').textContent='';el('inspect').textContent='Xem giám định'})
+fetch('/api/assets/viewers').then(r=>r.json()).then(list=>{for(const x of list)el('hero').append(new Option(x.name+' · '+(x.path||'Chưa chọn đạo'),x.char));el('hero').value=val('who')}).catch(()=>{el('hero').disabled=true})
+el('load').onclick=()=>run()
+el('openC').onclick=()=>run({op:'OPEN'})
+el('openS').onclick=()=>run({op:'OPEN',merchant:true})
+el('give').onclick=()=>run({op:'REWARD',amount:+val('reward')})
+el('ask').onclick=()=>run({op:val('side'),quantity:+val('qty'),genesisId:val('item')},true)
+el('trade').onclick=()=>order&&run(order)
+el('days').oninput=el('income').oninput=budget
+const selectedId=new URLSearchParams(location.search).get('character')
+if(selectedId)el('who').value='CHAR:'+selectedId
+run()
+</script></html>

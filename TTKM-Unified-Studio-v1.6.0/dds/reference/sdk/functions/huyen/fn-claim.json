@@ -1,0 +1,113 @@
+{
+  "id": "ttkm.huyen.claim",
+  "version": 1,
+  "category": "huyen",
+  "title": "Lĩnh hội",
+  "description": "Tính trạng thái ứng viên; điều kiện và chữ ký do Engine xác thực.",
+  "engineFunction": "claimHuyen",
+  "effect": "candidate-state",
+  "domainGuard": true,
+  "context": {
+    "required": [
+      "now",
+      "seed"
+    ],
+    "schema": {
+      "$ref": "../../types/Context.json"
+    }
+  },
+  "inputs": [
+    {
+      "id": "state",
+      "direction": "input",
+      "required": true,
+      "schema": {
+        "$ref": "../../types/CharacterState.json"
+      },
+      "label": "Trạng thái nhân vật",
+      "typeId": "ttkm.type.CharacterState"
+    },
+    {
+      "id": "formId",
+      "direction": "input",
+      "required": true,
+      "schema": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 28
+      },
+      "label": "ID thức",
+      "typeId": "json.integer"
+    },
+    {
+      "id": "signature",
+      "direction": "input",
+      "required": true,
+      "schema": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 256
+      },
+      "label": "Chữ ký cục",
+      "typeId": "json.string"
+    }
+  ],
+  "outputs": [
+    {
+      "id": "state",
+      "direction": "output",
+      "required": true,
+      "schema": {
+        "$ref": "../../types/CharacterState.json"
+      },
+      "label": "Trạng thái mới",
+      "pointer": "",
+      "typeId": "ttkm.type.CharacterState"
+    }
+  ],
+  "example": null,
+  "kind": "function",
+  "execution": {
+    "transport": "ttkm-sdk-registry",
+    "method": "POST",
+    "path": "/api/v1/execute",
+    "stateWrites": false,
+    "deterministic": true
+  },
+  "inputSchema": {
+    "type": "object",
+    "properties": {
+      "state": {
+        "$ref": "../../types/CharacterState.json"
+      },
+      "formId": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 28
+      },
+      "signature": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 256
+      }
+    },
+    "required": [
+      "state",
+      "formId",
+      "signature"
+    ],
+    "additionalProperties": false
+  },
+  "outputSchema": {
+    "type": "object",
+    "properties": {
+      "state": {
+        "$ref": "../../types/CharacterState.json"
+      }
+    },
+    "required": [
+      "state"
+    ],
+    "additionalProperties": false
+  }
+}

@@ -1,0 +1,86 @@
+﻿Mã loại,Tên loại,Nhóm,Điểm,Hạng đề xuất,Giá đề xuất,Mua,Bán,Ghi chú
+WEAPON_10,Vòng Xích Lưỡng Cực,WEAPON,80.28,S,5542,6693,4474,
+ACCESSORY_07,Hộ Phù,ACCESSORY,78.28,A,2621,3166,2115,
+WEAPON_16,Con Lắc Ly Tâm,WEAPON,78.07,A,5211,6293,4207,
+WEAPON_17,Búa Đòn Bẩy Gập,WEAPON,78.07,A,5211,6293,4207,
+WEAPON_11,Thương Đinh Phân Cực,WEAPON,77.9,A,5185,6262,4186,
+WEAPON_07,Chùy,WEAPON,76.97,A,5046,6094,4074,
+ARMOR_01,Giáp,ARMOR,76.84,A,4021,4857,3246,
+WEAPON_05,Kích,WEAPON,76.71,A,5007,6047,4042,
+WEAPON_02,Đại Đao,WEAPON,75.35,A,4803,5801,3877,
+WEAPON_23,Giáp Tay Lõi Tinh Thể,WEAPON,75.35,A,4803,5801,3877,
+WEAPON_13,Trống Xung Chấn,WEAPON,75.26,A,4789,5784,3866,
+ACCESSORY_01,Ngọc Bội,ACCESSORY,74.46,A,2335,2821,1884,
+ARMOR_02,Bào,ARMOR,74.41,A,3729,4504,3010,
+ARMOR_05,Ngoa,ARMOR,73.74,A,3649,4407,2945,
+ACCESSORY_02,Giới Chỉ,ACCESSORY,72.46,A,2185,2639,1764,
+WEAPON_03,Trường Thương,WEAPON,72.46,A,4369,5277,3527,
+WEAPON_04,Côn,WEAPON,72.38,A,4357,5262,3517,
+WEAPON_21,Vòng Xoáy Từ Trường,WEAPON,69.66,A,3975,4801,3209,
+WEAPON_22,Roi Tuần Hoàn Khí Mạch,WEAPON,69.57,A,3968,4793,3203,
+WEAPON_18,Cặp Chĩa Đối Xứng,WEAPON,68.3,A,3873,4677,3127,
+WEAPON_12,La Bàn Trấn Huyệt,WEAPON,67.45,A,3809,4601,3075,
+WEAPON_20,Gương Hội Tụ,WEAPON,67.19,A,3789,4576,3059,
+WEAPON_19,Quạt Lưỡng Cực,WEAPON,67.1,A,3783,4569,3054,
+WEAPON_09,Huyền Cầm Trấn Hồn,WEAPON,67.02,A,3777,4562,3049,
+WEAPON_14,Sáo Đao Khí,WEAPON,67.02,A,3777,4562,3049,
+WEAPON_01,Trường Kiếm,WEAPON,66.94,A,3771,4554,3044,
+WEAPON_24,Trượng La Bàn Trận Đồ,WEAPON,66.09,A,3707,4478,2992,
+ACCESSORY_05,Đai,ACCESSORY,65.66,A,1837,2219,1482,
+WEAPON_06,Nhuyễn Tiên,WEAPON,65.58,A,3669,4431,2962,
+ACCESSORY_03,Thủ Trạc,ACCESSORY,64.9,A,1809,2186,1460,
+ARMOR_07,Hộ Kiên,ARMOR,64.47,A,2868,3464,2315,
+ACCESSORY_06,Trâm,ACCESSORY,64.05,A,1777,2147,1434,
+ARMOR_06,Y,ARMOR,63.71,A,2823,3410,2279,
+WEAPON_15,Đàn Hạc Dây Tơ,WEAPON,63.11,A,3483,4207,2812,
+ARMOR_03,Khôi,ARMOR,62.47,A,2748,3320,2218,
+ACCESSORY_04,Hương Nang,ACCESSORY,60.09,A,1628,1967,1313,
+ARMOR_04,Hộ Uyển,ARMOR,59.92,B,2595,3135,2094,
+WEAPON_08,Ám Khí,WEAPON,59.03,B,3177,3837,2565,
+CONSUMABLE_01,Đan,CONSUMABLE,50,B,125,146,104,
+CONSUMABLE_02,Hoàn,CONSUMABLE,50,B,125,146,104,
+CONSUMABLE_03,Tán,CONSUMABLE,50,B,125,146,104,
+CONSUMABLE_04,Dược,CONSUMABLE,50,B,125,146,104,
+CONSUMABLE_05,Tửu,CONSUMABLE,50,B,125,146,104,
+CONSUMABLE_06,Trà,CONSUMABLE,50,B,125,146,104,
+CONSUMABLE_07,Cao,CONSUMABLE,50,B,125,146,104,
+MATERIAL_01,Thạch,MATERIAL,50,B,63,75,51,
+MATERIAL_02,Khoáng,MATERIAL,50,B,63,75,51,
+MATERIAL_03,Mộc,MATERIAL,50,B,63,75,51,
+MATERIAL_04,Ti,MATERIAL,50,B,63,75,51,
+MATERIAL_05,Bì,MATERIAL,50,B,63,75,51,
+MATERIAL_06,Cốt,MATERIAL,50,B,63,75,51,
+MATERIAL_07,Tinh,MATERIAL,50,B,63,75,51,
+MATERIAL_08,Thảo,MATERIAL,50,B,63,75,51,
+TOOL_01,Lô,TOOL,,,,,,Thiếu điểm Hiệu suất / Độ chính xác
+TOOL_02,Chùy Rèn,TOOL,,,,,,Thiếu điểm Hiệu suất / Độ chính xác
+TOOL_03,Châm,TOOL,,,,,,Thiếu điểm Hiệu suất / Độ chính xác
+TOOL_04,Bàn,TOOL,,,,,,Thiếu điểm Hiệu suất / Độ chính xác
+TOOL_05,Đăng,TOOL,,,,,,Thiếu điểm Hiệu suất / Độ chính xác
+TOOL_06,Hồ,TOOL,,,,,,Thiếu điểm Hiệu suất / Độ chính xác
+TOOL_07,La Bàn,TOOL,,,,,,Thiếu điểm Hiệu suất / Độ chính xác
+TOOL_08,Hộp,TOOL,,,,,,Thiếu điểm Hiệu suất / Độ chính xác
+FURNITURE_01,Án,FURNITURE,,,,,,Thiếu điểm Tiện ích / Chế tác
+FURNITURE_02,Kỷ,FURNITURE,,,,,,Thiếu điểm Tiện ích / Chế tác
+FURNITURE_03,Sàng,FURNITURE,,,,,,Thiếu điểm Tiện ích / Chế tác
+FURNITURE_04,Bình Phong,FURNITURE,,,,,,Thiếu điểm Tiện ích / Chế tác
+FURNITURE_05,Quỹ,FURNITURE,,,,,,Thiếu điểm Tiện ích / Chế tác
+FURNITURE_06,Giá,FURNITURE,,,,,,Thiếu điểm Tiện ích / Chế tác
+FURNITURE_07,Đôn,FURNITURE,,,,,,Thiếu điểm Tiện ích / Chế tác
+FURNITURE_08,Bình,FURNITURE,,,,,,Thiếu điểm Tiện ích / Chế tác
+TALISMAN_01,Phù,TALISMAN,,,,,,Chưa có lượng hồi trực tiếp
+TALISMAN_02,Chú,TALISMAN,,,,,,Chưa có lượng hồi trực tiếp
+TALISMAN_03,Ấn,TALISMAN,,,,,,Chưa có lượng hồi trực tiếp
+DOCUMENT_01,Quyển,DOCUMENT,,,,,,Thiếu điểm Nội dung / Toàn vẹn
+DOCUMENT_02,Sách,DOCUMENT,,,,,,Thiếu điểm Nội dung / Toàn vẹn
+DOCUMENT_03,Đồ,DOCUMENT,,,,,,Thiếu điểm Nội dung / Toàn vẹn
+DOCUMENT_04,Lệnh,DOCUMENT,,,,,,Thiếu điểm Nội dung / Toàn vẹn
+DOCUMENT_05,Thư,DOCUMENT,,,,,,Thiếu điểm Nội dung / Toàn vẹn
+QUEST_01,Tín Vật,QUEST,,,,,,Nhiệm vụ · cấm giao dịch
+QUEST_02,Di Vật,QUEST,,,,,,Nhiệm vụ · cấm giao dịch
+QUEST_03,Lệnh Bài,QUEST,,,,,,Nhiệm vụ · cấm giao dịch
+TRADE_01,Châu,TRADE,,,,,,Thiếu điểm Chất lượng / Độ hiếm
+TRADE_02,Ngọc,TRADE,,,,,,Thiếu điểm Chất lượng / Độ hiếm
+TRADE_03,Gấm,TRADE,,,,,,Thiếu điểm Chất lượng / Độ hiếm
+TRADE_04,Hương,TRADE,,,,,,Thiếu điểm Chất lượng / Độ hiếm
+TRADE_05,Bảo Hạp,TRADE,,,,,,Thiếu điểm Chất lượng / Độ hiếm

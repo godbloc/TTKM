@@ -1,0 +1,72 @@
+{
+  "format": "TTKM.dds.registry",
+  "schemaVersion": "2.0.0",
+  "id": "dds.registry.reference.api",
+  "title": "HTTP Interfaces",
+  "summary": "",
+  "children": [],
+  "entries": [
+    {
+      "id": "dds.api.legacy",
+      "title": "Legacy HTTP API v1",
+      "kind": "reference",
+      "summary": "GET/POST public API, envelope, giới hạn; chưa có OpenAPI đầy đủ.",
+      "path": "legacy-v1.md",
+      "revision": 1,
+      "documentationStatus": "declared",
+      "implementationStatus": "implemented",
+      "references": [
+        {
+          "id": "dds.arch.overview",
+          "relation": "requires"
+        }
+      ],
+      "provenance": "TTKM DDS v1.0; Phase 4.1 README",
+      "sha256": "f0853acd283e569ac77dc669ec5840ce9a7f4112ec4d5d947d02b170e5423892"
+    },
+    {
+      "id": "dds.api.sdk-registry",
+      "title": "SDK Registry transport",
+      "kind": "reference",
+      "summary": "Transport của 30 SDK functions, không thực thi trong DDS.",
+      "path": "sdk-registry.md",
+      "revision": 1,
+      "documentationStatus": "declared",
+      "implementationStatus": "implemented",
+      "references": [
+        {
+          "id": "dds.release.phase4.1",
+          "relation": "version-pin"
+        }
+      ],
+      "provenance": "TTKM DDS v1.0; Phase 4.1 README",
+      "sha256": "3f72bac5e96050af859ec0eb1b890104919740afb31fc2e1e2d73e27d02625f7"
+    },
+    {
+      "id": "dds.api.platform",
+      "title": "Platform HTTP & Runtime Preview",
+      "kind": "reference",
+      "summary": "Platform, runtime graph, templates, media HTTP API.",
+      "path": "platform.md",
+      "revision": 1,
+      "documentationStatus": "declared",
+      "implementationStatus": "implemented",
+      "references": [
+        {
+          "id": "dds.platform.graph-contract",
+          "relation": "requires"
+        },
+        {
+          "id": "dds.platform.content",
+          "relation": "requires"
+        },
+        {
+          "id": "dds.platform.media",
+          "relation": "requires"
+        }
+      ],
+      "provenance": "TTKM DDS v1.0; Phase 4.1 README",
+      "sha256": "f16985fac17e478a28cc5025aa7d3eb89a42f7f8f0746d3fa7274d4118f761cc"
+    }
+  ]
+}

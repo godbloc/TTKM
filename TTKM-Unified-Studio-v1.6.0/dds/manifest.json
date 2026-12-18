@@ -1,0 +1,20 @@
+{
+  "format": "TTKM.dds.release",
+  "version": "2.1.0",
+  "schemaVersion": "2.0.0",
+  "date": "2026-12-17",
+  "rootRegistry": "registry.json",
+  "baseline": "Architecture 2.0 Phase 4.1",
+  "engineVersion": "7.0.0-alpha.2.2",
+  "sdkVersion": "2.0.0-alpha.3",
+  "catalogHash": "add5bf124557eca23b0b3e5ac4c1912ad3a1f0843376311fcd99185476f43940",
+  "engineHash": "076ba2ae9cc328908ee9c3a8fe60f3f0140e89a4088613d72733bcebad93713f",
+  "documentationStatus": "review",
+  "registryCount": 28,
+  "documentCount": 104,
+  "functionCount": 30,
+  "typeCount": 16,
+  "softwareTests": "see verification records; no automatic bridge tests",
+  "viewer": "index.html",
+  "bridgeVersion": "1.2.0"
+}

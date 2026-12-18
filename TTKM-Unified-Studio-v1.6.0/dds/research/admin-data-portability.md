@@ -1,0 +1,12 @@
+# Pre-design research — Admin & Data Portability
+
+Problem: installation, data paths, runtime and knowledge should not be coupled to an extracted bundle. SDK path selection is locked when supervised by Hub. Absolute paths valid on one machine are not portable across server changes.
+
+Alternatives: manual profile editing (difficult and easy to misconfigure); online hot switch (risk of open database handles and concurrent writes); coordinated offline switch with live admin UI (selected). One shared admin boundary coordinates SDK and Platform; no new engine algorithms. Copying only SQLite misses world drafts, queues, projects, assets and extension selection. A single compressed data packet is preferred to copying loose files; relative paths and checksums travel, server-specific absolute paths do not.
+
+Design tradeoffs: stopped writers provide a consistent capture; gzip packet streams large files without dependencies. Restore into a brand-new working root before pointer changes; block unknown source fingerprints instead of automatic schema conversion. Keep old registry and old roots. No merge, no distributed lock/multi-host database support or network-facing admin auth. No guarantee for independently running legacy writers, external referenced files, unsaved changes, interrupted multi-filesystem commit, or untrusted backups. Source/DDS preservation is a separate release/version-control task.
+
+Status: technical pilot; user requested simpler browser, reload, compressed backup and direct restore. Review after Windows and live data compatibility verification.
+
+## Research decision: lifetime ownership rather than marker files (1.4.1)
+Problem: power loss or force-stop leaves a marker; PID reuse, malformed metadata or an abandoned recovery guard makes a subsequent valid startup fail. Deleting every file indiscriminately would allow parallel writers and risk corruption. Alternatives: drop all exclusion (rejected), PID/age recovery (failed in practice), OS-managed lifetime lease on a dedicated SQLite connection (selected; runtime already requires Node with SQLite). Child writer lease remains held when its supervisor dies until that child exits. Existing game files and portable archive fingerprints stay unchanged. Success gates: ordinary and abrupt exit, contention, stale marker, root rebinding, backup exclusion, preserved world/character data. Local-filesystem scope; legacy/standalone writers must be stopped for migration.

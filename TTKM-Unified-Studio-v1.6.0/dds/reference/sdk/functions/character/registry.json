@@ -1,0 +1,156 @@
+{
+  "format": "TTKM.dds.registry",
+  "schemaVersion": "2.0.0",
+  "id": "dds.registry.reference.sdk.functions.character",
+  "title": "Character Functions",
+  "summary": "",
+  "children": [],
+  "entries": [
+    {
+      "id": "ttkm.character.calculate",
+      "title": "Tính chỉ số",
+      "kind": "sdk.function",
+      "summary": "Tính thiên mệnh, Bát Đồ và tăng trưởng theo thông số mô phỏng.",
+      "path": "fn-calculate.json",
+      "revision": 1,
+      "documentationStatus": "declared",
+      "implementationStatus": "implemented",
+      "references": [
+        {
+          "id": "ttkm.type.Astro",
+          "relation": "schema-ref"
+        },
+        {
+          "id": "ttkm.type.BaseStats",
+          "relation": "schema-ref"
+        },
+        {
+          "id": "ttkm.type.Context",
+          "relation": "schema-ref"
+        },
+        {
+          "id": "ttkm.type.Elements",
+          "relation": "schema-ref"
+        }
+      ],
+      "provenance": "TTKM-Declarative-Docs-v1.0.zip/sdk-catalog.json; byte-identical với TTKM-Architecture-2.0-Phase4.1.zip/architecture/phase3/TTKM-node-catalog.json.",
+      "sha256": "13de7b3d3214484ce7ed5cce103d5781fcb08907ed344ed3cb3e661c6cdb8bb0"
+    },
+    {
+      "id": "ttkm.character.snapshot",
+      "title": "Chỉ số hiện tại",
+      "kind": "sdk.function",
+      "summary": "Tính trạng thái và chỉ số hiện hành mà không thay đổi dữ liệu.",
+      "path": "fn-snapshot.json",
+      "revision": 1,
+      "documentationStatus": "declared",
+      "implementationStatus": "implemented",
+      "references": [
+        {
+          "id": "ttkm.type.Astro",
+          "relation": "schema-ref"
+        },
+        {
+          "id": "ttkm.type.BalanceMode",
+          "relation": "schema-ref"
+        },
+        {
+          "id": "ttkm.type.BaseStats",
+          "relation": "schema-ref"
+        },
+        {
+          "id": "ttkm.type.CharacterState",
+          "relation": "schema-ref"
+        },
+        {
+          "id": "ttkm.type.Context",
+          "relation": "schema-ref"
+        },
+        {
+          "id": "ttkm.type.Elements",
+          "relation": "schema-ref"
+        }
+      ],
+      "provenance": "TTKM-Declarative-Docs-v1.0.zip/sdk-catalog.json; byte-identical với TTKM-Architecture-2.0-Phase4.1.zip/architecture/phase3/TTKM-node-catalog.json.",
+      "sha256": "8c9535b038cb5de432101d08235d81c50cb758df039c554c5e88d6fc81b6e206"
+    },
+    {
+      "id": "ttkm.character.destinyPreview",
+      "title": "Xem trước Tam Nguyên",
+      "kind": "sdk.function",
+      "summary": "Tính trước thiên mệnh theo thời gian trong context.",
+      "path": "fn-destinyPreview.json",
+      "revision": 1,
+      "documentationStatus": "declared",
+      "implementationStatus": "implemented",
+      "references": [
+        {
+          "id": "ttkm.type.Astro",
+          "relation": "schema-ref"
+        },
+        {
+          "id": "ttkm.type.BalanceMode",
+          "relation": "schema-ref"
+        },
+        {
+          "id": "ttkm.type.CharacterInput",
+          "relation": "schema-ref"
+        },
+        {
+          "id": "ttkm.type.Context",
+          "relation": "schema-ref"
+        }
+      ],
+      "provenance": "TTKM-Declarative-Docs-v1.0.zip/sdk-catalog.json; byte-identical với TTKM-Architecture-2.0-Phase4.1.zip/architecture/phase3/TTKM-node-catalog.json.",
+      "sha256": "a2418a6376023f0eaf0e9616f51b3fdaa2932d39678c880405facb1b8c3b102a"
+    },
+    {
+      "id": "ttkm.character.create",
+      "title": "Khởi tạo nhân vật",
+      "kind": "sdk.function",
+      "summary": "Trả về hồ sơ ứng viên; không lưu và không cấp ID tự động.",
+      "path": "fn-create.json",
+      "revision": 1,
+      "documentationStatus": "declared",
+      "implementationStatus": "implemented",
+      "references": [
+        {
+          "id": "ttkm.type.CharacterInput",
+          "relation": "schema-ref"
+        },
+        {
+          "id": "ttkm.type.CharacterState",
+          "relation": "schema-ref"
+        },
+        {
+          "id": "ttkm.type.Context",
+          "relation": "schema-ref"
+        }
+      ],
+      "provenance": "TTKM-Declarative-Docs-v1.0.zip/sdk-catalog.json; byte-identical với TTKM-Architecture-2.0-Phase4.1.zip/architecture/phase3/TTKM-node-catalog.json.",
+      "sha256": "bc6f9eae75b3bebc45bfff459391295222a6bef67fceadde68d9b51c252144ff"
+    },
+    {
+      "id": "ttkm.character.validate",
+      "title": "Kiểm tra hồ sơ",
+      "kind": "sdk.function",
+      "summary": "Xác thực và chuẩn hóa trạng thái theo Engine.",
+      "path": "fn-validate.json",
+      "revision": 1,
+      "documentationStatus": "declared",
+      "implementationStatus": "implemented",
+      "references": [
+        {
+          "id": "ttkm.type.CharacterState",
+          "relation": "schema-ref"
+        },
+        {
+          "id": "ttkm.type.Context",
+          "relation": "schema-ref"
+        }
+      ],
+      "provenance": "TTKM-Declarative-Docs-v1.0.zip/sdk-catalog.json; byte-identical với TTKM-Architecture-2.0-Phase4.1.zip/architecture/phase3/TTKM-node-catalog.json.",
+      "sha256": "cc22bdd4ad98ba394c597cc696db65be6a6040bcaf088758a6d4e55ae322ec9b"
+    }
+  ]
+}

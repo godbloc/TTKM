@@ -1,0 +1,80 @@
+[
+  {
+    "region": "Trung Ương",
+    "names": [
+      "Thiên Cơ Lâu",
+      "Vạn Tượng Sơn Trang"
+    ],
+    "details": [
+      "Đóng vai trò Thủ Phủ Trung Tâm (Hub chính), nơi giao thoa của mọi tuyến đường và khởi nguồn các biến cố lớn.",
+      "Địa hình & Không khí Map: Nằm trên bình nguyên rộng lớn giữa thiên hạ, kiến trúc hùng vĩ mô phỏng theo đồ hình Bát Quái và 60 hoa giáp. Đây là nơi sầm uất nhất, tập trung võ lâm minh hội, lầu tình báo và chợ giao dịch bí kíp/tài nguyên.",
+      "Bản sắc & Thế mạnh: Gia tộc họ Cơ (hoặc họ Thôi) đời đời nắm giữ khả năng diễn dịch thiên cơ, chế tạo cơ quan thuật và trận pháp phòng thủ. Họ không thuần túy giỏi đánh tay đôi mà dùng \"Thế\" và \"Trận\" để điều phối cân bằng giữa Bát Môn.",
+      "Liên kết võ học: Chuyên tu Trung Cung và Đới Mạch, nắm giữ chìa khóa kích hoạt Ẩn Kỹ Hành Thổ (tầng 21–40) giúp ổn định địa mạch và hóa giải phản phệ nội công."
+    ],
+    "gates": []
+  },
+  {
+    "region": "Phương Đông",
+    "names": [
+      "Thanh Phong Dược Trang"
+    ],
+    "details": [
+      "Trung tâm của vùng rừng rậm, thung lũng thảo dược và các bến cảng phía Đông.",
+      "Địa hình & Không khí Map: Bao quanh bởi rừng trúc bạt ngàn, suối khoáng nóng và những khu vườn trồng kỳ hoa dị thảo quanh năm sương khói. Nhạc nền và nhịp sống tại đây mang cảm giác thanh tịnh, chữa lành.",
+      "Bản sắc & Thế mạnh: Gia tộc họ Liễu nổi tiếng khắp thiên hạ với y thuật cải tử hoàn sinh, luyện đan dược bổ trợ đột phá bình cảnh và chế tạo độc dược phòng thân. Mọi cao thủ bị tẩu hỏa nhập ma đều phải tìm về đây cầu cứu.",
+      "Liên kết võ học: Giao hảo mật thiết với Sinh Môn, chuyên nghiên cứu Âm Duy Mạch và thảo dược kích thích Ẩn Kỹ Hành Mộc, giúp hồi phục chân khí cực nhanh và giải trừ độc tố kinh mạch."
+    ],
+    "gates": [
+      "Sinh Môn"
+    ]
+  },
+  {
+    "region": "Phương Nam",
+    "names": [
+      "Xích Diệm Thần Binh Trang"
+    ],
+    "details": [
+      "Trung tâm của vùng núi lửa, sa mạc đỏ và các lò rèn khổng lồ phía Nam.",
+      "Địa hình & Không khí Map: Nằm bên sườn hỏa sơn, quanh năm rực ánh lửa lò rèn, tiếng búa nện vang dội cả một vùng trời. Đây là trung tâm chế tác vũ khí, giáp trụ và cường hóa trang bị của toàn bản đồ.",
+      "Bản sắc & Thế mạnh: Gia tộc họ Viêm tính tình hào sảng, bộc trực, tôn sùng sức mạnh thuần túy. Họ biết cách dẫn địa hỏa vào lò để rèn ra những thần binh có khả năng dẫn truyền chân khí từ 8 kỳ kinh của người sử dụng.",
+      "Liên kết võ học: Phối hợp chặt chẽ với Cảnh Môn và Thương Môn, chuyên tu Dương Kiều Mạch, nắm giữ Ẩn Kỹ Hành Hỏa giúp bộc phát sát thương cực hạn và phá hủy binh khí đối phương."
+    ],
+    "gates": [
+      "Thương Môn",
+      "Cảnh Môn"
+    ]
+  },
+  {
+    "region": "Phương Tây",
+    "names": [
+      "Bạch Hổ Thiết Kỵ Trang",
+      "Kim Qua Bảo"
+    ],
+    "details": [
+      "Trung tâm của vùng cao nguyên đá, mỏ khoáng sản quý và biên ải phía Tây.",
+      "Địa hình & Không khí Map: Thành trì xây bằng đá nguyên khối sừng sững giữa hẻm núi gió cát, mang đậm không khí quân sự, trang nghiêm và sát phạt. Đây là nơi tập trung các võ đài tỷ thí và nhiệm vụ hộ tiêu, trấn ải.",
+      "Bản sắc & Thế mạnh: Gia tộc họ Bạch vốn là dòng dõi danh tướng, nắm giữ nguồn khoáng thạch hiếm và đội quân thiết kỵ tinh nhuệ bậc nhất. Họ chuyên về binh pháp, ám khí cơ khí và các bài quyền cước thực chiến.",
+      "Liên kết võ học: Gắn bó với Khai Môn và Kinh Môn, chuyên luyện Đốc Mạch và Dương Duy Mạch, kích hoạt Ẩn Kỹ Hành Kim tạo ra kiếm khí/đao khí sắc bén vô song."
+    ],
+    "gates": [
+      "Khai Môn",
+      "Kinh Môn"
+    ]
+  },
+  {
+    "region": "Phương Bắc",
+    "names": [
+      "Hàn Uyên Thủy Tạ",
+      "Bắc Minh Trang"
+    ],
+    "details": [
+      "Trung tâm của vùng băng nguyên, hồ lớn và hệ thống thủy lộ chằng chịt phía Bắc.",
+      "Địa hình & Không khí Map: Một quần thể cung điện gỗ nổi trên mặt hồ băng quanh năm tuyết phủ. Không khí trầm mặc, bí ẩn, là nơi giao dịch tin tức ngầm và thử thách tâm cảnh khắc nghiệt nhất.",
+      "Bản sắc & Thế mạnh: Gia tộc họ Thủy (hoặc họ Mặc) giỏi thủy chiến, khinh công trên băng tuyết và thuật ẩn thân, thu thập bí mật giang hồ. Họ kiểm soát toàn bộ tuyến đường thủy huyết mạch nối liền các vùng.",
+      "Liên kết võ học: Đồng điệu với Hưu Môn và Nguyệt Hoa Cung, chuyên tu Nhâm Mạch và Âm Kiều Mạch, nắm giữ Ẩn Kỹ Hành Thủy giúp điều hòa tâm hỏa, chống tẩu hỏa nhập ma và phản đòn âm nhu."
+    ],
+    "gates": [
+      "Hưu Môn"
+    ]
+  }
+]

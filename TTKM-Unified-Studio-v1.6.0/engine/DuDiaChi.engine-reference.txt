@@ -1,0 +1,7 @@
+@echo off
+setlocal
+cd /d "%~dp0"
+node "%~dp0app\core\atlas-start.cjs" %*
+set "result=%errorlevel%"
+if not "%result%"=="0" pause
+exit /b %result%

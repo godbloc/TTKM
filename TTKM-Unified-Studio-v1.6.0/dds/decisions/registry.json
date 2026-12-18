@@ -1,0 +1,41 @@
+{
+  "format": "TTKM.dds.registry",
+  "schemaVersion": "2.0.0",
+  "id": "dds.registry.decisions",
+  "title": "Decision Records",
+  "summary": "Lý do và lịch sử quyết định.",
+  "children": [],
+  "entries": [
+    {
+      "id": "dds.decision.direction",
+      "title": "Quyết định định hướng dự án",
+      "kind": "decision",
+      "summary": "Định hướng đã nêu rõ trong hội thoại.",
+      "path": "direction.md",
+      "revision": 1,
+      "documentationStatus": "approved",
+      "implementationStatus": "unknown",
+      "references": [],
+      "provenance": "Chỉ dẫn trực tiếp của chủ dự án",
+      "sha256": "9b2554e4f556f51b314c0f67a1290f8ecc9bc4e0c09d1aa49db44f4da5af46ea"
+    },
+    {
+      "id": "dds.decision.template",
+      "title": "Mẫu ADR",
+      "kind": "decision.template",
+      "summary": "Lưu lịch sử quyết định không ghi đè.",
+      "path": "template.md",
+      "revision": 1,
+      "documentationStatus": "draft",
+      "implementationStatus": "unknown",
+      "references": [
+        {
+          "id": "dds.standard.lifecycle",
+          "relation": "requires"
+        }
+      ],
+      "provenance": "TTKM DDS v1.0; Phase 4.1 README",
+      "sha256": "d476f32fe61be3d8242391a862bcf7dea9e5ae3cdd8e16484d37938d417394b1"
+    }
+  ]
+}

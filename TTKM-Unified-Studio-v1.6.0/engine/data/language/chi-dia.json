@@ -1,0 +1,20 @@
+{
+ "groups":{
+ "Cư địa":["Trấn","Thành","Thôn","Phường","Thị","Trại"],
+ "Sơn thủy":["Sơn","Cốc","Phong","Lĩnh","Giang","Hồ","Đầm","Đảo","Khê"],
+ "Giao thương":["Độ","Dịch Trạm","Thương Hội","Khách Điếm","Quan"],
+ "Trang viên":["Sơn Trang","Biệt Viện","Lâu","Phủ"],
+ "Môn phái":["Tông","Môn","Tự","Đạo Quán","Cung"],
+ "Bí địa":["Thiên Các","Địa Khố","Tàn Cổ Động","Di tích","Cổ Mộ","Bí Cảnh"]},
+ "regions":{
+ "Thổ":["CENTRAL","Hoàng Trung Cẩm Mặc Ngọc Cổ","Thạch Thành Vân Đài Sa Uyển","tiếng chuông thành vọng qua mái ngói","bụi vàng phủ mờ dấu xe","ngọn đèn cuối chợ vừa tắt"],
+ "Mộc":["EAST","Thanh Bích Tùng Trúc Xuân Thúy","Diệp Lâm Mai Chi Lan Phong","mưa đêm còn đọng trên tàu lá","hương trà theo gió qua rèm","tiếng sáo lẫn trong rừng trúc"],
+ "Hỏa":["SOUTH","Xích Đan Chu Hồng Minh Viêm","Dương Liên Hà Quang Phượng Nhật","ráng đỏ trải dài trên mái phố","khói lò còn vương nơi đầu ngõ","gió nam cuốn tàn tro qua cửa"],
+ "Kim":["WEST","Bạch Kim Thiết Ngân Tố Hạo","Sa Nguyệt Chung Tuyền Nhạn Vũ","gió cát vừa lấp dấu chân người","tiếng lạc đà vọng lại từ xa","trăng non treo trên đường quan ải"],
+ "Thủy":["NORTH","Hàn Tuyết Huyền Băng U Bắc","Sương Vũ Giang Hải Tuyền Lam","sương phủ kín lối về","tuyết đầu mùa rơi trên bậc đá","gió bấc luồn qua khe cửa"]},
+ "threads":[
+ ["nửa tờ khế ước","người đứng tên đã mất từ mười năm trước","dấu son vừa đóng sáng nay","nhà giữ ấn"],
+ ["một trang gia phả","cả một chi họ đã bị gạch tên","nét mực bên lề lại chỉ về từ đường","người chép phả"],
+ ["mảnh ngọc khắc chữ quy","chủ nhân từng thề không trở lại","trên dây buộc còn vương hoa mới hái","người giữ cửa"],
+ ["cuốn sổ công đức","không ai nhận đã góp tiền","mọi khoản đều mang cùng một dấu tay","vị khách trọ năm xưa"]]
+}

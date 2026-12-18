@@ -1,0 +1,149 @@
+{
+  "format": "TTKM.dds.registry",
+  "schemaVersion": "2.0.0",
+  "id": "dds.registry.reference.platform",
+  "title": "Platform",
+  "summary": "",
+  "children": [],
+  "entries": [
+    {
+      "id": "dds.platform.boundaries",
+      "title": "2. Tách tầng đúng chức năng",
+      "kind": "reference",
+      "summary": "2. Tách tầng đúng chức năng",
+      "path": "boundaries.md",
+      "revision": 1,
+      "documentationStatus": "declared",
+      "implementationStatus": "implemented",
+      "references": [
+        {
+          "id": "dds.arch.overview",
+          "relation": "requires"
+        }
+      ],
+      "provenance": "TTKM DDS v1.0; Phase 4.1 README",
+      "sha256": "6b80ccd44bdb9b0d488feb2dde4242ccb334d0ad60bdf3520b0016954d26db7c"
+    },
+    {
+      "id": "dds.platform.node-editor",
+      "title": "3. Node Editor",
+      "kind": "reference",
+      "summary": "3. Node Editor",
+      "path": "node-editor.md",
+      "revision": 1,
+      "documentationStatus": "declared",
+      "implementationStatus": "implemented",
+      "references": [
+        {
+          "id": "dds.arch.overview",
+          "relation": "requires"
+        }
+      ],
+      "provenance": "TTKM DDS v1.0; Phase 4.1 README",
+      "sha256": "b7ab1834cde5520f5b3b00b8a22cf38f98fc45bbad4c12b71c0b28e04a87e9fc"
+    },
+    {
+      "id": "dds.platform.graph-contract",
+      "title": "4. Graph contract 1.0",
+      "kind": "reference",
+      "summary": "4. Graph contract 1.0",
+      "path": "graph-contract.md",
+      "revision": 1,
+      "documentationStatus": "declared",
+      "implementationStatus": "implemented",
+      "references": [
+        {
+          "id": "dds.arch.overview",
+          "relation": "requires"
+        }
+      ],
+      "provenance": "TTKM DDS v1.0; Phase 4.1 README",
+      "sha256": "b6ced78defbcfa260136af3af2a68478963a74eeccaecda84f24dfedc0b61def"
+    },
+    {
+      "id": "dds.platform.storage",
+      "title": "6. Storage độc lập",
+      "kind": "reference",
+      "summary": "6. Storage độc lập",
+      "path": "storage.md",
+      "revision": 1,
+      "documentationStatus": "declared",
+      "implementationStatus": "implemented",
+      "references": [
+        {
+          "id": "dds.arch.overview",
+          "relation": "requires"
+        }
+      ],
+      "provenance": "TTKM DDS v1.0; Phase 4.1 README",
+      "sha256": "0f7cab888f43c3a075e80a9c956dc19f71dba95c4779eacb5637780046ea7a35"
+    },
+    {
+      "id": "dds.platform.phase41",
+      "title": "Phase 4.1 — Game Content Node Templates",
+      "kind": "reference",
+      "summary": "Phase 4.1 — Game Content Node Templates",
+      "path": "phase41.md",
+      "revision": 1,
+      "documentationStatus": "declared",
+      "implementationStatus": "implemented",
+      "references": [
+        {
+          "id": "dds.arch.overview",
+          "relation": "requires"
+        }
+      ],
+      "provenance": "TTKM DDS v1.0; Phase 4.1 README",
+      "sha256": "726999e22b3bf94c7510d7e870e7f10d4f05b9c919cf2eaef8292a8b5377e71b"
+    },
+    {
+      "id": "dds.platform.content",
+      "title": "Game Content Nodes",
+      "kind": "reference",
+      "summary": "9 template IDs, type và giới hạn inventory; khai báo theo README, chưa phải schema máy đầy đủ.",
+      "path": "content.md",
+      "revision": 1,
+      "documentationStatus": "declared",
+      "implementationStatus": "implemented",
+      "references": [
+        {
+          "id": "ttkm.type.CharacterState",
+          "relation": "input-type"
+        }
+      ],
+      "provenance": "TTKM DDS v1.0; Phase 4.1 README",
+      "sha256": "829909d14b67978ec30580ab7338c3c5922c25a20c40dc973ee9f116df99c1c1"
+    },
+    {
+      "id": "dds.platform.templates",
+      "title": "Workflow Templates",
+      "kind": "reference",
+      "summary": "6 workflow mẫu",
+      "path": "templates.md",
+      "revision": 1,
+      "documentationStatus": "declared",
+      "implementationStatus": "implemented",
+      "references": [
+        {
+          "id": "dds.platform.content",
+          "relation": "requires"
+        }
+      ],
+      "provenance": "TTKM DDS v1.0; Phase 4.1 README",
+      "sha256": "bb480cd8a15525f6625b586fcfc48c3b388fbb4df3745b362fd16b362de023a2"
+    },
+    {
+      "id": "dds.platform.media",
+      "title": "Project Media Library",
+      "kind": "reference",
+      "summary": "MediaRef, SHA256, storage và các giới hạn",
+      "path": "media.md",
+      "revision": 1,
+      "documentationStatus": "declared",
+      "implementationStatus": "implemented",
+      "references": [],
+      "provenance": "TTKM DDS v1.0; Phase 4.1 README",
+      "sha256": "b486c3d5df990b17882da8a8382d0ba6468823e9753a194920cff70deb16e480"
+    }
+  ]
+}

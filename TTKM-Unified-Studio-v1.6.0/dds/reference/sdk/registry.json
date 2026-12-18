@@ -1,0 +1,22 @@
+{
+  "format": "TTKM.dds.registry",
+  "schemaVersion": "2.0.0",
+  "id": "dds.registry.reference.sdk",
+  "title": "SDK Registry",
+  "summary": "",
+  "children": [
+    {
+      "id": "dds.registry.reference.sdk.functions",
+      "title": "Function Categories",
+      "path": "functions/registry.json",
+      "summary": ""
+    },
+    {
+      "id": "dds.registry.reference.sdk.types",
+      "title": "Type Definitions",
+      "path": "types/registry.json",
+      "summary": ""
+    }
+  ],
+  "entries": []
+}

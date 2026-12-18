@@ -1,0 +1,107 @@
+{
+  "format": "TTKM.TBHX",
+  "schemaVersion": 1,
+  "extensionApi": "1.0",
+  "manifest": {
+    "id": "ttkm.example.hoan-nguyen",
+    "version": "1.0.0",
+    "name": "Huyền Hiệu trạng thái"
+  },
+  "effects": [
+    {
+      "id": "STUN",
+      "name": "Chấn Tâm",
+      "targets": [
+        "WEAPON",
+        "SKILL"
+      ],
+      "operations": [
+        {
+          "type": "APPLY_STATUS",
+          "status": "STUN",
+          "duration": 2,
+          "ratio": 0
+        }
+      ],
+      "probability": 0.25,
+      "cooldown": 0,
+      "hpBelow": 1
+    },
+    {
+      "id": "ROOT",
+      "name": "Định Thân",
+      "targets": [
+        "WEAPON",
+        "SKILL"
+      ],
+      "operations": [
+        {
+          "type": "APPLY_STATUS",
+          "status": "ROOT",
+          "duration": 3,
+          "ratio": 0
+        }
+      ],
+      "probability": 0.35,
+      "cooldown": 0,
+      "hpBelow": 1
+    },
+    {
+      "id": "BLEED",
+      "name": "Huyết Thương",
+      "targets": [
+        "WEAPON",
+        "SKILL"
+      ],
+      "operations": [
+        {
+          "type": "APPLY_STATUS",
+          "status": "BLEED",
+          "duration": 4,
+          "ratio": 0.01
+        }
+      ],
+      "probability": 0.35,
+      "cooldown": 0,
+      "hpBelow": 1
+    },
+    {
+      "id": "POISON",
+      "name": "Độc Mạch",
+      "targets": [
+        "WEAPON",
+        "SKILL"
+      ],
+      "operations": [
+        {
+          "type": "APPLY_STATUS",
+          "status": "POISON",
+          "duration": 5,
+          "ratio": 0.015
+        }
+      ],
+      "probability": 0.25,
+      "cooldown": 0,
+      "hpBelow": 1
+    },
+    {
+      "id": "WEAKNESS",
+      "name": "Suy Kình",
+      "targets": [
+        "WEAPON",
+        "SKILL"
+      ],
+      "operations": [
+        {
+          "type": "APPLY_STATUS",
+          "status": "WEAKNESS",
+          "duration": 3,
+          "ratio": 0.05
+        }
+      ],
+      "probability": 0.3,
+      "cooldown": 0,
+      "hpBelow": 1
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "featureId": "GD-09",
+  "title": "Xã hội",
+  "lifecycle": "research",
+  "stages": {
+    "research": "dds.research.gd-09",
+    "specification": null,
+    "approval": null,
+    "implementation": null,
+    "verification": null,
+    "stabilization": null,
+    "reference": null
+  },
+  "openQuestions": [
+    "Hoàn thiện mô hình và đối chiếu SDK trước khi lập trình."
+  ]
+}

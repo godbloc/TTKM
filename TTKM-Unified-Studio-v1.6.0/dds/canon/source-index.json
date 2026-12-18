@@ -1,0 +1,26 @@
+{
+  "sources": [
+    {
+      "name": "Thôi bối bát đề tự.docx",
+      "sha256": "9eb834f12e9f977cb6f31da1e4335b710d307157752e860d568015f196818820",
+      "bytes": 82815,
+      "location": "Project Sources — external",
+      "policy": "Không chỉnh sửa; chưa thẩm định nội dung hoặc tính nguyên bản."
+    },
+    {
+      "name": "Thôi Bối Huyền Không.docx",
+      "sha256": "5aa7a592e209aeb58bc4088c5e8f094bd17d0b7567a3908ed698177480bf5ca7",
+      "bytes": 31782,
+      "location": "Project Sources — external",
+      "policy": "Không chỉnh sửa; chưa thẩm định nội dung hoặc tính nguyên bản."
+    },
+    {
+      "name": "THÔI BỐI TÂM CHINH HOÀN CHU.html",
+      "sha256": "dbe4115165909ec7396f81d2264345eae7b2d59e04421c31d239b630affad391",
+      "bytes": 193603,
+      "location": "Project Sources — external",
+      "policy": "Không chỉnh sửa; chưa thẩm định nội dung hoặc tính nguyên bản."
+    }
+  ],
+  "scope": "Index only; no source text or executable HTML included."
+}

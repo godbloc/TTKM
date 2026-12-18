@@ -1,0 +1,6 @@
+(function(g){'use strict';
+const core=g.TTKM;if(!core)throw Error('Load ttkm.js first');
+function create(options={}){const api=core.create(options);let info;
+return Object.freeze({api,async connect(){info=await api.info();if(info.version!=='6.7.37'||info.api!=='v1')throw Error('Engine version mismatch: '+info.version);return info},async catalog(name,query={}){if(!['assets','skills','cultivation','tuong','koan','npcs'].includes(name))throw Error('Unknown catalog');const items=[];let offset=0;while(true){const page=await api[name]({...query,offset,limit:100});items.push(...page.items);offset+=page.items.length;if(offset>=page.total||!page.items.length)return items}},async previewCharacter(input,options){return api.character({input,options})},async trial(left,right,options={}){return api.trial({left,right,...options})},async saveLocal(key,value){if(!info)throw Error('Connect first');localStorage.setItem('ttkm.sdk:'+key,JSON.stringify({version:info.version,engineHash:info.engineHash,value}))},loadLocal(key){if(!info)throw Error('Connect first');const raw=localStorage.getItem('ttkm.sdk:'+key);if(!raw)return null;const v=JSON.parse(raw);if(v.engineHash!==info.engineHash||v.version!==info.version)throw Error('Save version mismatch');return v.value}})}
+g.TTKMGameSDK=Object.freeze({create,version:'1.0.1'});
+})(globalThis);

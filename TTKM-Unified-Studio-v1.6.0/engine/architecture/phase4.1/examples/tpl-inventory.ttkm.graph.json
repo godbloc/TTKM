@@ -1,0 +1,94 @@
+{
+  "format": "TTKM.platform.graph",
+  "graphVersion": 1,
+  "id": "tpl-inventory",
+  "name": "Tạo túi đồ",
+  "catalogHash": "add5bf124557eca23b0b3e5ac4c1912ad3a1f0843376311fcd99185476f43940",
+  "context": {
+    "now": "0620-01-01T00:00:00.000Z",
+    "seed": 17,
+    "id": "game-character"
+  },
+  "nodes": [
+    {
+      "id": "bag",
+      "kind": "game",
+      "templateId": "game.inventory.create",
+      "templateVersion": 1,
+      "x": 40,
+      "y": 60,
+      "inputs": {
+        "ownerId": "character-001",
+        "capacity": 20
+      }
+    },
+    {
+      "id": "item",
+      "kind": "game",
+      "templateId": "game.item.create",
+      "templateVersion": 1,
+      "x": 40,
+      "y": 390,
+      "inputs": {
+        "id": "linh-thao",
+        "name": "Linh thảo",
+        "category": "material",
+        "rarity": "common",
+        "stackLimit": 99,
+        "description": "Nguyên liệu",
+        "value": 5
+      }
+    },
+    {
+      "id": "add",
+      "kind": "game",
+      "templateId": "game.inventory.add",
+      "templateVersion": 1,
+      "x": 375,
+      "y": 130,
+      "inputs": {
+        "quantity": 1
+      }
+    },
+    {
+      "id": "output",
+      "kind": "output",
+      "name": "inventory",
+      "typeId": "ttkm.type.GameInventory",
+      "x": 715,
+      "y": 130
+    }
+  ],
+  "edges": [
+    {
+      "from": {
+        "node": "bag",
+        "port": "inventory"
+      },
+      "to": {
+        "node": "add",
+        "port": "inventory"
+      }
+    },
+    {
+      "from": {
+        "node": "item",
+        "port": "item"
+      },
+      "to": {
+        "node": "add",
+        "port": "item"
+      }
+    },
+    {
+      "from": {
+        "node": "add",
+        "port": "inventory"
+      },
+      "to": {
+        "node": "output",
+        "port": "value"
+      }
+    }
+  ]
+}

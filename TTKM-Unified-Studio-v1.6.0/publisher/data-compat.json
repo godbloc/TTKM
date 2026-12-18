@@ -1,0 +1,8 @@
+{
+  "format": "TTKM.BackupCompatibility",
+  "version": 1,
+  "path": "packages/platform/server.cjs",
+  "reviewedAdapterSha256": "616049a92f62e26fc3b5802b1a09cbfdef5ccc6bdeb0099059bd48e5c1cac336",
+  "priorDataEquivalentSha256": "fe5ef564872c11494cce90e6bbf34a70b36f40be90c520eb9296eaae6508d625",
+  "reason": "1.6.0 separates World transport via local authenticated proxy, authoring data remains compatible; exact server adapter normalized to previous data fingerprint; all other runtime source hashes strict."
+}

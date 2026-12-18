@@ -1,0 +1,219 @@
+{
+  "format": "TTKM.platform.graph",
+  "graphVersion": 1,
+  "id": "tpl-loadout",
+  "name": "Nhân vật + vũ khí + Inventory",
+  "catalogHash": "add5bf124557eca23b0b3e5ac4c1912ad3a1f0843376311fcd99185476f43940",
+  "context": {
+    "now": "0620-01-01T00:00:00.000Z",
+    "seed": 17,
+    "id": "game-character"
+  },
+  "nodes": [
+    {
+      "id": "create",
+      "kind": "sdk",
+      "functionId": "ttkm.character.create",
+      "functionVersion": 1,
+      "x": 40,
+      "y": 60,
+      "inputs": {
+        "input": {
+          "name": "Lý An",
+          "birthDate": "0600-01-01",
+          "gender": "nu"
+        }
+      }
+    },
+    {
+      "id": "profile",
+      "kind": "game",
+      "templateId": "game.character.profile",
+      "templateVersion": 1,
+      "x": 375,
+      "y": 60,
+      "inputs": {
+        "biography": "",
+        "displayName": ""
+      }
+    },
+    {
+      "id": "bag",
+      "kind": "game",
+      "templateId": "game.inventory.create",
+      "templateVersion": 1,
+      "x": 715,
+      "y": 150,
+      "inputs": {
+        "capacity": 20
+      }
+    },
+    {
+      "id": "weapon",
+      "kind": "game",
+      "templateId": "game.item.weapon",
+      "templateVersion": 1,
+      "x": 375,
+      "y": 400,
+      "inputs": {
+        "id": "kiem-thanh",
+        "name": "Kiếm Thanh",
+        "attack": 20,
+        "durability": 100,
+        "damageType": "physical",
+        "slot": "main-hand",
+        "rarity": "common",
+        "description": "Vũ khí khởi đầu",
+        "value": 100
+      }
+    },
+    {
+      "id": "add-weapon",
+      "kind": "game",
+      "templateId": "game.inventory.add",
+      "templateVersion": 1,
+      "x": 1055,
+      "y": 150,
+      "inputs": {
+        "quantity": 1
+      }
+    },
+    {
+      "id": "item",
+      "kind": "game",
+      "templateId": "game.item.create",
+      "templateVersion": 1,
+      "x": 715,
+      "y": 500,
+      "inputs": {
+        "id": "linh-thao",
+        "name": "Linh thảo",
+        "category": "material",
+        "rarity": "common",
+        "stackLimit": 99,
+        "description": "Nguyên liệu",
+        "value": 5
+      }
+    },
+    {
+      "id": "add-item",
+      "kind": "game",
+      "templateId": "game.inventory.add",
+      "templateVersion": 1,
+      "x": 1395,
+      "y": 150,
+      "inputs": {
+        "quantity": 5
+      }
+    },
+    {
+      "id": "record",
+      "kind": "game",
+      "templateId": "game.character.record",
+      "templateVersion": 1,
+      "x": 1735,
+      "y": 70,
+      "inputs": {}
+    },
+    {
+      "id": "output",
+      "kind": "output",
+      "name": "record",
+      "typeId": "ttkm.type.GameCharacterRecord",
+      "x": 2075,
+      "y": 70
+    }
+  ],
+  "edges": [
+    {
+      "from": {
+        "node": "create",
+        "port": "state"
+      },
+      "to": {
+        "node": "profile",
+        "port": "state"
+      }
+    },
+    {
+      "from": {
+        "node": "profile",
+        "port": "ownerId"
+      },
+      "to": {
+        "node": "bag",
+        "port": "ownerId"
+      }
+    },
+    {
+      "from": {
+        "node": "profile",
+        "port": "character"
+      },
+      "to": {
+        "node": "record",
+        "port": "character"
+      }
+    },
+    {
+      "from": {
+        "node": "bag",
+        "port": "inventory"
+      },
+      "to": {
+        "node": "add-weapon",
+        "port": "inventory"
+      }
+    },
+    {
+      "from": {
+        "node": "weapon",
+        "port": "item"
+      },
+      "to": {
+        "node": "add-weapon",
+        "port": "item"
+      }
+    },
+    {
+      "from": {
+        "node": "add-weapon",
+        "port": "inventory"
+      },
+      "to": {
+        "node": "add-item",
+        "port": "inventory"
+      }
+    },
+    {
+      "from": {
+        "node": "item",
+        "port": "item"
+      },
+      "to": {
+        "node": "add-item",
+        "port": "item"
+      }
+    },
+    {
+      "from": {
+        "node": "add-item",
+        "port": "inventory"
+      },
+      "to": {
+        "node": "record",
+        "port": "inventory"
+      }
+    },
+    {
+      "from": {
+        "node": "record",
+        "port": "record"
+      },
+      "to": {
+        "node": "output",
+        "port": "value"
+      }
+    }
+  ]
+}

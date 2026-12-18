@@ -1,0 +1,33 @@
+<!doctype html><html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bàn thử API</title><meta name="description" content="Chọn phương thức, sửa JSON và xem phản hồi trực tiếp từ engine.">
+<link rel="stylesheet" href="../sdk/ui.css"><nav><a href="../">← TTKM / HTML</a><a href="../starter/">Trang mẫu</a></nav>
+<h1>Bàn thử API</h1><p>Các phép thử chỉ đọc hoặc mô phỏng. Dùng dữ liệu mẫu để chạy thử ngay.</p>
+<main class="split"><section class="panel"><label for="route">Phương thức</label><br><select id="route"></select><p><code id="endpoint"></code></p>
+<textarea id="input" aria-label="Tham số JSON" spellcheck="false"></textarea>
+<div class="row"><button id="run" disabled class="primary">Gửi yêu cầu</button><button id="reset">Khôi phục mẫu</button></div>
+<details open><summary>Mã JavaScript</summary><pre id="example"></pre></details></section>
+<section class="panel"><b id="status" role="status">Đang kết nối…</b><pre id="response"></pre></section></main>
+<script src="../sdk/ttkm.js"></script><script>
+const $=id=>document.getElementById(id)
+let routes
+function code(){ $('example').textContent='const result = await TTKM.'+$('route').value+'('+$('input').value+')'}
+function select(){const r=routes.find(x=>x.name===$('route').value);$('endpoint').textContent=r.method+' /api/v1/'+r.name;$('input').value=JSON.stringify(r.example,null,2);code();$('status').textContent='Sẵn sàng';$('response').textContent=''}
+function fail(e){$('status').textContent=e.message;$('status').className='error'}
+async function run(){
+ const t=performance.now()
+ $('run').disabled=$('route').disabled=$('input').disabled=$('reset').disabled=true
+ $('response').textContent='';$('status').textContent='Đang tính…';$('status').className=''
+ try{
+  const input=JSON.parse($('input').value)
+  if(!input||typeof input!=='object'||Array.isArray(input))throw Error('Nhập đối tượng JSON')
+  const result=await TTKM[$('route').value](input)
+  $('response').textContent=JSON.stringify(result,null,2)
+  $('status').textContent='200 OK · '+Math.round(performance.now()-t)+' ms'
+ }catch(e){fail(e)}finally{$('run').disabled=$('route').disabled=$('input').disabled=$('reset').disabled=false}
+}
+TTKM.info().then(meta=>{
+ routes=meta.routes
+ for(const r of routes)$('route').add(new Option(r.name+' · '+r.label,r.name))
+ $('route').value='calculate';$('route').onchange=$('reset').onclick=select;$('input').oninput=code;$('run').onclick=run;select();run()
+}).catch(fail)
+</script></html>

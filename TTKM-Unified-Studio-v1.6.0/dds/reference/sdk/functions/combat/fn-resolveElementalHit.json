@@ -1,0 +1,293 @@
+{
+  "id": "ttkm.combat.resolveElementalHit",
+  "version": 1,
+  "category": "combat",
+  "title": "Đòn đánh ngũ hành",
+  "description": "Tính đòn đánh và tiêu hao nội lực.",
+  "engineFunction": "resolveElementalHit",
+  "effect": "read-only",
+  "domainGuard": false,
+  "context": {
+    "required": [
+      "now",
+      "seed"
+    ],
+    "schema": {
+      "$ref": "../../types/Context.json"
+    }
+  },
+  "inputs": [
+    {
+      "id": "P",
+      "direction": "input",
+      "required": true,
+      "schema": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 9007199254740991
+      },
+      "label": "Công",
+      "typeId": "json.number"
+    },
+    {
+      "id": "A",
+      "direction": "input",
+      "required": true,
+      "schema": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 9007199254740991
+      },
+      "label": "Hấp thụ",
+      "typeId": "json.number"
+    },
+    {
+      "id": "R",
+      "direction": "input",
+      "required": true,
+      "schema": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 9007199254740991
+      },
+      "label": "Phản xạ",
+      "typeId": "json.number"
+    },
+    {
+      "id": "defenderMP",
+      "direction": "input",
+      "required": true,
+      "schema": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 9007199254740991
+      },
+      "label": "MP phòng thủ",
+      "typeId": "json.number"
+    },
+    {
+      "id": "attackerMP",
+      "direction": "input",
+      "required": true,
+      "schema": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 9007199254740991
+      },
+      "label": "MP công",
+      "typeId": "json.number"
+    },
+    {
+      "id": "castCost",
+      "direction": "input",
+      "required": false,
+      "schema": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 9007199254740991,
+        "default": 0
+      },
+      "label": "MP cần",
+      "typeId": "json.number"
+    }
+  ],
+  "outputs": [
+    {
+      "id": "cast",
+      "direction": "output",
+      "required": true,
+      "schema": {
+        "type": "boolean"
+      },
+      "label": "Thi triển",
+      "pointer": "/cast",
+      "typeId": "json.boolean"
+    },
+    {
+      "id": "damage",
+      "direction": "output",
+      "required": true,
+      "schema": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 9007199254740991
+      },
+      "label": "Sát thương",
+      "pointer": "/damage",
+      "typeId": "json.number"
+    },
+    {
+      "id": "reflect",
+      "direction": "output",
+      "required": true,
+      "schema": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 9007199254740991
+      },
+      "label": "Phản xạ",
+      "pointer": "/reflect",
+      "typeId": "json.number"
+    },
+    {
+      "id": "absorbed",
+      "direction": "output",
+      "required": true,
+      "schema": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 9007199254740991
+      },
+      "label": "Hấp thụ",
+      "pointer": "/absorbed",
+      "typeId": "json.number"
+    },
+    {
+      "id": "attackerMPCost",
+      "direction": "output",
+      "required": true,
+      "schema": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 9007199254740991
+      },
+      "label": "MP công mất",
+      "pointer": "/attackerMPCost",
+      "typeId": "json.number"
+    },
+    {
+      "id": "defenderMPCost",
+      "direction": "output",
+      "required": true,
+      "schema": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 9007199254740991
+      },
+      "label": "MP thủ mất",
+      "pointer": "/defenderMPCost",
+      "typeId": "json.number"
+    },
+    {
+      "id": "effectiveR",
+      "direction": "output",
+      "required": false,
+      "schema": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 9007199254740991
+      },
+      "label": "Phản xạ hiệu dụng",
+      "pointer": "/effectiveR",
+      "optional": true,
+      "typeId": "json.number"
+    }
+  ],
+  "example": {
+    "P": 100,
+    "A": 20,
+    "R": 10,
+    "defenderMP": 60,
+    "attackerMP": 50,
+    "castCost": 5
+  },
+  "kind": "function",
+  "execution": {
+    "transport": "ttkm-sdk-registry",
+    "method": "POST",
+    "path": "/api/v1/execute",
+    "stateWrites": false,
+    "deterministic": true
+  },
+  "inputSchema": {
+    "type": "object",
+    "properties": {
+      "P": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 9007199254740991
+      },
+      "A": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 9007199254740991
+      },
+      "R": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 9007199254740991
+      },
+      "defenderMP": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 9007199254740991
+      },
+      "attackerMP": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 9007199254740991
+      },
+      "castCost": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 9007199254740991,
+        "default": 0
+      }
+    },
+    "required": [
+      "P",
+      "A",
+      "R",
+      "defenderMP",
+      "attackerMP"
+    ],
+    "additionalProperties": false
+  },
+  "outputSchema": {
+    "type": "object",
+    "properties": {
+      "cast": {
+        "type": "boolean"
+      },
+      "damage": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 9007199254740991
+      },
+      "reflect": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 9007199254740991
+      },
+      "absorbed": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 9007199254740991
+      },
+      "attackerMPCost": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 9007199254740991
+      },
+      "defenderMPCost": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 9007199254740991
+      },
+      "effectiveR": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 9007199254740991
+      }
+    },
+    "required": [
+      "cast",
+      "damage",
+      "reflect",
+      "absorbed",
+      "attackerMPCost",
+      "defenderMPCost"
+    ],
+    "additionalProperties": false
+  }
+}

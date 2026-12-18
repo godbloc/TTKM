@@ -1,0 +1,169 @@
+{
+  "id": "ttkm.spirit.action",
+  "version": 1,
+  "category": "spirit",
+  "title": "Hành động tâm tính",
+  "description": "Mô phỏng hành động và trả trạng thái ứng viên.",
+  "engineFunction": "spiritAction",
+  "effect": "candidate-state",
+  "domainGuard": false,
+  "context": {
+    "required": [
+      "now",
+      "seed"
+    ],
+    "schema": {
+      "$ref": "../../types/Context.json"
+    }
+  },
+  "inputs": [
+    {
+      "id": "state",
+      "direction": "input",
+      "required": true,
+      "schema": {
+        "$ref": "../../types/CharacterState.json"
+      },
+      "label": "Trạng thái nhân vật",
+      "typeId": "ttkm.type.CharacterState"
+    },
+    {
+      "id": "actionId",
+      "direction": "input",
+      "required": true,
+      "schema": {
+        "type": "string",
+        "enum": [
+          "KILL_TARGET",
+          "BREAK_GUARD",
+          "ACTIVATE_SAT_YI",
+          "ENDURE_PRESSURE",
+          "AID_AND_KEEP_WORD",
+          "STEALTH_AND_EXPLOIT_GAP",
+          "FLIP_DEAL_OR_DECOY",
+          "DECODE_RULE_OR_CLARIFY",
+          "OUTBURST_UNDER_SURROUND",
+          "SETTLE_GRUDGE_TARGET"
+        ]
+      },
+      "label": "Hành động",
+      "typeId": "json.string"
+    },
+    {
+      "id": "balanceMode",
+      "direction": "input",
+      "required": false,
+      "schema": {
+        "$ref": "../../types/BalanceMode.json",
+        "type": [
+          "string",
+          "null"
+        ],
+        "enum": [
+          "natural",
+          "balanced",
+          null
+        ],
+        "default": null
+      },
+      "label": "Cân bằng",
+      "typeId": "ttkm.type.BalanceMode"
+    }
+  ],
+  "outputs": [
+    {
+      "id": "state",
+      "direction": "output",
+      "required": true,
+      "schema": {
+        "$ref": "../../types/CharacterState.json"
+      },
+      "label": "Trạng thái mới",
+      "pointer": "/state",
+      "typeId": "ttkm.type.CharacterState"
+    },
+    {
+      "id": "impact",
+      "direction": "output",
+      "required": true,
+      "schema": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": true
+      },
+      "label": "Ảnh hưởng",
+      "pointer": "/impact",
+      "typeId": "json.object"
+    }
+  ],
+  "example": null,
+  "kind": "function",
+  "execution": {
+    "transport": "ttkm-sdk-registry",
+    "method": "POST",
+    "path": "/api/v1/execute",
+    "stateWrites": false,
+    "deterministic": true
+  },
+  "inputSchema": {
+    "type": "object",
+    "properties": {
+      "state": {
+        "$ref": "../../types/CharacterState.json"
+      },
+      "actionId": {
+        "type": "string",
+        "enum": [
+          "KILL_TARGET",
+          "BREAK_GUARD",
+          "ACTIVATE_SAT_YI",
+          "ENDURE_PRESSURE",
+          "AID_AND_KEEP_WORD",
+          "STEALTH_AND_EXPLOIT_GAP",
+          "FLIP_DEAL_OR_DECOY",
+          "DECODE_RULE_OR_CLARIFY",
+          "OUTBURST_UNDER_SURROUND",
+          "SETTLE_GRUDGE_TARGET"
+        ]
+      },
+      "balanceMode": {
+        "$ref": "../../types/BalanceMode.json",
+        "type": [
+          "string",
+          "null"
+        ],
+        "enum": [
+          "natural",
+          "balanced",
+          null
+        ],
+        "default": null
+      }
+    },
+    "required": [
+      "state",
+      "actionId"
+    ],
+    "additionalProperties": false
+  },
+  "outputSchema": {
+    "type": "object",
+    "properties": {
+      "state": {
+        "$ref": "../../types/CharacterState.json"
+      },
+      "impact": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": true
+      }
+    },
+    "required": [
+      "state",
+      "impact"
+    ],
+    "additionalProperties": false
+  }
+}

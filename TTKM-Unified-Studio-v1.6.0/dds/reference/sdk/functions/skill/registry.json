@@ -1,0 +1,106 @@
+{
+  "format": "TTKM.dds.registry",
+  "schemaVersion": "2.0.0",
+  "id": "dds.registry.reference.sdk.functions.skill",
+  "title": "Skill Functions",
+  "summary": "",
+  "children": [],
+  "entries": [
+    {
+      "id": "ttkm.skill.validateProfile",
+      "title": "Kiểm tra profile kỹ năng",
+      "kind": "sdk.function",
+      "summary": "Kiểm tra tham số cân bằng kỹ năng theo Engine.",
+      "path": "fn-validateProfile.json",
+      "revision": 1,
+      "documentationStatus": "declared",
+      "implementationStatus": "implemented",
+      "references": [
+        {
+          "id": "ttkm.type.Context",
+          "relation": "schema-ref"
+        },
+        {
+          "id": "ttkm.type.SkillProfile",
+          "relation": "schema-ref"
+        }
+      ],
+      "provenance": "TTKM-Declarative-Docs-v1.0.zip/sdk-catalog.json; byte-identical với TTKM-Architecture-2.0-Phase4.1.zip/architecture/phase3/TTKM-node-catalog.json.",
+      "sha256": "f37468dea106725f4ae0f50d161d62a96edc53eaaa7b637f1f8d481d9312a813"
+    },
+    {
+      "id": "ttkm.skill.registry",
+      "title": "Danh sách kỹ năng",
+      "kind": "sdk.function",
+      "summary": "Tính roster kỹ năng với profile tùy chọn.",
+      "path": "fn-registry.json",
+      "revision": 1,
+      "documentationStatus": "declared",
+      "implementationStatus": "implemented",
+      "references": [
+        {
+          "id": "ttkm.type.Context",
+          "relation": "schema-ref"
+        },
+        {
+          "id": "ttkm.type.SkillList",
+          "relation": "schema-ref"
+        },
+        {
+          "id": "ttkm.type.SkillProfile",
+          "relation": "schema-ref"
+        }
+      ],
+      "provenance": "TTKM-Declarative-Docs-v1.0.zip/sdk-catalog.json; byte-identical với TTKM-Architecture-2.0-Phase4.1.zip/architecture/phase3/TTKM-node-catalog.json.",
+      "sha256": "926faf87913a843db403466a6a65a9749175b346c1bbad6448b0d8451da9f654"
+    },
+    {
+      "id": "ttkm.skill.transition",
+      "title": "Chuyển trạng thái kỹ năng",
+      "kind": "sdk.function",
+      "summary": "Kiểm tra thay đổi kỹ năng giữa hai hồ sơ; Engine kiểm tra điều kiện.",
+      "path": "fn-transition.json",
+      "revision": 1,
+      "documentationStatus": "declared",
+      "implementationStatus": "implemented",
+      "references": [
+        {
+          "id": "ttkm.type.CharacterState",
+          "relation": "schema-ref"
+        },
+        {
+          "id": "ttkm.type.Context",
+          "relation": "schema-ref"
+        }
+      ],
+      "provenance": "TTKM-Declarative-Docs-v1.0.zip/sdk-catalog.json; byte-identical với TTKM-Architecture-2.0-Phase4.1.zip/architecture/phase3/TTKM-node-catalog.json.",
+      "sha256": "4b59d936f0c94a39015c52ab31bdc9ebe13f7cea3861b8df06e95058ef70f157"
+    },
+    {
+      "id": "ttkm.skill.inspect",
+      "title": "Kiểm tra kỹ năng",
+      "kind": "sdk.function",
+      "summary": "Danh sách và điều kiện sử dụng kỹ năng.",
+      "path": "fn-inspect.json",
+      "revision": 1,
+      "documentationStatus": "declared",
+      "implementationStatus": "implemented",
+      "references": [
+        {
+          "id": "ttkm.type.CharacterState",
+          "relation": "schema-ref"
+        },
+        {
+          "id": "ttkm.type.Context",
+          "relation": "schema-ref"
+        },
+        {
+          "id": "ttkm.type.SkillList",
+          "relation": "schema-ref"
+        }
+      ],
+      "provenance": "TTKM-Declarative-Docs-v1.0.zip/sdk-catalog.json; byte-identical với TTKM-Architecture-2.0-Phase4.1.zip/architecture/phase3/TTKM-node-catalog.json.",
+      "sha256": "edf342b71e5b86481b7921ffefe265d4974e0acafb635e9997dfd7b95db0c591"
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "format": "TTKM.PublisherModuleDeclaration",
+  "version": 1,
+  "id": "ttkm.world.node-viewer",
+  "title": "World Node Viewer",
+  "active": "1.0.0",
+  "releases": [
+    {
+      "release": "1.0.0",
+      "compatible": true,
+      "packageHash": "03ddd5165086df6d939fb58252a941c442efc5e9301051d07b1f9e7f9e0aff80",
+      "requires": {
+        "publisher": 1,
+        "sdkVersion": "2.0.0-alpha.3",
+        "sdkCatalogHash": "add5bf124557eca23b0b3e5ac4c1912ad3a1f0843376311fcd99185476f43940",
+        "worldVersion": "1.0.0-alpha.1",
+        "platformVersion": "1.0.0-alpha.4.1"
+      },
+      "apis": [
+        "world/info",
+        "world/catalog",
+        "world/list",
+        "world/runtime",
+        "world/event",
+        "platform/projects"
+      ],
+      "description": "Versioned Platform frontend using existing World API. No storage or algorithm changes.",
+      "assetCount": 4
+    }
+  ]
+}

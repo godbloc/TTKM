@@ -1,0 +1,11 @@
+# DDS 2.0 — Modular Registry
+- Root registry.json chỉ trỏ tới các Registry con. Mọi đường dẫn ở entries/children tính tương đối theo thư mục Registry chứa nó.
+- Registry ID và Document ID duy nhất toàn kho. Tên file riêng biệt trong phân nhóm; ID là khóa ổn định, không phụ thuộc đường dẫn.
+- Registry entries lưu title, summary, kind, path, revision, documentationStatus, implementationStatus, references, provenance và SHA256 nội dung UTF-8. references[].id là ID đích; relation là nghĩa quan hệ.
+- SDK Function ID nguyên bản; schema $ref chuyển thành đường dẫn tương đối tới Type Definition. Không dùng catalog phân rã làm runtime SDK registry; metadata release lưu thứ tự và hash gốc. Có thể phục hồi descriptor gốc bằng đảo đường dẫn schema refs. 
+- requires/schema-ref/input-type/output-type/version-pin là dependency kỹ thuật. related chỉ là tham khảo. Các quan hệ có hướng; graph tài liệu có thể có vòng, không phải graph runtime.
+- Chọn đúng baseline và truy xuất chỉ các tài liệu cần thiết. Đọc registry trước; metadata search không đọc body. Full audit đọc từng file; không gửi dữ liệu qua mạng.
+- Update: sửa leaf, tăng revision, cập nhật hash và metadata ở Registry sở hữu. Thêm leaf cập nhật Category Registry; thêm category cập nhật parent. Xem backlinks và transitive impact trước release. Nếu thay đổi SDK thực, cập nhật manifest/version tương ứng từ export thật.
+- Version policy: schemaVersion của DDS, function version của SDK, document revision độc lập, release version gắn baseline. Không tăng function version chỉ vì sửa mô tả.
+- Full/incremental release: delta khai báo base/target version, changed/added/removed IDs + pre/post hash; validate toàn kho trước khi áp dụng. Chưa có công cụ áp delta tự động trong Viewer v2.0.
+- ChatGPT Sources không bảo đảm resolve đường dẫn tương đối. Dùng Viewer xuất AI context theo lựa chọn; tải từng file nguồn cần thiết lên Project.

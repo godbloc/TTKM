@@ -1,0 +1,251 @@
+{
+  "schema": 2,
+  "algorithm": "sha256-canonical-json",
+  "sourceEngineHash": "076ba2ae9cc328908ee9c3a8fe60f3f0140e89a4088613d72733bcebad93713f",
+  "exports": [
+    "calculate",
+    "cancelHuyen",
+    "celestialInspect",
+    "celestialRegistry",
+    "claimHuyen",
+    "createCharacter",
+    "cultivationEffectRegistry",
+    "cultivationEffects",
+    "destinyConfig",
+    "destinyConfigV2",
+    "destinyPreview",
+    "engineHash",
+    "entryContext",
+    "entryResponses",
+    "files",
+    "hiddenForms",
+    "huyenResonance",
+    "incarnation",
+    "journey",
+    "koanInspect",
+    "koanResolve",
+    "masters",
+    "previousHash",
+    "priorHashes",
+    "recoverSimulator",
+    "resolveElementalDamage",
+    "resolveElementalHit",
+    "runtimeConfig",
+    "skillInspect",
+    "skillRegistry",
+    "skillTransition",
+    "snapshot",
+    "spiritAction",
+    "sudden",
+    "trial",
+    "trialPool",
+    "validateProfile",
+    "validateSkillProfile"
+  ],
+  "legacyFiles": [
+    "matrix-engine.js",
+    "balance-engine.js",
+    "destiny-resolver.js",
+    "combat-module.js",
+    "talent-module.js",
+    "spirit-shift-module.js",
+    "weapons-data.js",
+    "weapon-module.js",
+    "thoi-boi/content.js",
+    "thoi-boi/data.js",
+    "thoi-boi/engine.js",
+    "thoi-boi/growth-config.js",
+    "thoi-boi/growth-engine.js",
+    "mind/config.js",
+    "mind/engine.js",
+    "dao/registry.js",
+    "koan/reference.js",
+    "koan/config.js",
+    "koan/engine.js",
+    "dao/engine.js",
+    "tuvi/engine.js",
+    "compass/engine.js",
+    "compass/tuong-data.js",
+    "compass/world.js",
+    "compass/connector.js",
+    "profile/engine.js",
+    "cultivation-effects.js",
+    "runtime-stats.js",
+    "trial-engine.js",
+    "skill-registry.js",
+    "skill-engine.js",
+    "trial-pool.js",
+    "skill-profiles.js",
+    "celestial.js"
+  ],
+  "results": [
+    {
+      "input": {
+        "birthDate": "2000-01-01",
+        "gender": "nam",
+        "level": 1,
+        "layer": 0
+      },
+      "sha256": "157b2c56e54d175f714c358b92ff2ce0f0a0b5f4dd325a4146f364c597c41ae9"
+    },
+    {
+      "input": {
+        "birthDate": "2000-01-01",
+        "gender": "nam",
+        "level": 1,
+        "layer": 12
+      },
+      "sha256": "1c139211f7aff52be2ae9ac2d17b0155941b8f155dda8540c1a7fde9991587d0"
+    },
+    {
+      "input": {
+        "birthDate": "2000-01-01",
+        "gender": "nam",
+        "level": 1,
+        "layer": 60
+      },
+      "sha256": "6147ca84258fa6cca6bacbdd7e754aad0e749be1dd7b1b52f268771c44365bc5"
+    },
+    {
+      "input": {
+        "birthDate": "2000-01-01",
+        "gender": "nam",
+        "level": 24,
+        "layer": 0
+      },
+      "sha256": "157b2c56e54d175f714c358b92ff2ce0f0a0b5f4dd325a4146f364c597c41ae9"
+    },
+    {
+      "input": {
+        "birthDate": "2000-01-01",
+        "gender": "nam",
+        "level": 24,
+        "layer": 12
+      },
+      "sha256": "1c139211f7aff52be2ae9ac2d17b0155941b8f155dda8540c1a7fde9991587d0"
+    },
+    {
+      "input": {
+        "birthDate": "2000-01-01",
+        "gender": "nam",
+        "level": 24,
+        "layer": 60
+      },
+      "sha256": "6147ca84258fa6cca6bacbdd7e754aad0e749be1dd7b1b52f268771c44365bc5"
+    },
+    {
+      "input": {
+        "birthDate": "2000-01-01",
+        "gender": "nam",
+        "level": 120,
+        "layer": 0
+      },
+      "sha256": "157b2c56e54d175f714c358b92ff2ce0f0a0b5f4dd325a4146f364c597c41ae9"
+    },
+    {
+      "input": {
+        "birthDate": "2000-01-01",
+        "gender": "nam",
+        "level": 120,
+        "layer": 12
+      },
+      "sha256": "1c139211f7aff52be2ae9ac2d17b0155941b8f155dda8540c1a7fde9991587d0"
+    },
+    {
+      "input": {
+        "birthDate": "2000-01-01",
+        "gender": "nam",
+        "level": 120,
+        "layer": 60
+      },
+      "sha256": "6147ca84258fa6cca6bacbdd7e754aad0e749be1dd7b1b52f268771c44365bc5"
+    },
+    {
+      "input": {
+        "birthDate": "2000-01-01",
+        "gender": "nu",
+        "level": 1,
+        "layer": 0
+      },
+      "sha256": "6852bdb9076b023abaf2cfdfd83c9ba1e3c99a8c970d6b412af663d66b35f950"
+    },
+    {
+      "input": {
+        "birthDate": "2000-01-01",
+        "gender": "nu",
+        "level": 1,
+        "layer": 12
+      },
+      "sha256": "ec610827884db9a5c39a45e5931582a5fae398725fe21f0d0f5cb953e6ed64ca"
+    },
+    {
+      "input": {
+        "birthDate": "2000-01-01",
+        "gender": "nu",
+        "level": 1,
+        "layer": 60
+      },
+      "sha256": "93196300c91a09a73c9207216ea050a06f5f8ff1961040e756b6cfb395b437ca"
+    },
+    {
+      "input": {
+        "birthDate": "2000-01-01",
+        "gender": "nu",
+        "level": 24,
+        "layer": 0
+      },
+      "sha256": "6852bdb9076b023abaf2cfdfd83c9ba1e3c99a8c970d6b412af663d66b35f950"
+    },
+    {
+      "input": {
+        "birthDate": "2000-01-01",
+        "gender": "nu",
+        "level": 24,
+        "layer": 12
+      },
+      "sha256": "ec610827884db9a5c39a45e5931582a5fae398725fe21f0d0f5cb953e6ed64ca"
+    },
+    {
+      "input": {
+        "birthDate": "2000-01-01",
+        "gender": "nu",
+        "level": 24,
+        "layer": 60
+      },
+      "sha256": "93196300c91a09a73c9207216ea050a06f5f8ff1961040e756b6cfb395b437ca"
+    },
+    {
+      "input": {
+        "birthDate": "2000-01-01",
+        "gender": "nu",
+        "level": 120,
+        "layer": 0
+      },
+      "sha256": "6852bdb9076b023abaf2cfdfd83c9ba1e3c99a8c970d6b412af663d66b35f950"
+    },
+    {
+      "input": {
+        "birthDate": "2000-01-01",
+        "gender": "nu",
+        "level": 120,
+        "layer": 12
+      },
+      "sha256": "ec610827884db9a5c39a45e5931582a5fae398725fe21f0d0f5cb953e6ed64ca"
+    },
+    {
+      "input": {
+        "birthDate": "2000-01-01",
+        "gender": "nu",
+        "level": 120,
+        "layer": 60
+      },
+      "sha256": "93196300c91a09a73c9207216ea050a06f5f8ff1961040e756b6cfb395b437ca"
+    }
+  ],
+  "catalogs": {
+    "masters": "c794ed4069fc3ece5c29355a2dff58c9fc6df94fdc7551412340adaa9897dfa9",
+    "skills": "0b6250d47050fec55ccc0b399719bb8ca934483bf0af7c0956036cdacdc84a18",
+    "effects": "1b1b2075294caa4c9b07a21fcdc6253f7a5cf5275011e9326790b36da0057753",
+    "celestial": "847cb2b2e03939612b3c5bdef35a0168aa26be7d38399ae6ab83d663083fbf56"
+  }
+}

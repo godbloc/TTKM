@@ -1,0 +1,117 @@
+{
+  "id": "ttkm.koan.resolve",
+  "version": 1,
+  "category": "koan",
+  "title": "Giải công án",
+  "description": "Đắc quả một công án; Engine kiểm tra điều kiện.",
+  "engineFunction": "koanResolve",
+  "effect": "candidate-state",
+  "domainGuard": true,
+  "context": {
+    "required": [
+      "now",
+      "seed"
+    ],
+    "schema": {
+      "$ref": "../../types/Context.json"
+    }
+  },
+  "inputs": [
+    {
+      "id": "state",
+      "direction": "input",
+      "required": true,
+      "schema": {
+        "$ref": "../../types/CharacterState.json"
+      },
+      "label": "Trạng thái nhân vật",
+      "typeId": "ttkm.type.CharacterState"
+    },
+    {
+      "id": "koanId",
+      "direction": "input",
+      "required": true,
+      "schema": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 30
+      },
+      "label": "ID công án",
+      "typeId": "json.integer"
+    },
+    {
+      "id": "side",
+      "direction": "input",
+      "required": true,
+      "schema": {
+        "type": "string",
+        "enum": [
+          "VONG",
+          "CHAN"
+        ]
+      },
+      "label": "Ngã",
+      "typeId": "json.string"
+    }
+  ],
+  "outputs": [
+    {
+      "id": "state",
+      "direction": "output",
+      "required": true,
+      "schema": {
+        "$ref": "../../types/CharacterState.json"
+      },
+      "label": "Trạng thái mới",
+      "pointer": "",
+      "typeId": "ttkm.type.CharacterState"
+    }
+  ],
+  "example": null,
+  "kind": "function",
+  "execution": {
+    "transport": "ttkm-sdk-registry",
+    "method": "POST",
+    "path": "/api/v1/execute",
+    "stateWrites": false,
+    "deterministic": true
+  },
+  "inputSchema": {
+    "type": "object",
+    "properties": {
+      "state": {
+        "$ref": "../../types/CharacterState.json"
+      },
+      "koanId": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 30
+      },
+      "side": {
+        "type": "string",
+        "enum": [
+          "VONG",
+          "CHAN"
+        ]
+      }
+    },
+    "required": [
+      "state",
+      "koanId",
+      "side"
+    ],
+    "additionalProperties": false
+  },
+  "outputSchema": {
+    "type": "object",
+    "properties": {
+      "state": {
+        "$ref": "../../types/CharacterState.json"
+      }
+    },
+    "required": [
+      "state"
+    ],
+    "additionalProperties": false
+  }
+}

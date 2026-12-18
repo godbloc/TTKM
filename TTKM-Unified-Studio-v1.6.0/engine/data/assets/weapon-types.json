@@ -1,0 +1,242 @@
+[
+  {
+    "id": "WEAPON_01",
+    "category": "WEAPON",
+    "suffix": "Trường Kiếm",
+    "slot": "WEAPON",
+    "weight": 1.7,
+    "mode": "EQUIP",
+    "stackLimit": 1,
+    "weaponTypeId": 1
+  },
+  {
+    "id": "WEAPON_02",
+    "category": "WEAPON",
+    "suffix": "Đại Đao",
+    "slot": "WEAPON",
+    "weight": 3.5,
+    "mode": "EQUIP",
+    "stackLimit": 1,
+    "weaponTypeId": 2
+  },
+  {
+    "id": "WEAPON_03",
+    "category": "WEAPON",
+    "suffix": "Trường Thương",
+    "slot": "WEAPON",
+    "weight": 2.7,
+    "mode": "EQUIP",
+    "stackLimit": 1,
+    "weaponTypeId": 3
+  },
+  {
+    "id": "WEAPON_04",
+    "category": "WEAPON",
+    "suffix": "Côn",
+    "slot": "WEAPON",
+    "weight": 2.5,
+    "mode": "EQUIP",
+    "stackLimit": 1,
+    "weaponTypeId": 4
+  },
+  {
+    "id": "WEAPON_05",
+    "category": "WEAPON",
+    "suffix": "Kích",
+    "slot": "WEAPON",
+    "weight": 3.7,
+    "mode": "EQUIP",
+    "stackLimit": 1,
+    "weaponTypeId": 5
+  },
+  {
+    "id": "WEAPON_06",
+    "category": "WEAPON",
+    "suffix": "Nhuyễn Tiên",
+    "slot": "WEAPON",
+    "weight": 1.5,
+    "mode": "EQUIP",
+    "stackLimit": 1,
+    "weaponTypeId": 6
+  },
+  {
+    "id": "WEAPON_07",
+    "category": "WEAPON",
+    "suffix": "Chùy",
+    "slot": "WEAPON",
+    "weight": 4.3,
+    "mode": "EQUIP",
+    "stackLimit": 1,
+    "weaponTypeId": 7
+  },
+  {
+    "id": "WEAPON_08",
+    "category": "WEAPON",
+    "suffix": "Ám Khí",
+    "slot": "WEAPON",
+    "weight": 1.1,
+    "mode": "EQUIP",
+    "stackLimit": 1,
+    "weaponTypeId": 8
+  },
+  {
+    "id": "WEAPON_09",
+    "category": "WEAPON",
+    "suffix": "Huyền Cầm Trấn Hồn",
+    "slot": "WEAPON",
+    "weight": 1.9,
+    "mode": "EQUIP",
+    "stackLimit": 1,
+    "weaponTypeId": 9
+  },
+  {
+    "id": "WEAPON_10",
+    "category": "WEAPON",
+    "suffix": "Vòng Xích Lưỡng Cực",
+    "slot": "WEAPON",
+    "weight": 3.1,
+    "mode": "EQUIP",
+    "stackLimit": 1,
+    "weaponTypeId": 10
+  },
+  {
+    "id": "WEAPON_11",
+    "category": "WEAPON",
+    "suffix": "Thương Đinh Phân Cực",
+    "slot": "WEAPON",
+    "weight": 3.5,
+    "mode": "EQUIP",
+    "stackLimit": 1,
+    "weaponTypeId": 11
+  },
+  {
+    "id": "WEAPON_12",
+    "category": "WEAPON",
+    "suffix": "La Bàn Trấn Huyệt",
+    "slot": "WEAPON",
+    "weight": 2.9,
+    "mode": "EQUIP",
+    "stackLimit": 1,
+    "weaponTypeId": 12
+  },
+  {
+    "id": "WEAPON_13",
+    "category": "WEAPON",
+    "suffix": "Trống Xung Chấn",
+    "slot": "WEAPON",
+    "weight": 3.3,
+    "mode": "EQUIP",
+    "stackLimit": 1,
+    "weaponTypeId": 13
+  },
+  {
+    "id": "WEAPON_14",
+    "category": "WEAPON",
+    "suffix": "Sáo Đao Khí",
+    "slot": "WEAPON",
+    "weight": 1.9,
+    "mode": "EQUIP",
+    "stackLimit": 1,
+    "weaponTypeId": 14
+  },
+  {
+    "id": "WEAPON_15",
+    "category": "WEAPON",
+    "suffix": "Đàn Hạc Dây Tơ",
+    "slot": "WEAPON",
+    "weight": 1.7,
+    "mode": "EQUIP",
+    "stackLimit": 1,
+    "weaponTypeId": 15
+  },
+  {
+    "id": "WEAPON_16",
+    "category": "WEAPON",
+    "suffix": "Con Lắc Ly Tâm",
+    "slot": "WEAPON",
+    "weight": 3.9,
+    "mode": "EQUIP",
+    "stackLimit": 1,
+    "weaponTypeId": 16
+  },
+  {
+    "id": "WEAPON_17",
+    "category": "WEAPON",
+    "suffix": "Búa Đòn Bẩy Gập",
+    "slot": "WEAPON",
+    "weight": 3.9,
+    "mode": "EQUIP",
+    "stackLimit": 1,
+    "weaponTypeId": 17
+  },
+  {
+    "id": "WEAPON_18",
+    "category": "WEAPON",
+    "suffix": "Cặp Chĩa Đối Xứng",
+    "slot": "WEAPON",
+    "weight": 1.9,
+    "mode": "EQUIP",
+    "stackLimit": 1,
+    "weaponTypeId": 18
+  },
+  {
+    "id": "WEAPON_19",
+    "category": "WEAPON",
+    "suffix": "Quạt Lưỡng Cực",
+    "slot": "WEAPON",
+    "weight": 2.1,
+    "mode": "EQUIP",
+    "stackLimit": 1,
+    "weaponTypeId": 19
+  },
+  {
+    "id": "WEAPON_20",
+    "category": "WEAPON",
+    "suffix": "Gương Hội Tụ",
+    "slot": "WEAPON",
+    "weight": 2.3,
+    "mode": "EQUIP",
+    "stackLimit": 1,
+    "weaponTypeId": 20
+  },
+  {
+    "id": "WEAPON_21",
+    "category": "WEAPON",
+    "suffix": "Vòng Xoáy Từ Trường",
+    "slot": "WEAPON",
+    "weight": 2.1,
+    "mode": "EQUIP",
+    "stackLimit": 1,
+    "weaponTypeId": 21
+  },
+  {
+    "id": "WEAPON_22",
+    "category": "WEAPON",
+    "suffix": "Roi Tuần Hoàn Khí Mạch",
+    "slot": "WEAPON",
+    "weight": 1.9,
+    "mode": "EQUIP",
+    "stackLimit": 1,
+    "weaponTypeId": 22
+  },
+  {
+    "id": "WEAPON_23",
+    "category": "WEAPON",
+    "suffix": "Giáp Tay Lõi Tinh Thể",
+    "slot": "WEAPON",
+    "weight": 3.5,
+    "mode": "EQUIP",
+    "stackLimit": 1,
+    "weaponTypeId": 23
+  },
+  {
+    "id": "WEAPON_24",
+    "category": "WEAPON",
+    "suffix": "Trượng La Bàn Trận Đồ",
+    "slot": "WEAPON",
+    "weight": 2.7,
+    "mode": "EQUIP",
+    "stackLimit": 1,
+    "weaponTypeId": 24
+  }
+]
